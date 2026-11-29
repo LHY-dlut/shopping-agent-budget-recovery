@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "status": "PUBLIC_CONTENT_COMMIT_VERIFIED_ON_GITHUB",
+  "repository": "https://github.com/LHY-dlut/shopping-agent-budget-recovery",
+  "visibility": "PUBLIC",
+  "default_branch": "main",
+  "verified_content_commit": "0a528362d9adfd562fb3ad4aa74abd868b182da7",
+  "original_worktree": "unchanged; original upstream origin retained",
+  "autodl_connection": "NOT_RUN",
+  "model_training": "NOT_RUN",
+  "source_snapshot_files_before_receipt": 979,
+  "secret_scan_hits": 0,
+  "delivery_tests": 9,
+  "published_source_tests": 75,
+  "published_source_subtests": 11,
+  "publication_scope": "curated source, derived data, summaries, six original trace files plus excerpts; no model weights/full checkpoints/credentials"
+}

@@ -1,5 +1,5 @@
 {
-  "status": "PREPARED_LOCAL_NOT_UPLOADED",
+  "status": "PUBLISHED_SOURCE_SNAPSHOT_VERIFIED",
   "copied_files": [
     {
       "source": "upstream/.env.example",
@@ -5978,5 +5978,8 @@
   "excluded": "credentials, private key files, raw credentials/log archives, model weights, full checkpoints, environment caches, full private background conversations",
   "remote_access": "NONE",
   "training": "NONE",
-  "visibility": "NOT_YET_PUBLISHED"
+  "visibility": "PUBLIC",
+  "preparation_status": "PREPARED_LOCAL_NOT_UPLOADED",
+  "github_url": "https://github.com/LHY-dlut/shopping-agent-budget-recovery",
+  "verified_content_commit": "0a528362d9adfd562fb3ad4aa74abd868b182da7"
 }
