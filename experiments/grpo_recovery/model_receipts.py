@@ -1,6 +1,7 @@
 """Hash-bound SFT/GRPO evaluation receipts; registering weights never loads a model."""
 import argparse
 import hashlib
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import re
@@ -38,8 +39,10 @@ def validate_document(r):
     else:
         if not isinstance(adapter, dict) or any(not re.fullmatch("[0-9a-f]{64}", str(adapter.get(k, ""))) for k in ("weight_sha256", "config_sha256")):
             raise ValueError("GRPO evaluation requires a real adapter fingerprint")
-        count = 2 if r["kind"] == "grpo_smoke" else 20
-        if r.get("training", {}).get("optimizer_updates") != count:
+        training = r.get("training", {})
+        count = training.get("required_updates", 2 if r["kind"] == "grpo_smoke" else 20)
+        allowed = (2,) if r["kind"] == "grpo_smoke" else (20, 40)
+        if type(count) is not int or count not in allowed or training.get("optimizer_updates") != count:
             raise ValueError("model receipt has wrong effective update count")
     expected_loading = "base_plus_adapter" if adapter else "merged_sft"
     if r.get("effective_model") != expected_loading:
@@ -68,12 +71,17 @@ def verify_files(r, *, permit_synthetic=False):
         if sha(evidence) != r["training"]["diagnostics_sha256"]:
             raise ValueError("training evidence fingerprint differs")
         events = [json.loads(s) for s in evidence.read_text(encoding="utf-8").splitlines() if s.strip()]
-        if sum(e.get("event") == "optimizer_step" for e in events) != r["training"]["optimizer_updates"]:
+        steps = [e for e in events if e.get("event") == "optimizer_step"]
+        if len(steps) != r["training"]["optimizer_updates"]:
             raise ValueError("training evidence lacks expected updates")
+        if r["training"].get("required_updates") == 40 and [e.get("global_step") for e in steps] != list(range(1, 41)):
+            raise ValueError("40-step receipt requires consecutive optimizer steps")
     return r
 
 
-def register(kind, alias, base, training_manifest, adapter=None, diagnostics=None):
+def register(kind, alias, base, training_manifest, adapter=None, diagnostics=None, *, required_updates=None):
+    if required_updates is not None and kind == 'sft':
+        raise ValueError('SFT registration has no GRPO update target')
     if kind == "sft" and (adapter is not None or diagnostics is not None):
         raise ValueError("SFT baseline must not silently ignore adapter/training arguments")
     base = Path(base).resolve()
@@ -95,6 +103,8 @@ def register(kind, alias, base, training_manifest, adapter=None, diagnostics=Non
                         "config_sha256": sha(adapter / "adapter_config.json")}
         r["training"] = {"diagnostics": str(diagnostics), "diagnostics_sha256": sha(diagnostics),
                          "optimizer_updates": sum(e.get("event") == "optimizer_step" for e in events)}
+        if required_updates is not None:
+            r["training"]["required_updates"] = required_updates
     return verify_files(r)
 
 
@@ -111,7 +121,11 @@ def validate_loaded_identity(receipt, identity):
         raise ValueError("GRPO endpoint has not verified an actually loaded adapter")
     if identity.get("max_model_len") != 12288:
         raise ValueError("model service context differs from frozen evaluation")
-    if identity.get('service_source_sha256') != sha(Path(__file__).with_name('hf_eval_service.py')):
+    service_source = Path(__file__).with_name('hf_eval_service.py')
+    if not service_source.is_file():
+        # 40步凭据适配器单独部署；服务实现仍取冻结评测目录。
+        service_source = Path(find_spec('hf_eval_service').origin)
+    if identity.get('service_source_sha256') != sha(service_source):
         raise ValueError('model service source differs from frozen evaluation package')
     return identity
 
@@ -125,8 +139,9 @@ def main():
     p.add_argument("--adapter", type=Path)
     p.add_argument("--diagnostics", type=Path)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--required-updates", type=int, choices=(2, 20, 40))
     a = p.parse_args()
-    r = register(a.kind, a.alias, a.base, a.training_manifest, a.adapter, a.diagnostics)
+    r = register(a.kind, a.alias, a.base, a.training_manifest, a.adapter, a.diagnostics, required_updates=a.required_updates)
     a.output.parent.mkdir(parents=True, exist_ok=True)
     with a.output.open("x", encoding="utf-8") as stream:
         json.dump(r, stream, ensure_ascii=False, indent=2)

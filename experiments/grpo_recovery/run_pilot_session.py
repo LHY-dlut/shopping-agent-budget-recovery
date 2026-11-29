@@ -13,14 +13,15 @@ import time
 
 
 def add_measurement(cli, session, pythonpath):
-    return [*cli, '--', 'ray_kwargs.ray_init.runtime_env.worker_process_setup_hook=grpo_smoke_probe.install',
+    separator = [] if '--' in cli else ['--']
+    return [*cli, *separator, 'ray_kwargs.ray_init.runtime_env.worker_process_setup_hook=grpo_smoke_probe.install',
             '++ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_SMOKE_PROBE_DIR=' + json.dumps(str(session / 'optimizer-probe')),
             '++ray_kwargs.ray_init.runtime_env.env_vars.PYTHONPATH=' + json.dumps(pythonpath)]
 
 
 def verify_updates(output, probe_dir, required_updates=20):
-    if required_updates not in (2, 20):
-        raise ValueError('only separate two-update admission and twenty-update pilot are supported')
+    if required_updates not in (2, 20, 40):
+        raise ValueError('expected a target of 2, 20 or 40 optimizer updates')
     events = [json.loads(s) for s in (output / 'training_diagnostics.jsonl').read_text().splitlines() if s.strip()]
     native = [e for e in events if e.get('event') == 'optimizer_step']
     probes = [json.loads(s) for p in sorted(probe_dir.glob('optimizer-*.jsonl')) for s in p.read_text().splitlines() if s.strip()]

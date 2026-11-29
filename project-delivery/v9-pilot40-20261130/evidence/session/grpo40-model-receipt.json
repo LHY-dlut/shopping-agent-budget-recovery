@@ -1,0 +1,28 @@
+{
+  "schema": "shopping-evaluation-model-v1",
+  "kind": "grpo",
+  "alias": "v9-pilot40-20261129T160709Z",
+  "synthetic": false,
+  "effective_model": "base_plus_adapter",
+  "base": {
+    "path": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+    "config_sha256": "d2aa2ba0ce0fbabc0900f6e70ecf9b90577581a8812f3dac94566aabea5f929f",
+    "tokenizer_sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+    "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+  },
+  "adapter": {
+    "path": "/root/autodl-tmp/shopping-agent/outputs/pilots/grpo-recovery/v9-pilot40-20261129T160709Z/exported/lora_adapter",
+    "weight_sha256": "742f38f6dfaa6735feb78660a00793cc1f1578b39249538ac89f7e8a3b6209e8",
+    "config_sha256": "65eb495598ac914616eb71422ab5ef24ad4381d068e4f2595367b133b8f7ecb6"
+  },
+  "training_manifest_sha256": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+  "loaded": "NOT_RUN",
+  "training": {
+    "diagnostics": "/root/autodl-tmp/shopping-agent/outputs/pilots/grpo-recovery/v9-pilot40-20261129T160709Z/training_diagnostics.jsonl",
+    "diagnostics_sha256": "28d9faefd151908becf713a2460e2ca81d4b402f90b7911c63a52cff95f7f29b",
+    "optimizer_updates": 40,
+    "required_updates": 40
+  }
+}

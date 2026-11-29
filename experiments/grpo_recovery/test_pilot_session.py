@@ -53,3 +53,31 @@ def test_repeated_native_counter_is_not_twenty_updates(tmp_path):
 
 def test_empty_target_cannot_certify_an_update(tmp_path):
     with pytest.raises(ValueError):verify_updates(tmp_path,tmp_path,required_updates=0)
+
+
+def test_forty_updates_require_both_the_last_optimizer_event_and_its_measurement(tmp_path):
+    output, probe = evidence(tmp_path, count=40)
+    result = verify_updates(output, probe, required_updates=40)
+    assert result['adamw_measurements'] == result['optimizer_updates'] == 40
+    assert result['generation_batches'] == 27 and result['skipped_updates'] == 3
+
+    path = probe / 'optimizer-1.jsonl'
+    path.write_text('\n'.join(path.read_text().splitlines()[:-1]))
+    with pytest.raises(ValueError, match='got40/39'):
+        verify_updates(output, probe, required_updates=40)
+
+
+def test_pilot_override_reaches_native_trainer_with_measurement(tmp_path):
+    from scripts import train_grpo
+    from v9_ablation import cli
+    from launch import read
+
+    bundle = Path(__file__).resolve().parent / 'ready-v9'
+    args = cli(bundle, bundle, read(bundle/'plan.json'), 'pilot40-test', 5400, 'pilot')
+    measured = add_measurement(args, tmp_path, 'probe')
+    assert measured.count('--') == 1
+    parsed = train_grpo.parse_args(measured)
+    assert parsed.timeout_seconds == 5400 and parsed.required_updates == 40
+    native, _, _ = train_grpo.plan_command(parsed)
+    assert native.count('actor_rollout_ref.actor.optim.lr_warmup_steps_ratio=0.0') == 1
+    assert 'ray_kwargs.ray_init.runtime_env.worker_process_setup_hook=grpo_smoke_probe.install' in native

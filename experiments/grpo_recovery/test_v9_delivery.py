@@ -387,7 +387,7 @@ def test_v9_verifier_accepts_flexible_families_and_counts_rescued_rollouts(tmp_p
     assert res['native_policy_failure_zero_rollouts_trained'] == 1
 
 
-@pytest.mark.parametrize('mode,steps,cap,warmup', [('smoke', 2, 12, 0.0), ('pilot', 40, 200, 0.05)])
+@pytest.mark.parametrize('mode,steps,cap,warmup', [('smoke', 2, 12, 0.0), ('pilot', 40, 200, 0.0)])
 def test_v9_bundle_and_hydra_config_compose_cleanly(monkeypatch, mode, steps, cap, warmup):
     assert V9.is_dir(), 'run build_v9_bundle.py before delivery checks'
     plan = read(V9 / 'plan.json')

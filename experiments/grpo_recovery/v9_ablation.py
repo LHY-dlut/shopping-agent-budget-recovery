@@ -28,7 +28,7 @@ def cli(project, bundle, plan, run_id, timeout, mode, port=5700):
         raise ValueError('only separate smoke/pilot stages are supported')
     count = 2 if mode == 'smoke' else int(plan['pilot']['required_optimizer_updates'])
     config = bundle / 'configs' / ('v9_smoke.yaml' if mode == 'smoke' else 'v9_pilot.yaml')
-    return [
+    command = [
         '--profile', 'baseline',
         '--model', plan['model']['model_path'],
         '--model-revision', plan['model']['base_revision'],
@@ -44,6 +44,10 @@ def cli(project, bundle, plan, run_id, timeout, mode, port=5700):
         '--output', str(project / 'outputs/pilots/grpo-recovery' / run_id),
         '--env-url', f'http://127.0.0.1:{port}',
     ]
+    if mode == 'pilot':
+        # 同一覆写进入配置检查与实际训练，原 V9 包仍可用于验证 smoke 凭据。
+        command.extend(['--', 'actor_rollout_ref.actor.optim.lr_warmup_steps_ratio=0.0'])
+    return command
 
 
 def verify_nonblocking_updates(output, required_updates, *, target_groups=2, rollout_n=4):
