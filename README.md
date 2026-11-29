@@ -1,5 +1,12 @@
 # 预算约束下购物 Agent 的买、换、弃决策后训练
 
+## 最新进展：V9真实两步smoke已通过（2026-11-29）
+
+- 4批生成、32条rollout、2次真实optimizer更新及2次AdamW测量，0跳过；首步允许0普通＋2恢复，实际累计优化1普通/3恢复。
+- lr=1e-5，梯度范数0.27077/0.33348，固定位置参数delta L2为7.69e-4/7.03e-4；末步保存12个文件约11.19GB。
+- 小证据已下载核验后关机。策略失败0分本轮未触发；1条环境float(None)错误仍整组过滤。
+- **[本轮完整结果与证据](project-delivery/v9-smoke-20261129/REPORT.md)**。尚未运行40步pilot或新能力评测。40步验收器的2/20步限制及保存空间需先处理。
+
 基于朋友开源项目与ShopSimulator的个人衍生研究项目。复用LoRA SFT、veRL在线GRPO与模拟环境，扩展预算反事实任务、可执行见证、混合回放、决策位置监督及有效训练信号分析。
 
 **[统一项目入口](project-delivery/00_项目总览与接手说明.md)** · [全流程](project-delivery/01_全流程与阶段结果.md) · [实验台账](project-delivery/02_实验台账.csv) · [图表](project-delivery/05_图表/README.md) · [真实轨迹](project-delivery/06_典型轨迹/README.md) · [贡献/面试](project-delivery/08_贡献与简历面试.md)
@@ -13,7 +20,7 @@
 
 ![混合SFT的恢复能力与旧能力取舍](project-delivery/05_图表/01_SFT恢复与旧能力取舍.png)
 
-选全assistant为RL起点。真实20步GRPO及实际LoRA重载后，固定ChatV5三面板SFT/GRPO均为旧首页19/24、恢复首页26/36、恢复结算页27/36，**未观察到正确率提升**。两次后续配额smoke均只完成一次更新而失败。最新非阻塞接纳仅CPU候选，未接入SDK或GPU实测。
+选全assistant为RL起点。真实20步GRPO及实际LoRA重载后，固定ChatV5三面板SFT/GRPO均为旧首页19/24、恢复首页26/36、恢复结算页27/36，**未观察到正确率提升**。此前V7/V8两次配额smoke均只完成一次更新而失败。非阻塞接纳后来在V9真实两步smoke中通过，见顶部最新进展；40步pilot仍未执行。
 
 ![GRPO配对结果](project-delivery/05_图表/02_GRPO20固定协议配对.png)
 

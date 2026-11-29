@@ -1,0 +1,152 @@
+{
+  "status": "REAL_V9_TWO_UPDATE_SMOKE_PASSED_EVIDENCE_LOCAL_SHUTDOWN",
+  "date": "2026-11-29",
+  "run_id": "v9-smoke-20261129T145708Z",
+  "server": "autodl-container-bxzd6tbuce-c6a5f9af",
+  "plan_sha256": "81d3599f6580633ef0589f64ef753b382aab2cd71afe1b1bbb2ece8586b259d6",
+  "sdk_sha256": "b2ea76b949f3b5eb3ec0a85930c4f1f69942940f25254a18d55c6c5c67df930e",
+  "model_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+  "proof": {
+    "schema": "grpo-v9-run-v1",
+    "status": "REAL_V9_SMOKE_VERIFIED",
+    "synthetic": false,
+    "mode": "smoke",
+    "run_id": "v9-smoke-20261129T145708Z",
+    "required_updates": 2,
+    "plan_sha256": "81d3599f6580633ef0589f64ef753b382aab2cd71afe1b1bbb2ece8586b259d6",
+    "model_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+    "pilot_started_automatically": false,
+    "updates": {
+      "status": "BOUNDED_UPDATES_AND_SAMPLED_CHANGES_VERIFIED",
+      "optimizer_updates": 2,
+      "adamw_measurements": 2,
+      "generation_batches": 4,
+      "skipped_updates": 0,
+      "grad_norms": [
+        0.27077043056488037,
+        0.33348244428634644
+      ],
+      "sample_parameter_delta_l2": [
+        0.0007687473331293324,
+        0.0007033898816523094
+      ],
+      "scope": "32 deterministic positions per local trainable tensor; not full-parameter L2",
+      "model_performance": "NOT_RUN",
+      "full_state_resume": "NOT_RUN",
+      "independent_rollout_hash_check": "NOT_RUN"
+    },
+    "quota": {
+      "status": "ACTUAL_NONBLOCKING_UPDATES_VERIFIED",
+      "optimizer_updates": 2,
+      "optimized_groups": {
+        "ordinary": 1,
+        "recovery": 3
+      },
+      "unique_optimized_task_ids": {
+        "recovery": [
+          23434,
+          23468,
+          23507
+        ],
+        "ordinary": [
+          8653
+        ]
+      },
+      "recovery_cells": {
+        "switch": 1,
+        "neither": 2
+      },
+      "native_policy_failure_zero_rollouts_trained": 0,
+      "generation_batches": 4,
+      "skipped_updates": 0,
+      "model_correctness_improvement": "NOT_EVALUATED_BY_THIS_CHECK"
+    },
+    "export": "NOT_RUN",
+    "evaluation": "NOT_RUN",
+    "full_state_resume": "NOT_RUN",
+    "wall_seconds_including_startup": 455.73277470702305
+  },
+  "generated_groups": 8,
+  "generated_rollouts": 32,
+  "invalid_rollouts": 1,
+  "invalid_details": [
+    {
+      "task_id": 21229,
+      "rollout_index": 0,
+      "reward_type": null,
+      "error": "tool_error:ShopEnvironmentError:float() argument must be a string or a real number, not 'NoneType'",
+      "infrastructure_invalid": true,
+      "native_reward_status": "infrastructure_invalid"
+    }
+  ],
+  "peak_sampled_device_MiB": 54027,
+  "checkpoint_files": [
+    {
+      "path": "global_step_2/actor/extra_state_world_size_1_rank_0.pt",
+      "bytes": 15141
+    },
+    {
+      "path": "global_step_2/actor/fsdp_config.json",
+      "bytes": 46
+    },
+    {
+      "path": "global_step_2/actor/huggingface/chat_template.jinja",
+      "bytes": 7755
+    },
+    {
+      "path": "global_step_2/actor/huggingface/config.json",
+      "bytes": 2735
+    },
+    {
+      "path": "global_step_2/actor/huggingface/generation_config.json",
+      "bytes": 121
+    },
+    {
+      "path": "global_step_2/actor/huggingface/processor_config.json",
+      "bytes": 1191
+    },
+    {
+      "path": "global_step_2/actor/huggingface/tokenizer.json",
+      "bytes": 19989325
+    },
+    {
+      "path": "global_step_2/actor/huggingface/tokenizer_config.json",
+      "bytes": 1164
+    },
+    {
+      "path": "global_step_2/actor/lora_train_meta.json",
+      "bytes": 67
+    },
+    {
+      "path": "global_step_2/actor/model_world_size_1_rank_0.pt",
+      "bytes": 10981628705
+    },
+    {
+      "path": "global_step_2/actor/optim_world_size_1_rank_0.pt",
+      "bytes": 187206699
+    },
+    {
+      "path": "global_step_2/data.pt",
+      "bytes": 2075
+    }
+  ],
+  "checkpoint_bytes": 11188855024,
+  "free_disk_bytes_after_smoke": 14584053760,
+  "archive_sha256": "6769336d98b7fce8d5a746500a2fa87d381da498faf053cb776993498a3c2fc4",
+  "archive_bytes": 302250,
+  "archive_members": 27,
+  "shutdown": {
+    "status": "REQUEST_SENT_AND_SSH_REFUSED",
+    "requested_unix": 1795964891.5016675,
+    "requested_utc": "2026-11-29T15:08:11.501667+00:00",
+    "recheck": "banner exchange: Connection to UNKNOWN port -1: Connection refused",
+    "billing": "NOT_QUERIED"
+  },
+  "pilot40_verifier": "BLOCKED_REQUIRES_LOCAL_FIX_2_OR_20_ONLY",
+  "full_checkpoint_backup": "NOT_RUN",
+  "pilot": "NOT_RUN",
+  "export": "NOT_RUN",
+  "evaluation": "NOT_RUN",
+  "github_sync": "PENDING_AFTER_GPU_SHUTDOWN",
+  "native_price_unverifiable_cases_observed": 0
+}

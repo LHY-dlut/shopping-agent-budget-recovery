@@ -2,7 +2,7 @@
 +++ b/verl/trainer/ppo/ray_trainer.py
 @@ -19,0 +20,2 @@
 +
-+# SHOPPING_GRPO_DYNAMIC_SAMPLING_PATCH_V5
++# SHOPPING_GRPO_DYNAMIC_SAMPLING_PATCH_V6
 @@ -399 +401,10 @@
 -        if train_sampler is None:
 +        from shopping_grpo.training.grpo.group_quota import quota_settings, make_balanced_sampler
@@ -15,7 +15,7 @@
 +                raise ValueError("quota can replace only the pinned default random sampler")
 +            train_sampler = make_balanced_sampler(self.train_dataset, self.config)
 +        elif train_sampler is None:
-@@ -1382,0 +1394,78 @@
+@@ -1382,0 +1394,79 @@
 +        from shopping_grpo.training.grpo.dynamic_sampling import (
 +            aggregate_shopping_metrics,
 +            append_training_diagnostic,
@@ -24,11 +24,12 @@
 +            select_reward_varying_groups,
 +        )
 +
-+        from shopping_grpo.training.grpo.group_quota import quota_settings, select_quota_groups, missing_proposal_indices
++        from shopping_grpo.training.grpo.group_quota import quota_settings, select_quota_groups, select_nonblocking_quota_groups, missing_proposal_indices
 +        effective_quota = quota_settings(self.config)
 +        quota_accepted = {"ordinary": 0, "recovery": 0}
 +        quota_total_generation_batches = 0
 +        quota_pending_policy = None
++        quota_pending_uids = []
 +
 +        diagnostics_path = os.environ.get("SHOPPING_GRPO_DIAGNOSTICS_PATH")
 +
@@ -94,43 +95,43 @@
 +                )
 +            )
 +
-@@ -1409,2 +1498,4 @@
+@@ -1409,2 +1499,4 @@
 -        # we start from step 1
 -        self.global_steps += 1
 +        # The unpatched trainer uses a one-based in-flight step. Dynamic sampling
 +        # keeps the committed counter unchanged until an optimizer update occurs.
 +        if not dynamic_sampling_enabled:
 +            self.global_steps += 1
-@@ -1414,0 +1506 @@
+@@ -1414,0 +1507 @@
 +        first_step = self.global_steps + 1 if dynamic_sampling_enabled else self.global_steps
-@@ -1416 +1508 @@
+@@ -1416 +1509 @@
 -            self.global_steps in self.config.global_profiler.steps
 +            first_step in self.config.global_profiler.steps
-@@ -1423,0 +1516,6 @@
+@@ -1423,0 +1517,6 @@
 +                if effective_quota and quota_total_generation_batches >= effective_quota["max_total_generation_batches"]:
 +                    append_training_diagnostic(diagnostics_path, "quota_generation_cap", self.global_steps,
 +                                               generation_batches=quota_total_generation_batches)
 +                    raise RuntimeError("effective quota global generation cap reached; no extra update")
 +                current_step = self.global_steps + 1 if dynamic_sampling_enabled else self.global_steps
 +                optimizer_updated = False
-@@ -1436,0 +1535,6 @@
+@@ -1436,0 +1536,6 @@
 +                quota_proposal = None
 +                if effective_quota and effective_quota.get("deficit_only", False):
 +                    proposal_indices, quota_proposal = missing_proposal_indices(
 +                        batch.non_tensor_batch["extra_info"].tolist(), effective_quota["targets"],
 +                        quota_accepted, self.global_steps, quota_pending_policy)
 +                    batch = batch.select_idxs(proposal_indices)
-@@ -1446 +1550 @@
+@@ -1446 +1551 @@
 -                gen_batch.meta_info["global_steps"] = self.global_steps
 +                gen_batch.meta_info["global_steps"] = current_step
-@@ -1464 +1568 @@
+@@ -1464 +1569 @@
 -                is_last_step = self.global_steps >= self.total_training_steps
 +                is_last_step = current_step >= self.total_training_steps
-@@ -1471 +1575,2 @@
+@@ -1471 +1576,2 @@
 -                        self.checkpoint_manager.sleep_replicas()
 +                        if not dynamic_sampling_enabled:
 +                            self.checkpoint_manager.sleep_replicas()
-@@ -1525,0 +1631,365 @@
+@@ -1525,0 +1632,380 @@
 +
 +                    if dynamic_sampling_enabled:
 +                        seq_rewards = reward_tensor.sum(dim=-1).detach().cpu().tolist()
@@ -179,9 +180,17 @@
 +                        remaining_prompts = dynamic_target_prompts - dynamic_accepted_prompts
 +                        quota_diagnostic = None
 +                        if effective_quota:
-+                            accepted_uids, quota_accepted, quota_diagnostic = select_quota_groups(
-+                                group_stats, batch.non_tensor_batch["extra_info"].tolist(),
-+                                effective_quota["targets"], quota_accepted, dynamic_rollout_n)
++                            if effective_quota.get("allow_flexible_fill", False):
++                                accepted_uids, quota_accepted, quota_diagnostic = select_nonblocking_quota_groups(
++                                    group_stats, batch.non_tensor_batch["extra_info"].tolist(),
++                                    effective_quota["targets"], quota_accepted, dynamic_rollout_n,
++                                    policy_version=self.global_steps,
++                                    pending_policy_version=quota_pending_policy,
++                                    pending_uids=quota_pending_uids)
++                            else:
++                                accepted_uids, quota_accepted, quota_diagnostic = select_quota_groups(
++                                    group_stats, batch.non_tensor_batch["extra_info"].tolist(),
++                                    effective_quota["targets"], quota_accepted, dynamic_rollout_n)
 +                        else:
 +                            accepted_uids = list(group_stats["kept_uids"][:remaining_prompts])
 +                        accepted_uid_set = set(accepted_uids)
@@ -233,6 +242,7 @@
 +                                if quota_pending_policy not in (None, self.global_steps):
 +                                    raise RuntimeError("cannot retain old-policy rollouts")
 +                                quota_pending_policy = self.global_steps
++                                quota_pending_uids.extend(accepted_uids)
 +                                accepted_batch.meta_info["quota_policy_version"] = self.global_steps
 +                            dynamic_accepted_batches.append(accepted_batch)
 +                            dynamic_accepted_prompts += len(accepted_uids)
@@ -332,6 +342,8 @@
 +                                    # Keep at most the target groups while weights are unchanged.
 +                                    dynamic_num_gen_batches = 0
 +                                else:
++                                    quota_pending_policy = None
++                                    quota_pending_uids = []
 +                                    quota_accepted = {"ordinary": 0, "recovery": 0}
 +                                    dynamic_accepted_batches = []
 +                                    dynamic_accepted_prompts = 0
@@ -358,7 +370,10 @@
 +                            continue
 +
 +                        if effective_quota:
-+                            if quota_accepted != effective_quota["targets"]:
++                            if effective_quota.get("allow_flexible_fill", False):
++                                if sum(quota_accepted.values()) != dynamic_target_prompts:
++                                    raise RuntimeError("nonblocking group quota total not met before update")
++                            elif quota_accepted != effective_quota["targets"]:
 +                                raise RuntimeError("effective group quota not met before update")
 +                            metrics.update({"quota/trained_" + key: value for key, value in quota_accepted.items()})
 +                        if effective_quota and effective_quota.get("retain_pending", False):
@@ -439,6 +454,7 @@
 +                        self.checkpoint_manager.sleep_replicas()
 +                        dynamic_consecutive_skips = 0
 +                        quota_pending_policy = None
++                        quota_pending_uids = []
 +                        quota_accepted = {"ordinary": 0, "recovery": 0}
 +                        dynamic_accepted_batches = []
 +                        dynamic_accepted_prompts = 0
@@ -496,34 +512,34 @@
 +                                "rollout/generated_total": group_stats["num_trajectories"],
 +                            }
 +                        )
-@@ -1643 +2113 @@
+@@ -1643 +2129 @@
 -                    if self.config.trainer.critic_warmup > self.global_steps:
 +                    if self.config.trainer.critic_warmup > current_step:
-@@ -1645 +2115 @@
+@@ -1645 +2131 @@
 -                        self.checkpoint_manager.update_weights(self.global_steps)
 +                        self.checkpoint_manager.update_weights(current_step)
-@@ -1649,0 +2120,3 @@
+@@ -1649,0 +2136,3 @@
 +                        optimizer_updated = True
 +                        if dynamic_sampling_enabled:
 +                            self.global_steps = current_step
-@@ -1665 +2138 @@
+@@ -1665 +2154 @@
 -                            or self.global_steps % self.config.trainer.save_freq == 0
 +                            or current_step % self.config.trainer.save_freq == 0
-@@ -1675 +2148 @@
+@@ -1675 +2164 @@
 -                            self.checkpoint_manager.update_weights(self.global_steps)
 +                            self.checkpoint_manager.update_weights(current_step)
-@@ -1687 +2160 @@
+@@ -1687 +2176 @@
 -                    is_last_step or self.global_steps % self.config.trainer.test_freq == 0
 +                    is_last_step or current_step % self.config.trainer.test_freq == 0
-@@ -1697 +2170 @@
+@@ -1697 +2186 @@
 -                        self.global_steps + 1 in self.config.global_profiler.steps
 +                        current_step + 1 in self.config.global_profiler.steps
-@@ -1715 +2188 @@
+@@ -1715 +2204 @@
 -                        "training/global_step": self.global_steps,
 +                        "training/global_step": current_step,
-@@ -1716,0 +2190 @@
+@@ -1716,0 +2206 @@
 +                        "training/optimizer_updated": int(optimizer_updated),
-@@ -1718,0 +2193,12 @@
+@@ -1718,0 +2209,12 @@
 +                if dynamic_sampling_enabled:
 +                    metrics.update(
 +                        {
@@ -536,7 +552,7 @@
 +                            ),
 +                        }
 +                    )
-@@ -1750 +2236,11 @@
+@@ -1750 +2252,11 @@
 -                logger.log(data=metrics, step=self.global_steps)
 +                append_training_diagnostic(
 +                    diagnostics_path,
@@ -549,7 +565,7 @@
 +                    ),
 +                )
 +                logger.log(data=metrics, step=current_step)
-@@ -1753 +2249,6 @@
+@@ -1753 +2265,6 @@
 -                self.global_steps += 1
 +                if dynamic_sampling_enabled and not optimizer_updated:
 +                    raise RuntimeError(

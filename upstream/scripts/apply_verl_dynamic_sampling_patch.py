@@ -15,11 +15,12 @@ from pathlib import Path
 
 EXPECTED_VERL_VERSION = "0.8.0"
 EXPECTED_ORIGINAL_SHA256 = "de58d295cf86656a28196b0718168d4a11666f3e30957b7e166914496c2a6d66"
-EXPECTED_PATCHED_SHA256 = "97670bb27ff3784565bc445253280e171c88794c960e2a5f7244de83320b86f6"
+EXPECTED_PATCHED_SHA256 = "b2ea76b949f3b5eb3ec0a85930c4f1f69942940f25254a18d55c6c5c67df930e"
+EXECUTED_V5_SHA256 = "97670bb27ff3784565bc445253280e171c88794c960e2a5f7244de83320b86f6"
 EXECUTED_V4_SHA256 = "6eb77257ef47dcf24cc15d866998818e16b1ffc807bda3328b8bca0d5be3ed56"
 SUPERSEDED_PATCHED_SHA256 = "fc3564cc5680a9fa92ca7b0a9bc3ae87ccdc90c498ab1bfe34c6796d6c54fb5a"
 PREVIOUS_PATCHED_SHA256 = "684b491e20ba9d41e91d5010186d4d08b01a01fc67f8a77d17c086b0381e00a3"
-PATCH_MARKER = "SHOPPING_GRPO_DYNAMIC_SAMPLING_PATCH_V5"
+PATCH_MARKER = "SHOPPING_GRPO_DYNAMIC_SAMPLING_PATCH_V6"
 BACKUP_SUFFIX = ".shopping-grpo-dynamic-sampling.orig"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PATCH_FILE = PROJECT_ROOT / "patches/verl-0.8.0-shopping-dynamic-sampling.patch"
@@ -84,7 +85,12 @@ def apply_patch(target: Path) -> None:
         return
     backup = Path(str(target) + BACKUP_SUFFIX)
     previous_bytes = target.read_bytes()
-    upgrading = target_hash in {SUPERSEDED_PATCHED_SHA256, PREVIOUS_PATCHED_SHA256, EXECUTED_V4_SHA256}
+    upgrading = target_hash in {
+        SUPERSEDED_PATCHED_SHA256,
+        PREVIOUS_PATCHED_SHA256,
+        EXECUTED_V4_SHA256,
+        EXECUTED_V5_SHA256,
+    }
     if upgrading:
         if not backup.is_file() or sha256(backup) != EXPECTED_ORIGINAL_SHA256:
             raise RuntimeError(

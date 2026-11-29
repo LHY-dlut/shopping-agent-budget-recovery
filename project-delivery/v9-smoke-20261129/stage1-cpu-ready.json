@@ -1,0 +1,15 @@
+{
+  "status": "CPU_REVALIDATED_V9_MODEL_NOT_LOADED",
+  "project": "/root/autodl-tmp/shopping-agent",
+  "plan_sha256": "81d3599f6580633ef0589f64ef753b382aab2cd71afe1b1bbb2ece8586b259d6",
+  "data_sha256": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+  "cpu_python": "/root/autodl-tmp/shopping-agent/environments/ShopSimulator/.venv-shopsim/bin/python",
+  "assets": "/root/autodl-tmp/shopping-agent/outputs/derived/grpo-recovery-assets",
+  "index_sha256": "19c65befae345aa1f114ef495d151ca4104b6f84f04cd735b922a90dbc0bf0c2",
+  "index_manifest_sha256": "18999b2444decca0da2abf0270c7de9722cb0562a7229371f56a8446853acb1e",
+  "run": "/root/autodl-tmp/shopping-agent/outputs/grpo-preparation/grpo-cpu-prepare-20261128T100825Z-438ba937",
+  "cv2_guard_sha256": "48d6b27110c58ecc8cbc0e193f8f754309fef4e4c14d4898a0bc4a636b3a5c52",
+  "grpo_training": "NOT_RUN",
+  "inherited_http_evidence": "same frozen source/data/registry as accepted V7/V8; not rerun",
+  "new_sdk_and_configs": "CHECKED"
+}

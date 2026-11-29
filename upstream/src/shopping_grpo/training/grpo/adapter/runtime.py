@@ -22,6 +22,11 @@ REWARD_V3_TYPES = {
     "max_steps",
     "reward_unverifiable",
 }
+NATIVE_POLICY_FAILURE_REASONS = frozenset({
+    "max_steps",
+    "too_many_guard_rejections",
+    "assistant_finished_without_environment_done",
+})
 
 
 def make_runtime_state(task_id: int, max_steps: int) -> dict:
@@ -62,6 +67,7 @@ def make_runtime_state(task_id: int, max_steps: int) -> dict:
         "observation_footer_failures": 0,
         "guard_rejection_count": 0,
         "guard_rejection_reason_counts": {},
+        "rejected_tool_calls": [],
         "guard_rejection_after_truncation_count": 0,
         "action_attempt_after_truncation_count": 0,
     }
@@ -215,8 +221,12 @@ def _normal_terminal(state: dict) -> bool:
     )
 
 
-def _native_reward_breakdown(state: dict) -> dict[str, float | bool]:
-    """计算约束感知终局奖励；基础设施无效轨迹只返回诊断，不制造学习信号。"""
+def _native_reward_breakdown(
+    state: dict,
+    *,
+    policy_failure_as_zero: bool = False,
+) -> dict[str, float | bool | str]:
+    """计算约束感知终局奖励；可选将非基础设施的策略失败判为合法 0 分。"""
     invalid = bool(state.get("infrastructure_invalid"))
     normal_terminal = _normal_terminal(state)
     native = float(state.get("final_reward", 0.0)) if normal_terminal else 0.0
@@ -241,6 +251,11 @@ def _native_reward_breakdown(state: dict) -> dict[str, float | bool]:
             native if normal_terminal and not invalid and not invalid_reward else 0.0
         )
         semantic = float(purchase_success)
+        native_status = (
+            "infrastructure_invalid"
+            if invalid
+            else str(state.get("reward_type") or "reward_v3")
+        )
         return {
             "r_type": component("category"),
             "r_att": float(detail.get("weighted_score", 0.0)),
@@ -274,10 +289,49 @@ def _native_reward_breakdown(state: dict) -> dict[str, float | bool]:
             "sampling_invalid": bool(invalid or invalid_reward),
             "infrastructure_invalid": invalid,
             "reward_unverifiable": invalid_reward,
+            "native_policy_failure": False,
+            "native_reward_status": native_status,
         }
 
     action_attempts = max(int(state.get("action_attempt_count", 0)), 1)
     repeat_action_rate = int(state.get("repeat_action_count", 0)) / action_attempts
+    termination_reason = state.get("termination_reason")
+    is_policy_failure = (
+        bool(policy_failure_as_zero)
+        and not invalid
+        and not state.get("done")
+        and termination_reason in NATIVE_POLICY_FAILURE_REASONS
+    )
+    if is_policy_failure:
+        return {
+            "r_type": 0.0,
+            "r_att": 0.0,
+            "r_option": 0.0,
+            "r_price": 0.0,
+            "match_score": 0.0,
+            "evidence_coverage": 0.0,
+            "brand_score": 0.0,
+            "model_score": 0.0,
+            "core_function_score": 0.0,
+            "option_score": 0.0,
+            "full": 0.0,
+            "strict": 0.0,
+            "native": 0.0,
+            "semantic": 0.0,
+            "efficiency": 0.0,
+            "penalty_overlong": 0.0,
+            "penalty_unfinished": 0.0,
+            "penalty_repeat": 0.0,
+            "repeat_action_rate": repeat_action_rate,
+            "total": 0.0,
+            "terminal_utility": 0.0,
+            "purchase_success": 0.0,
+            "sampling_invalid": False,
+            "infrastructure_invalid": False,
+            "reward_unverifiable": False,
+            "native_policy_failure": True,
+            "native_reward_status": f"policy_failure:{termination_reason}",
+        }
     return {
         "r_type": 0.0,
         "r_att": 0.0,
@@ -304,11 +358,20 @@ def _native_reward_breakdown(state: dict) -> dict[str, float | bool]:
         "sampling_invalid": True,
         "infrastructure_invalid": True,
         "reward_unverifiable": True,
+        "native_policy_failure": False,
+        "native_reward_status": (
+            "infrastructure_invalid"
+            if invalid
+            else f"nonterminal_unverifiable:{termination_reason or 'unknown'}"
+        ),
     }
 
 
-def reward_breakdown(state):
-    result = _native_reward_breakdown(state)
+def reward_breakdown(state, *, policy_failure_as_zero: bool = False):
+    result = _native_reward_breakdown(
+        state,
+        policy_failure_as_zero=policy_failure_as_zero,
+    )
     contract = state.get("task_contract")
     if contract is None:
         return result
@@ -323,9 +386,7 @@ def reward_breakdown(state):
     detail = state.get("task_reward_detail")
     if detail is not None:
         detail = validate_reward(detail, contract)
-    elif state.get("termination_reason") in {
-        "max_steps", "too_many_guard_rejections", "assistant_finished_without_environment_done",
-    }:
+    elif state.get("termination_reason") in NATIVE_POLICY_FAILURE_REASONS:
         detail = {"kind": "policy_failure", "value": REWARDS["policy_failure"], "purchase_success": False}
     else:
         return result

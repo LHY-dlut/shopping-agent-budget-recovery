@@ -1,0 +1,10 @@
+{
+  "status": "CONFIRMED_FUTURE_PILOT40_VERIFIER_LIMIT",
+  "source": "experiments\\grpo_recovery\\ready-v9\\run_pilot_session.py",
+  "source_sha256": "69895375731797820e530c249ec9f71bc51d25317cff2c67542af9c760634270",
+  "requested_updates": 40,
+  "error": "only separate two-update admission and twenty-update pilot are supported",
+  "current_smoke_required_updates": 2,
+  "current_smoke_affected": false,
+  "action": "fix and test in a new immutable revision before stage3; no live training source edits"
+}

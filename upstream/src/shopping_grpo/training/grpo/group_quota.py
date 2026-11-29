@@ -49,10 +49,17 @@ def quota_settings(config):
         raise ValueError("quota proposal schedule requires an explicit integer seed")
     retain = settings.get("retain_same_policy_pending", False)
     deficit = settings.get("deficit_only_generation", False)
-    if type(retain) is not bool or type(deficit) is not bool or retain != deficit:
+    flexible = settings.get("allow_flexible_fill", False)
+    if type(retain) is not bool or type(deficit) is not bool or type(flexible) is not bool:
+        raise ValueError("same-policy waiting, deficit generation and flexible fill must be boolean")
+    if flexible:
+        if not retain or deficit:
+            raise ValueError("flexible nonblocking fill requires retain_same_policy_pending=true and deficit_only_generation=false")
+    elif retain != deficit:
         raise ValueError("same-policy waiting and deficit generation must be enabled together")
     return {"targets": targets, "max_total_generation_batches": cap,
-            "retain_pending": retain, "deficit_only": deficit}
+            "retain_pending": retain, "deficit_only": deficit,
+            "allow_flexible_fill": flexible}
 
 
 def missing_proposal_indices(extra_infos, targets, accepted, policy_step, pending_policy_step):
@@ -183,4 +190,88 @@ def select_quota_groups(group_stats, extra_infos, targets, accepted, rollout_n):
         "proposed": dict(proposed), "eligible": dict(eligible), "selected": dict(selected),
         "quota_overflow_discarded": dict(overflow),
         "scope": "current optimizer window only; no cross-update replay; no quota borrowing",
+    }
+
+
+def select_nonblocking_quota_groups(
+    group_stats,
+    extra_infos,
+    targets,
+    accepted,
+    rollout_n,
+    *,
+    policy_version=0,
+    pending_policy_version=None,
+    pending_uids=(),
+):
+    """Prefer underrepresented families without blocking updates on a hard family gate.
+
+    Only already-valid, reward-varying complete groups are eligible. Pending
+    groups may be joined only while policy weights are unchanged, and duplicate
+    group UIDs are rejected.
+    """
+    if pending_policy_version is not None and pending_policy_version != policy_version:
+        raise ValueError("stale pending groups from a different optimizer version")
+    target_total = sum(targets.values())
+    if set(accepted) != set(targets) or any(
+        type(accepted[key]) is not int or accepted[key] < 0 for key in targets
+    ) or sum(accepted.values()) > target_total:
+        raise ValueError("invalid nonblocking quota window counters")
+    pending_total = sum(accepted.values())
+    pending_uid_set = set(pending_uids)
+    if pending_total and (pending_policy_version is None or len(pending_uid_set) != pending_total):
+        raise ValueError("pending groups require their exact policy version and unique uids")
+    proposed, eligible, selected, overflow = (Counter() for _ in range(4))
+    candidates = []
+    seen_uids = set()
+    covered = []
+    for group in group_stats["groups"]:
+        uid = group["uid"]
+        if uid in seen_uids or uid in pending_uid_set:
+            raise ValueError("duplicate group uid")
+        seen_uids.add(uid)
+        indices = list(group["indices"])
+        if len(indices) != rollout_n or any(type(i) is not int or not 0 <= i < len(extra_infos) for i in indices):
+            raise ValueError("quota requires complete rollout.n groups")
+        covered.extend(indices)
+        infos = [extra_infos[i] for i in indices]
+        kinds = {family(info) for info in infos}
+        if len(kinds) != 1 or len({info["task_id"] for info in infos}) != 1:
+            raise ValueError("one uid must identify one task/family across every rollout")
+        kind = kinds.pop()
+        proposed[kind] += 1
+        if not group["kept"]:
+            continue
+        if group["sampling_invalid"] or not group["reward_varying"]:
+            raise ValueError("quota cannot bypass the native reward/validity filter")
+        eligible[kind] += 1
+        candidates.append((uid, kind))
+    if sorted(covered) != list(range(len(extra_infos))):
+        raise ValueError("group indices must partition every rollout exactly once")
+    after = dict(accepted)
+    selected_uids = []
+    while candidates and sum(after.values()) < target_total:
+        index = min(
+            range(len(candidates)),
+            key=lambda i: (after[candidates[i][1]] - targets[candidates[i][1]], after[candidates[i][1]], i),
+        )
+        uid, kind = candidates.pop(index)
+        selected_uids.append(uid)
+        after[kind] += 1
+        selected[kind] += 1
+    for _, kind in candidates:
+        overflow[kind] += 1
+    return selected_uids, after, {
+        "mode": "nonblocking_preference",
+        "policy_version": policy_version,
+        "ordinary_hard_minimum": 0,
+        "target_total": target_total,
+        "targets": dict(targets),
+        "accepted_before": dict(accepted),
+        "accepted_after": after,
+        "proposed": dict(proposed),
+        "eligible": dict(eligible),
+        "selected": dict(selected),
+        "quota_overflow_discarded": dict(overflow),
+        "scope": "same-policy valid varying groups only; prefer family balance without hard ordinary gate",
     }

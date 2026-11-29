@@ -75,6 +75,16 @@ class ShopSimulatorTool(BaseTool):
             state["guard_rejection_count"] += 1
             reason_counts = state["guard_rejection_reason_counts"]
             reason_counts[reason] = reason_counts.get(reason, 0) + 1
+            rejected = state.setdefault("rejected_tool_calls", [])
+            if len(rejected) < 5:
+                rejected.append(
+                    {
+                        "tool": str(self.name),
+                        "reason": str(reason),
+                        "step_count": len(state["steps"]),
+                        "parameters_preview": repr(parameters)[:160],
+                    }
+                )
             state["guard_rejection_after_truncation_count"] += int(
                 bool(state.get("latest_observation_truncated"))
             )

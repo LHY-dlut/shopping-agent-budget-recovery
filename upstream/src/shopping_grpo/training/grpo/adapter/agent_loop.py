@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 from verl.experimental.agent_loop.tool_agent_loop import AgentState, ToolAgentLoop
 
@@ -61,6 +62,7 @@ class ShoppingToolAgentLoop(ToolAgentLoop):
         reward_length_soft_threshold=20,
         reward_length_penalty_per_step=0.01,
         reward_length_max_penalty=0.15,
+        native_policy_failure_as_zero=None,
         env_factory=None,
         **kwargs,
     ):
@@ -98,6 +100,16 @@ class ShoppingToolAgentLoop(ToolAgentLoop):
         self.reward_length_soft_threshold = int(reward_length_soft_threshold)
         self.reward_length_penalty_per_step = float(reward_length_penalty_per_step)
         self.reward_length_max_penalty = float(reward_length_max_penalty)
+        if native_policy_failure_as_zero is None:
+            native_policy_failure_as_zero = (
+                os.environ.get("SHOPPING_NATIVE_POLICY_FAILURE_AS_ZERO", "false").lower()
+                == "true"
+            )
+        self.native_policy_failure_as_zero = (
+            native_policy_failure_as_zero
+            if isinstance(native_policy_failure_as_zero, bool)
+            else str(native_policy_failure_as_zero).lower() == "true"
+        )
         if self.training_reward_profile != "terminal_v3" and (
             self.reward_mode != "constraint_aware" or self.reward_length_shaping_enable
         ):
@@ -318,8 +330,13 @@ class ShoppingToolAgentLoop(ToolAgentLoop):
                 state["termination_reason"] = state["error"]
                 state["terminate"] = True
             # 父类结束后统一从环境状态结算，避免把中途异常当作正常终局奖励。
+            raw_breakdown = (
+                reward_breakdown(state, policy_failure_as_zero=True)
+                if self.native_policy_failure_as_zero
+                else reward_breakdown(state)
+            )
             breakdown = apply_reward_length_shaping(
-                reward_breakdown(state),
+                raw_breakdown,
                 state,
                 enabled=getattr(self, "reward_length_shaping_enable", False),
                 soft_threshold=getattr(self, "reward_length_soft_threshold", 20),
@@ -358,6 +375,12 @@ class ShoppingToolAgentLoop(ToolAgentLoop):
                 "reward_valid": bool(state.get("reward_valid", True)),
                 "reward_unverifiable": bool(breakdown.get("reward_unverifiable")),
                 "native_reward_unverifiable": bool(state.get("reward_unverifiable")),
+                "native_policy_failure_as_zero": bool(
+                    self.native_policy_failure_as_zero
+                ),
+                "native_reward_status": str(
+                    breakdown.get("native_reward_status") or "unknown"
+                ),
                 "reward": breakdown,
                 "observation_format": state.get("observation_format", "text"),
                 "task_contract": state.get("task_contract"),
@@ -384,6 +407,19 @@ class ShoppingToolAgentLoop(ToolAgentLoop):
                 "guard_rejection_reasons": dict(
                     state["guard_rejection_reason_counts"]
                 ),
+                "rejected_tool_calls": list(state.get("rejected_tool_calls") or []),
+                "parent_loop_stop_context": {
+                    "steps": len(state["steps"]),
+                    "max_steps": int(state["max_steps"]),
+                    "response_tokens": len(getattr(output, "response_ids", ()) or ()),
+                    "response_length_limit": int(
+                        getattr(
+                            self,
+                            "response_length",
+                            self.context_generation_reserve_tokens,
+                        )
+                    ),
+                },
                 "guard_rejections_after_truncation": int(
                     state["guard_rejection_after_truncation_count"]
                 ),

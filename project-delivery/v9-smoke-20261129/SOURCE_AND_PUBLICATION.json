@@ -1,0 +1,321 @@
+{
+  "status": "PREPARED_VERIFIED_V9_PROGRESS",
+  "date": "2026-11-29",
+  "scope": "incremental public update after actual GPU smoke; not whole-project rearchive",
+  "source_files": [
+    {
+      "source": "upstream/configs/grpo.yaml",
+      "published": "upstream/configs/grpo.yaml",
+      "sha256": "ee78d2f3f9534da14b598860e2772471bcfc9899026973be914291e408215200",
+      "bytes": 4197
+    },
+    {
+      "source": "upstream/configs/grpo_recovery.yaml",
+      "published": "upstream/configs/grpo_recovery.yaml",
+      "sha256": "080c1de7d61ece3baa873131b2123f5997409a8fe063eb73ddb3499872546767",
+      "bytes": 1264
+    },
+    {
+      "source": "upstream/configs/grpo_recovery_smoke.yaml",
+      "published": "upstream/configs/grpo_recovery_smoke.yaml",
+      "sha256": "2a1655945e6bb8a3d6bedcb35c178fb2722d6845b52401f8b6197c551a498832",
+      "bytes": 441
+    },
+    {
+      "source": "upstream/configs/agent_loop_recovery.yaml",
+      "published": "upstream/configs/agent_loop_recovery.yaml",
+      "sha256": "65d038e0203e2759142ccaa6802671b701f3a18a713598eabd2a0b210b0a3b3d",
+      "bytes": 1143
+    },
+    {
+      "source": "upstream/scripts/check_grpo_config.py",
+      "published": "upstream/scripts/check_grpo_config.py",
+      "sha256": "dbb43bcedb75f96d10f653d17f15715eeb5e51d80541d4e6722737edf7540a44",
+      "bytes": 3667
+    },
+    {
+      "source": "upstream/scripts/check_grpo_runtime.py",
+      "published": "upstream/scripts/check_grpo_runtime.py",
+      "sha256": "e6b4f2a86b7250fa384c23f6bbd9e83b37ed9b02ac820584b31cec4ce8fbab64",
+      "bytes": 29152
+    },
+    {
+      "source": "upstream/scripts/train_grpo.py",
+      "published": "upstream/scripts/train_grpo.py",
+      "sha256": "ebbb7fd489c5e607d974f98c8c27b848723e1bd38ac1112ef845a69f5aea7b19",
+      "bytes": 20837
+    },
+    {
+      "source": "upstream/scripts/apply_verl_dynamic_sampling_patch.py",
+      "published": "upstream/scripts/apply_verl_dynamic_sampling_patch.py",
+      "sha256": "a1a962168aa97f7b7e40dd2e3d46cf0defd00e08768660be1a3462fed8f6c9a9",
+      "bytes": 7385
+    },
+    {
+      "source": "upstream/patches/verl-0.8.0-shopping-dynamic-sampling.patch",
+      "published": "upstream/patches/verl-0.8.0-shopping-dynamic-sampling.patch",
+      "sha256": "6365fa6236ef983e9d21cd4c0448344009ed65786341aea0b18ae4b5fc9abbfe",
+      "bytes": 35245
+    },
+    {
+      "source": "upstream/environments/ShopSimulator/shop_env/shop_env/pack_api.py",
+      "published": "upstream/environments/ShopSimulator/shop_env/shop_env/pack_api.py",
+      "sha256": "a6a5fc983fa89d9b76453d7c68057deca1c9655bfd3ee256978a82c80facd205",
+      "bytes": 5973
+    },
+    {
+      "source": "upstream/environments/ShopSimulator/shop_env/shop_env/shop_agent.py",
+      "published": "upstream/environments/ShopSimulator/shop_env/shop_env/shop_agent.py",
+      "sha256": "7788b4cf0a000239ba5d035b3b99b7820a6d0ca2fcf9333ca86bcf209cc0f607",
+      "bytes": 6956
+    },
+    {
+      "source": "upstream/src/shopping_grpo/environment/actions.py",
+      "published": "upstream/src/shopping_grpo/environment/actions.py",
+      "sha256": "a3cb693008c59491739d4191a520fb4e6adfb1efd1211b074173fb2e96711b60",
+      "bytes": 5827
+    },
+    {
+      "source": "upstream/src/shopping_grpo/environment/observation.py",
+      "published": "upstream/src/shopping_grpo/environment/observation.py",
+      "sha256": "65d8c039c0a82ae9ba1330ba3f908159643e766371e35f2aa9a561edd488ebd8",
+      "bytes": 7652
+    },
+    {
+      "source": "upstream/src/shopping_grpo/environment/approved_tasks.py",
+      "published": "upstream/src/shopping_grpo/environment/approved_tasks.py",
+      "sha256": "607cc9be5b45cff34a36bf0456c0da7cf470eb4d95709bec8c9d846f731e8401",
+      "bytes": 11532
+    },
+    {
+      "source": "upstream/src/shopping_grpo/training/grpo/data_contract.py",
+      "published": "upstream/src/shopping_grpo/training/grpo/data_contract.py",
+      "sha256": "8eb54386d0ad9d7483f2fb21b1573cc9d7573a746cfdcfb2b2139bf568fbc503",
+      "bytes": 6514
+    },
+    {
+      "source": "upstream/src/shopping_grpo/training/grpo/adapter/agent_loop.py",
+      "published": "upstream/src/shopping_grpo/training/grpo/adapter/agent_loop.py",
+      "sha256": "182bfc56e51b3329b3392cdf0a5f6484072609e09f7959328df97aed9419591e",
+      "bytes": 22752
+    },
+    {
+      "source": "upstream/src/shopping_grpo/training/grpo/adapter/runtime.py",
+      "published": "upstream/src/shopping_grpo/training/grpo/adapter/runtime.py",
+      "sha256": "ab54a6cc3c6dadf1947da41385664b920a62f93dbdbdd2534ec7e66b7097a7df",
+      "bytes": 18288
+    },
+    {
+      "source": "upstream/src/shopping_grpo/training/grpo/adapter/session.py",
+      "published": "upstream/src/shopping_grpo/training/grpo/adapter/session.py",
+      "sha256": "866549378ed236675a0daeec81d5a15eca2224c605e47e48260a055e0b4e4823",
+      "bytes": 6523
+    },
+    {
+      "source": "upstream/src/shopping_grpo/training/grpo/adapter/tools.py",
+      "published": "upstream/src/shopping_grpo/training/grpo/adapter/tools.py",
+      "sha256": "0e43884c37e1506180d77ad0eb228e4db79559a219add5c811fe6bb26d3c9f38",
+      "bytes": 10370
+    },
+    {
+      "source": "upstream/src/shopping_grpo/training/grpo/reward_profiles.py",
+      "published": "upstream/src/shopping_grpo/training/grpo/reward_profiles.py",
+      "sha256": "dea08b64be251f1045c0ddd90b92a860f1a05a7678028bfcb9085bfa57600ed8",
+      "bytes": 2980
+    },
+    {
+      "source": "upstream/scripts/service_control.py",
+      "published": "upstream/scripts/service_control.py",
+      "sha256": "292a90a360b46b2ca847485e9e91813b4a15c6d0a73b4650e1a57ff19da6a1c9",
+      "bytes": 8862
+    },
+    {
+      "source": "upstream/scripts/export_grpo.py",
+      "published": "upstream/scripts/export_grpo.py",
+      "sha256": "71cc3f1f7c22ebfb1135b49120c32c940099f28fb838b4dbba33ecddf94a1cda",
+      "bytes": 4742
+    },
+    {
+      "source": "upstream/configs/grpo_recovery_pilot.yaml",
+      "published": "upstream/configs/grpo_recovery_pilot.yaml",
+      "sha256": "f08b1e9c2e1c54f7768b2792fa5e46ef90ba4d7d2bbcf3f00178e814d8e3266d",
+      "bytes": 311
+    },
+    {
+      "source": "upstream/src/shopping_grpo/training/grpo/group_quota.py",
+      "published": "upstream/src/shopping_grpo/training/grpo/group_quota.py",
+      "sha256": "a08a41b1ac41e2825d8adf2fd7b131fc20fe1c9bffcef16b476a30ea973d8539",
+      "bytes": 13274
+    },
+    {
+      "source": "experiments/grpo_recovery/build_v9_bundle.py",
+      "published": "experiments/grpo_recovery/build_v9_bundle.py",
+      "sha256": "c183b4787af9c3a2239f6481870846d2720b53f91661c8283605a3704cddd49c",
+      "bytes": 8808
+    },
+    {
+      "source": "experiments/grpo_recovery/prepare_v9.py",
+      "published": "experiments/grpo_recovery/prepare_v9.py",
+      "sha256": "e1a0ef88a0a19fca344b7f2f0aa54e2609be144efdabcf1b02ecf71489c1cbee",
+      "bytes": 3172
+    },
+    {
+      "source": "experiments/grpo_recovery/v9_ablation.py",
+      "published": "experiments/grpo_recovery/v9_ablation.py",
+      "sha256": "794b5b366689f8fc4e68fd98ec3fec9ae239b4bd60288af794d5187914217fdc",
+      "bytes": 12397
+    },
+    {
+      "source": "experiments/grpo_recovery/v9_patch_source.py",
+      "published": "experiments/grpo_recovery/v9_patch_source.py",
+      "sha256": "3b998289afa193cea040ac2ada0ab47ca82842d28ba61655131cf2476235127f",
+      "bytes": 6101
+    },
+    {
+      "source": "experiments/grpo_recovery/test_v9_delivery.py",
+      "published": "experiments/grpo_recovery/test_v9_delivery.py",
+      "sha256": "068f015f3fc28eca6e42304f59ee924ea316f1f5f570bc7ef1cbc1bc1b6a87fa",
+      "bytes": 20241
+    },
+    {
+      "source": "experiments/grpo_recovery/V9_DELIVERY.md",
+      "published": "experiments/grpo_recovery/V9_DELIVERY.md",
+      "sha256": "a39de9ce448039b1851ebba04965edea5e507e61da8adb0290321627dd3cb3fb",
+      "bytes": 3576
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/plan.json",
+      "published": "experiments/grpo_recovery/ready-v9/plan.json",
+      "sha256": "81d3599f6580633ef0589f64ef753b382aab2cd71afe1b1bbb2ece8586b259d6",
+      "bytes": 50205
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/ablation-lock.json",
+      "published": "experiments/grpo_recovery/ready-v9/ablation-lock.json",
+      "sha256": "278e8f7c4e2e12d222ab4293b06e4ad2c646a21a322924a2a2c9b3825e9ac1b5",
+      "bytes": 4275
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/configs/v9_smoke.yaml",
+      "published": "experiments/grpo_recovery/ready-v9/configs/v9_smoke.yaml",
+      "sha256": "7194df86627aef546f2066f8959d501b96614be6a003c74a58b9f0b96bebc747",
+      "bytes": 329
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/configs/v9_pilot.yaml",
+      "published": "experiments/grpo_recovery/ready-v9/configs/v9_pilot.yaml",
+      "sha256": "79fe503908f84b335703db335ebdf72e8212484a61d084972eec162482478ffc",
+      "bytes": 1018
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/v9_ablation.py",
+      "published": "experiments/grpo_recovery/ready-v9/v9_ablation.py",
+      "sha256": "794b5b366689f8fc4e68fd98ec3fec9ae239b4bd60288af794d5187914217fdc",
+      "bytes": 12397
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/prepare_v9.py",
+      "published": "experiments/grpo_recovery/ready-v9/prepare_v9.py",
+      "sha256": "e1a0ef88a0a19fca344b7f2f0aa54e2609be144efdabcf1b02ecf71489c1cbee",
+      "bytes": 3172
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/run_pilot_session.py",
+      "published": "experiments/grpo_recovery/ready-v9/run_pilot_session.py",
+      "sha256": "69895375731797820e530c249ec9f71bc51d25317cff2c67542af9c760634270",
+      "bytes": 6514
+    },
+    {
+      "source": "experiments/grpo_recovery/ready-v9/grpo-recovery-v9.tar.gz",
+      "published": "experiments/grpo_recovery/ready-v9/grpo-recovery-v9.tar.gz",
+      "sha256": "313fc1ac6ca7928f27445dfccee6f6efb47f7022235d5bd8d2b9ec37a9dfe3a9",
+      "bytes": 1032709
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/ACCEPTANCE.json",
+      "published": "project-delivery/v9-smoke-20261129/ACCEPTANCE.json",
+      "sha256": "2914e83a18255340e5c0295bce623f50fd1e26bb8206734badcf689d5685fce5",
+      "bytes": 4830
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/pilot40-verifier-blocker.json",
+      "published": "project-delivery/v9-smoke-20261129/pilot40-verifier-blocker.json",
+      "sha256": "baf0bdc625ee991381de86aa70e7555c017aa99c3558ba408061c319966a9efa",
+      "bytes": 518
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/checkpoint-inventory.json",
+      "published": "project-delivery/v9-smoke-20261129/checkpoint-inventory.json",
+      "sha256": "fb47e646b5b31a943f851a14c1e62dc6c572b742742f2a14ae4ad616781ad8c9",
+      "bytes": 740
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/evidence/session/v9-run.json",
+      "published": "project-delivery/v9-smoke-20261129/evidence/session/v9-run.json",
+      "sha256": "34dcd9935d58cd0f8f96ce4764464f891d9a672e161614a4db90d00b3d90ea99",
+      "bytes": 1689
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/evidence/session/device.jsonl",
+      "published": "project-delivery/v9-smoke-20261129/evidence/session/device.jsonl",
+      "sha256": "290beecef74ffc78f493cdcb84d1acaa728d76609089b62df139ab7f2d6faae7",
+      "bytes": 10191
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/evidence/training/training_diagnostics.jsonl",
+      "published": "project-delivery/v9-smoke-20261129/evidence/training/training_diagnostics.jsonl",
+      "sha256": "ecf7b3f34e94393c2a395d3aff09194a1aa2a841a5b45404a740cd0b90d7bd64",
+      "bytes": 142185
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/evidence/training/entry-result.json",
+      "published": "project-delivery/v9-smoke-20261129/evidence/training/entry-result.json",
+      "sha256": "a868fd941f6999505f91efa2d9a0a19ca8915e208340e9e602463009d58f0c73",
+      "bytes": 216
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/evidence/session/optimizer-probe/optimizer-4367.jsonl",
+      "published": "project-delivery/v9-smoke-20261129/evidence/session/optimizer-probe/optimizer-4367.jsonl",
+      "sha256": "3b49a4ab83a91383650a685c197f21069b7d49796883b77b3427df7686300bc8",
+      "bytes": 1185
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-smoke-20261129-29270/evidence/native/grpo-train-20261129T145752Z-6f5a9e59/verl-train.log",
+      "published": "project-delivery/v9-smoke-20261129/evidence/native/grpo-train-20261129T145752Z-6f5a9e59/verl-train.log",
+      "sha256": "12710580bdbff86ff8135e686b06348716e48f64e1e0d41ad7eb70810cd26ca3",
+      "bytes": 163197
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/v9-local-20261129/junit-v9.xml",
+      "published": "project-delivery/v9-smoke-20261129/cpu-junit-v9.xml",
+      "sha256": "78b8f0eca4d5606e27df2824fdd8914c9e35cfef565458bb660a4d86e2bd6ca9",
+      "bytes": 17264
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/no-card-v9-20261129-37499/evidence/cpu-ready.json",
+      "published": "project-delivery/v9-smoke-20261129/stage1-cpu-ready.json",
+      "sha256": "7ff291581b4130974c23086bef5f4f432b1407a9ac3d27dd16558585d5761b5f",
+      "bytes": 1002
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/no-card-v9-20261129-37499/config-smoke.json",
+      "published": "project-delivery/v9-smoke-20261129/stage1-smoke-config.json",
+      "sha256": "2459896ea66334fe2968c0ff467bd896fd9c0dcd4f255263d23f95a507984f23",
+      "bytes": 37013
+    },
+    {
+      "source": "experiments/grpo_recovery/checks/no-card-v9-20261129-37499/config-pilot.json",
+      "published": "project-delivery/v9-smoke-20261129/stage1-pilot-config.json",
+      "sha256": "cc6ca1b35210716e25dc55d4dea32f94d684115ebaa8626447e7fd9c33a40968",
+      "bytes": 37017
+    }
+  ],
+  "result_sha256": "2914e83a18255340e5c0295bce623f50fd1e26bb8206734badcf689d5685fce5",
+  "archive_sha256": "313fc1ac6ca7928f27445dfccee6f6efb47f7022235d5bd8d2b9ec37a9dfe3a9",
+  "evidence_archive_local_only_sha256": "6769336d98b7fce8d5a746500a2fa87d381da498faf053cb776993498a3c2fc4",
+  "weights_uploaded": false,
+  "credentials_uploaded": false,
+  "smoke": "PASSED_REAL_TWO_UPDATES",
+  "pilot40": "NOT_RUN_VERIFIER_FIX_REQUIRED",
+  "policy_failure_zero_gpu_examples": 0
+}

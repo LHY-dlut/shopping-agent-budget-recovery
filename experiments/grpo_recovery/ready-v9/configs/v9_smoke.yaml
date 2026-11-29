@@ -1,0 +1,17 @@
+# Separate fresh 2-update V9 smoke; never continued/combined into the 40-update pilot.
+defaults:
+  - v9_pilot
+  - _self_
+
+actor_rollout_ref:
+  actor:
+    optim:
+      lr_warmup_steps_ratio: 0.0
+
+shopping_dynamic_sampling:
+  effective_quota:
+    max_total_generation_batches: 12
+
+trainer:
+  total_training_steps: 2
+  save_freq: 2

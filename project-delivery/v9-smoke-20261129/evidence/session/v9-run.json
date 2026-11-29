@@ -1,0 +1,60 @@
+{
+  "schema": "grpo-v9-run-v1",
+  "status": "REAL_V9_SMOKE_VERIFIED",
+  "synthetic": false,
+  "mode": "smoke",
+  "run_id": "v9-smoke-20261129T145708Z",
+  "required_updates": 2,
+  "plan_sha256": "81d3599f6580633ef0589f64ef753b382aab2cd71afe1b1bbb2ece8586b259d6",
+  "model_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+  "pilot_started_automatically": false,
+  "updates": {
+    "status": "BOUNDED_UPDATES_AND_SAMPLED_CHANGES_VERIFIED",
+    "optimizer_updates": 2,
+    "adamw_measurements": 2,
+    "generation_batches": 4,
+    "skipped_updates": 0,
+    "grad_norms": [
+      0.27077043056488037,
+      0.33348244428634644
+    ],
+    "sample_parameter_delta_l2": [
+      0.0007687473331293324,
+      0.0007033898816523094
+    ],
+    "scope": "32 deterministic positions per local trainable tensor; not full-parameter L2",
+    "model_performance": "NOT_RUN",
+    "full_state_resume": "NOT_RUN",
+    "independent_rollout_hash_check": "NOT_RUN"
+  },
+  "quota": {
+    "status": "ACTUAL_NONBLOCKING_UPDATES_VERIFIED",
+    "optimizer_updates": 2,
+    "optimized_groups": {
+      "ordinary": 1,
+      "recovery": 3
+    },
+    "unique_optimized_task_ids": {
+      "recovery": [
+        23434,
+        23468,
+        23507
+      ],
+      "ordinary": [
+        8653
+      ]
+    },
+    "recovery_cells": {
+      "switch": 1,
+      "neither": 2
+    },
+    "native_policy_failure_zero_rollouts_trained": 0,
+    "generation_batches": 4,
+    "skipped_updates": 0,
+    "model_correctness_improvement": "NOT_EVALUATED_BY_THIS_CHECK"
+  },
+  "export": "NOT_RUN",
+  "evaluation": "NOT_RUN",
+  "full_state_resume": "NOT_RUN",
+  "wall_seconds_including_startup": 455.73277470702305
+}
