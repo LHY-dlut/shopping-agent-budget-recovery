@@ -1,0 +1,7 @@
+{
+  "status": "QUARANTINED",
+  "date": "2026-10-28",
+  "reason": "Execution succeeded but semantic review found non-product notice/deposit options and accessory/main-product mixtures. Old results are retained as diagnostics, not accepted task evidence.",
+  "replacement": "../prototype_v2",
+  "review": "../../selection_review.json"
+}

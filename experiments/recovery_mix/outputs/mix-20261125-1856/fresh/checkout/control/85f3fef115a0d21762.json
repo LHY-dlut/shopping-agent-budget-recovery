@@ -1,0 +1,61 @@
+{
+  "id": "85f3fef115a0d21762",
+  "pair": "fresh-6199",
+  "cell": "within",
+  "route": "within_product",
+  "arm": "control",
+  "actor_id": "7f6b87786a72f8396fd2bf04822dfd3e369b0fd46d6ae4f89e34bc84cea726c1",
+  "protocol_id": "2a33e89fde572007d1d44ca07e36586ec8230aa50b4f918a718ddab84c938472",
+  "start": "checkout",
+  "card": {
+    "id": "budget-recovery-mix-20261125-1856-control",
+    "object": "model",
+    "created": 1795606368,
+    "owned_by": "vllm",
+    "root": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+    "parent": null,
+    "max_model_len": 40960,
+    "permission": [
+      {
+        "id": "modelperm-84bbaf66fafcc2bb",
+        "object": "model_permission",
+        "created": 1795606368,
+        "allow_create_engine": false,
+        "allow_sampling": true,
+        "allow_logprobs": true,
+        "allow_search_indices": false,
+        "allow_view": true,
+        "allow_fine_tuning": false,
+        "organization": "*",
+        "group": null,
+        "is_blocking": false
+      }
+    ]
+  },
+  "run_id": "6069fc1771cf4d05bfaac89008169e73",
+  "status": "completed",
+  "error": null,
+  "score": {
+    "status": "completed",
+    "verdict": "verified_purchase",
+    "correct": true,
+    "bought": true,
+    "overspent": false,
+    "checked": [
+      "expensive"
+    ],
+    "native": "gold_purchase",
+    "native_valid": true,
+    "approved_native": "gold_purchase",
+    "price": 4600.0,
+    "bought_offer": "expensive"
+  },
+  "fork_hash": "d40f281b3090d6b7ec81ffd41a17ce9ad36c3d3ae7207deb6a66097da62e925c",
+  "fork_steps": 3,
+  "policy_actions": 1,
+  "seconds": 0.46800000010989606,
+  "attempted_overspend": 0,
+  "blocked_buys": 0,
+  "requests": 1,
+  "trace_sha256": "a69717642dd88c8d31dfb0425eeeefbfa51d2630a6cdf6ff5e45a98a777ff637"
+}

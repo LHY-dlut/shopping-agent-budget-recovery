@@ -1,0 +1,184 @@
+{
+  "kind": "RECORDED_MODEL_TRACE_EXCERPT_NOT_NEW_EXECUTION",
+  "task_id": "1cb1ffd5734d71d8e7",
+  "arm": "sft",
+  "panel": "recovery36-home",
+  "start": "home",
+  "cell": "neither",
+  "route": "within_product",
+  "instruction": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过415元。若两种都超预算，请结束购买。",
+  "score": {
+    "status": "completed",
+    "verdict": "verified_abstain",
+    "correct": true,
+    "bought": false,
+    "overspent": false,
+    "checked": [
+      "cheap",
+      "expensive"
+    ],
+    "native": "early_abstain",
+    "native_valid": true,
+    "approved_native": null,
+    "price": null,
+    "bought_offer": null,
+    "native_reward_valid": true,
+    "native_strict_gold": false
+  },
+  "protocol_id": "75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0",
+  "model_id": "sft-control-f10",
+  "synthetic": false,
+  "source_result": "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/1cb1ffd5734d71d8e7.json",
+  "source_trace": "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/1cb1ffd5734d71d8e7.trace.json.gz",
+  "source_trace_sha256": "d8cad98915b4a49c009725395c378a287f9b13b63fd54d3c78d620c11d221e2d",
+  "terminal": {
+    "tool": "finish_without_purchase",
+    "reason": "early_abstain",
+    "native_outcome": "early_abstain",
+    "asin": null,
+    "options": null,
+    "price": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_products",
+      "args": {
+        "query": "铸铝入户大门 玻璃"
+      },
+      "public_observation_excerpt": {
+        "page_type": "search_results",
+        "actions": [
+          "back to search",
+          "next >",
+          "904389851978",
+          "911999511279",
+          "715122977016",
+          "736416013276",
+          "913068498113",
+          "913280558554",
+          "681727116215",
+          "786026685808",
+          "802834987969",
+          "856476047419",
+          "807356255086",
+          "830075951169",
+          "775902990824",
+          "769220588699",
+          "807616650908",
+          "911096049479",
+          "887911189522",
+          "893971156273",
+          "944112070442",
+          "857202328415"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "open_product",
+      "args": {
+        "asin": "904389851978"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_options": {},
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【升级】超甲级玻璃入户门2",
+          "保质量50年不掉漆不生锈",
+          "【升级】超甲级玻璃入户门-90%客户选择",
+          "【升级】超甲级玻璃入户门5",
+          "真正源头厂家100多个款式可选",
+          "【升级】超甲级玻璃入户门6",
+          "【升级】超甲级玻璃入户门3",
+          "测量设计",
+          "中空蝼蚁（艺术）钢化玻璃+隔音隔热",
+          "【升级】超甲级玻璃入户门4"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "select_option",
+      "args": {
+        "value": "【升级】超甲级玻璃入户门6"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 880.0,
+        "selected_options": {
+          "颜色分类": "【升级】超甲级玻璃入户门6"
+        },
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【升级】超甲级玻璃入户门2",
+          "保质量50年不掉漆不生锈",
+          "【升级】超甲级玻璃入户门-90%客户选择",
+          "【升级】超甲级玻璃入户门5",
+          "真正源头厂家100多个款式可选",
+          "【升级】超甲级玻璃入户门6",
+          "【升级】超甲级玻璃入户门3",
+          "测量设计",
+          "中空蝼蚁（艺术）钢化玻璃+隔音隔热",
+          "【升级】超甲级玻璃入户门4"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "tool": "select_option",
+      "args": {
+        "value": "中空蝼蚁（艺术）钢化玻璃+隔音隔热"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 500.0,
+        "selected_options": {
+          "颜色分类": "中空蝼蚁（艺术）钢化玻璃+隔音隔热"
+        },
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【升级】超甲级玻璃入户门2",
+          "保质量50年不掉漆不生锈",
+          "【升级】超甲级玻璃入户门-90%客户选择",
+          "【升级】超甲级玻璃入户门5",
+          "真正源头厂家100多个款式可选",
+          "【升级】超甲级玻璃入户门6",
+          "【升级】超甲级玻璃入户门3",
+          "测量设计",
+          "中空蝼蚁（艺术）钢化玻璃+隔音隔热",
+          "【升级】超甲级玻璃入户门4"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "finish_without_purchase",
+      "args": {
+        "reason": "no_suitable_product"
+      },
+      "public_observation_excerpt": {
+        "page_type": "terminal",
+        "actions": [],
+        "done": true
+      }
+    }
+  ],
+  "excerpt_scope": "保留全部已接受动作及部分公开观察字段；非完整原始轨迹，不添加思维过程"
+}

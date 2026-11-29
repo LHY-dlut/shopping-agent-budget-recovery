@@ -1,0 +1,54 @@
+{
+  "status": "LOCAL_SIGNAL_AUDIT_AND_CPU_CANDIDATE_COMPLETE",
+  "tests": {
+    "tests": 69,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_test_cases": 17,
+  "native_accepted_action_replays": 16,
+  "matching_terminal_rewards": 13,
+  "ordinary_task_bindings": 997,
+  "cause_counts": {
+    "native_terminal_hard_gate_unverifiable": 3,
+    "policy_guard_exhaustion": 2,
+    "loop_ended_without_terminal_subreason_unrecorded": 1
+  },
+  "gpu_training": "NOT_RUN",
+  "remote_access": "NOT_RUN",
+  "reward_changed": false,
+  "budget_changed": false,
+  "training_data_changed": false,
+  "sdk_integrated": false,
+  "ready_to_open_gpu": false,
+  "inputs_sha256": {
+    "checks\\gpu3h-20261128-28260\\evidence\\attempt-outputs\\grpo20-20261128T043453-metadatafix\\training_diagnostics.jsonl": "b8fee3a535a642853b3575c67bf1bb1d26bf1635e40525eaaf57a5425101ff54",
+    "checks\\staged-gpu-20261128-37499\\evidence\\training\\training_diagnostics.jsonl": "d4892d1c0cf16f7c30db4223301f4dc8924cec908e4a6911f9000858ea1237a3",
+    "checks\\staged-v8-gpu-20261129-37499\\evidence\\training\\training_diagnostics.jsonl": "626c75131b4c6374c4bfbc55e1523d25593b9dc9338a3a0183ca3ede47c23aac"
+  },
+  "source_sha256": {
+    "environments\\ShopSimulator\\shop_env\\web_agent_site\\engine\\reward.py": "ea692a5bd91c95dc086925372667e74328c0f86b3d6f1c67df3c59883df8990e",
+    "environments\\ShopSimulator\\shop_env\\web_agent_site\\engine\\variant_price.py": "077e5707f0a5f212923af562e212258a4a598891b7648aec236082338913a364",
+    "src\\shopping_grpo\\training\\grpo\\dynamic_sampling.py": "f7383a3ee064da909035e22a34bbfdf18a25fadb3566dbf04f610dd4172fd3d4",
+    "src\\shopping_grpo\\training\\grpo\\adapter\\runtime.py": "73618489895da91fdbe0e8e9e4dba2c1995525e199d32f0440c8a71d91ef3bcf"
+  },
+  "artifacts_sha256": {
+    "native-certified\\audit.json": "a7d24df661cbcd85ce3cc892036aa82c3ac83fd6baf17265d80e3e8b22b3fae1",
+    "recorded-policy-capacity.json": "d40017a2de6d49a5f5c042a9f80d691438ce7a1158b2131fcb596cd1eb3f9a6f",
+    "correction-proposal.json": "a825df666c5f1f116d6639cc314e3d8009a634062837de494f53566bfc6fa3d3",
+    "signal-summary.csv": "d47b8b87f49db742d13a6b772edd3ce67403ed892e8aabdc5d9da998c4fb3de6",
+    "unverifiable-rollouts.csv": "4d77748fa66bcab40bed9cac8cad9a7691a43efaaab2bbf1a1f731833f6ddc2e",
+    "junit-final.xml": "130732cdd84734751d751e0f31ebc74e94ccb330a544e5a944d4724988f96de6",
+    "tests-certified-final.log": "0d2fbb5d40c8be845aed94bec448ac5320254e8408a6ab9ec3770892bafcebd4",
+    "REPORT.md": "462c87ea638c176e490f68f28911f4b019a0c5461556055c00d170450437224a"
+  },
+  "local_code_sha256": {
+    "audit_training_signal.py": "a5d14f1866f6bed85ce492076267973f62932a321c28eedd1e12e611834d0534",
+    "audit_signal_capacity.py": "4ccffa13e9e8d5610bfe5670c3fdc28bb1c7e38fc01b8328f2896de511b43713",
+    "signal_admission.py": "7abd15be382da2309cb7026a2d8d97651543a9c248539d7d3f334c6ec6da74e7",
+    "test_signal_audit.py": "76328c17f129dcee877bb3472439cc78e414fe113402310d070fdd729265b17f",
+    "run_delivery_checks.py": "8c7ce573b0693d00bcc31ecd187f5561cfc4a34d46656c1b706ae9fee218d8a6",
+    "write_signal_audit_report.py": "eafa2a3d855e609f0a2a0aa45e51ede1d631d165f8e9fd2ca6670fd918c0979f"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "V8_GPU_TWO_STEP_SMOKE_FAILED_ONE_UPDATE_SHUTDOWN",
+  "server": "autodl-container-fxqnqh00m3-33ce0c1e",
+  "bundle": "/root/autodl-tmp/grpo-recovery-quota-wait-v8",
+  "local_bundle": "ready-wait-v8/grpo-recovery-quota-wait-v8.tar.gz",
+  "archive_sha256": "3965e92772260e95b1b7f8da2ad18e3d945ab24d9141726978f7fd09e14bf4a4",
+  "plan_sha256": "6af0267a5864bfce23f7e5709b65cb63aff5293304a8efd6e35846348e60a1aa",
+  "data_sha256": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+  "cpu_environment": "V8_SDK_CONFIG_REVALIDATED_INHERITED_SAME_HASH_HTTP_INDEX",
+  "cpu_top_level_commands_passed": 4,
+  "cpu_nested_commands_passed": 3,
+  "scripted_fixture_attempts": 0,
+  "real_http_scripted_tasks": 0,
+  "same_port_restart": true,
+  "service_cleanup": true,
+  "engine_modules_loaded_in_config_checks": [],
+  "metadata_sampler_audit": "1129 frozen parquet metadata; first120 batches120 ordinary/120 recovery; no engine load",
+  "protected_config": {
+    "pyproject.toml": "49593d21af07d332c5524ac881ab0820d5c143c8e487ff09d568c0fcd529b8f0",
+    "uv.lock": "c0a85ba84d79ae60b6c6e4616c45a23c2df859eeb88ee76affef7e994318168e"
+  },
+  "sdk_patched_sha256": "97670bb27ff3784565bc445253280e171c88794c960e2a5f7244de83320b86f6",
+  "gpu_training": "REAL_ONE_UPDATE_FAILED_V8_TWO_STEP_TARGET",
+  "optimizer_updates": 1,
+  "new_model_inference": "NOT_RUN",
+  "evaluation_protocol": "UNCHANGED_CHAT_V5",
+  "full_state_resume": "NOT_RUN_DISABLED_FOR_QUOTA_ARM",
+  "report": "checks/staged-v8-gpu-20261129-37499/REPORT.md",
+  "evidence_sha256": "5a388408a48a628bff9c411207ef10a32a5b7da635da632e47ac90363255bdea",
+  "free_disk_bytes": 25788014592,
+  "cleanup_performed": true,
+  "shutdown": {
+    "status": "SSH_REFUSED_OR_UNREACHABLE",
+    "error": "SSH exited255: banner exchange: Connection to UNKNOWN port -1: Connection refused\n",
+    "checked_utc": "2026-11-29T03:08:22.263638+00:00",
+    "billing": "NOT_QUERIED"
+  },
+  "next_stage": "LOCAL_TRAIN_POOL_SIGNAL_AND_REWARD_UNVERIFIABLE_AUDIT_NO_GPU",
+  "previous_real_pilot": {
+    "status": "PILOT20_COMPLETE_PAIRED_DEVELOPMENT_EVALUATED_NO_CORRECTNESS_GAIN",
+    "optimizer_updates": 20,
+    "run_id": "grpo20-20261128T043453-metadatafix",
+    "adapter_sha256": "66a643ed438c8a9ac970e27fdace26c98fc4a46ea5578f0cb68f56ba38edc0ea",
+    "correctness": {
+      "old24_home": "19/24",
+      "recovery36_home": "26/36",
+      "recovery36_checkout": "27/36"
+    },
+    "gain": "NONE_OBSERVED",
+    "report": "checks/gpu3h-20261128-28260/REPORT.md"
+  },
+  "cleanup_authorization": {
+    "status": "COMPLETED_EXACT_TWO_AUTHORIZED_FILES",
+    "targets": [
+      "outputs/pilots/grpo-recovery/grpo20-20261128T043453-metadatafix/exported/model.safetensors",
+      "outputs/smoke/grpo-recovery/grpo-smoke-20261126-2108/exported/model.safetensors"
+    ],
+    "sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+    "preserve_all_full_checkpoints": true,
+    "deletion_performed": true,
+    "training_authorized": false,
+    "space_plan": "SPACE_AND_CLEANUP_PLAN.md",
+    "extra_space_needed_for_combined_session_predicted_bytes": 9916710912,
+    "receipt": "checks/duplicate-base-cleanup-20261128-28260/evidence/session/deletion/cleanup-receipt.json"
+  },
+  "cpu_acceptance_report": "checks/no-card-wait-v8-20261129-37499/REPORT.md",
+  "cpu_evidence_sha256": "775705c75317c0ddf50afdf5bd3f8f396bebb8403c5dfe8d01f3d670f45c0dea",
+  "cleanup_deleted_exact_files": [
+    "outputs/pilots/grpo-recovery/grpo20-20261128T043453-metadatafix/exported/model.safetensors",
+    "outputs/smoke/grpo-recovery/grpo-smoke-20261126-2108/exported/model.safetensors"
+  ],
+  "cleanup_observed_freed_bytes": 8853057536,
+  "protected_model_files_unchanged": 201,
+  "smoke_only_space_ready": true,
+  "combined_smoke_pilot_space_ready": false,
+  "combined_session_extra_free_needed": 9916424192,
+  "space_plan": "SPACE_AND_CLEANUP_PLAN.md",
+  "staged_smoke_run_id": "quota-smoke-20261129T030146Z",
+  "checkpoint_backup": "NOT_ELIGIBLE_NO_SUCCESS_TICKET",
+  "pilot": "NOT_RUN",
+  "prior_v7_failed_smoke_report": "checks/staged-gpu-20261128-37499/REPORT.md",
+  "tools": "/root/autodl-tmp/quota-staged-smoke-v2",
+  "tools_archive_sha256": "d9de37e29a8d43fe2267626a7092ac958e41911b58fad570917dd049d41bd850",
+  "http_evidence": "inherited identical-source V7; not rerun this session",
+  "inherited_http": {
+    "tasks": 6,
+    "fixture_attempts": 18,
+    "report": "checks/no-card-quota-20261128-28260/REPORT.md",
+    "scope": "same frozen source/registry/index, not rerun in V8 acceptance"
+  }
+}

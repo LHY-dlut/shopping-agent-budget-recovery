@@ -1,0 +1,14 @@
+test_all_internal_markdown_links_resolve (test_delivery.DeliveryTest.test_all_internal_markdown_links_resolve) ... ok
+test_failed_smokes_remain_failed (test_delivery.DeliveryTest.test_failed_smokes_remain_failed) ... ok
+test_full_checkpoint_is_not_claimed_as_locally_backed_up (test_delivery.DeliveryTest.test_full_checkpoint_is_not_claimed_as_locally_backed_up) ... ok
+test_generated_artifact_hashes_match (test_delivery.DeliveryTest.test_generated_artifact_hashes_match) ... ok
+test_grpo_pairing_and_native_gold_are_separate (test_delivery.DeliveryTest.test_grpo_pairing_and_native_gold_are_separate) ... ok
+test_recorded_input_files_still_match (test_delivery.DeliveryTest.test_recorded_input_files_still_match) ... ok
+test_sft_results_are_checkout_not_missing_home (test_delivery.DeliveryTest.test_sft_results_are_checkout_not_missing_home) ... ok
+test_six_png_and_six_svg_exist_with_substantial_content (test_delivery.DeliveryTest.test_six_png_and_six_svg_exist_with_substantial_content) ... ok
+test_trace_excerpts_match_real_trace_hash_and_actions (test_delivery.DeliveryTest.test_trace_excerpts_match_real_trace_hash_and_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.551s
+
+OK

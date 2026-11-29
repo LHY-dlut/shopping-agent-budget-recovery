@@ -1,0 +1,36 @@
+# 预算约束下购物 Agent 的买、换、弃决策后训练
+
+基于朋友开源项目与ShopSimulator的个人衍生研究项目。复用LoRA SFT、veRL在线GRPO与模拟环境，扩展预算反事实任务、可执行见证、混合回放、决策位置监督及有效训练信号分析。
+
+**[统一项目入口](project-delivery/00_项目总览与接手说明.md)** · [全流程](project-delivery/01_全流程与阶段结果.md) · [实验台账](project-delivery/02_实验台账.csv) · [图表](project-delivery/05_图表/README.md) · [真实轨迹](project-delivery/06_典型轨迹/README.md) · [贡献/面试](project-delivery/08_贡献与简历面试.md)
+
+## 真实结果（截至2026-11-29）
+
+| 同协议比较 | 基线 | 全assistant混合SFT | 决策mask混合SFT |
+| --- | ---: | ---: | ---: |
+| 新来源36题：结算页恢复合格 | 12/36 | 26/36 | 29/36 |
+| 同轮旧24题：首页合格 | 20/24 | 19/24 | 16/24 |
+
+![混合SFT的恢复能力与旧能力取舍](project-delivery/05_图表/01_SFT恢复与旧能力取舍.png)
+
+选全assistant为RL起点。真实20步GRPO及实际LoRA重载后，固定ChatV5三面板SFT/GRPO均为旧首页19/24、恢复首页26/36、恢复结算页27/36，**未观察到正确率提升**。两次后续配额smoke均只完成一次更新而失败。最新非阻塞接纳仅CPU候选，未接入SDK或GPU实测。
+
+![GRPO配对结果](project-delivery/05_图表/02_GRPO20固定协议配对.png)
+
+## 如何读这个仓库
+
+```text
+project-delivery/  总览、台账、图表、真实轨迹摘录、SHA验收
+upstream/         基于449bba2起点、700fb7d及后续本地修改的源码快照
+experiments/      本人外部实验构造/评测/审计脚本及选定小型数据证据
+```
+
+保留原workspace布局，源码脚本可按workspace相对路径定位。当前包不是完整环境或所有远端模型的备份；部分大原始数据、完整轨迹、环境缓存、模型/optimizer权重未上传，见[发布清单](PUBLICATION_MANIFEST.json)。历史脚本包含服务器路径占位和依赖，不应直接执行训练入口。
+
+本轮仅整理已有结果，没有连接AutoDL、下载模型或追加训练。9项本地交付验收检查来源SHA、真实轨迹与协议/分母；公开源码副本另完成75项CPU回归与11个子测试，日志与JUnit在project-delivery内。69项训练信号审计侧CPU回归是前一轮记录。测试数量不是能力分数。
+
+## 来源与许可边界
+
+源项目：[YYHDBL/shopping-grpo-longhorizon](https://github.com/YYHDBL/shopping-grpo-longhorizon)，初始基线449bba2686a6ff07327cb3ea77e5f0f91ebb4239；环境：[ShopAgent-Team/ShopSimulator](https://github.com/ShopAgent-Team/ShopSimulator)。原作者许可衍生使用（用户明确陈述）。本仓库保留来源，不声称原环境/奖励/GRPO框架为本人原创，也不把上游README中的Final200/其他模型结果当作本人结果。
+
+未发现本地上游根LICENSE，因此不擅自为上游代码、数据或图片另授许可；各组成部分权利归原作者，以各自来源条款为准。[源码来源记录](SOURCE_PROVENANCE.json)保留原HEAD及文件SHA。本项目不是论文同名算法复现或生产购物服务，无真实购买。

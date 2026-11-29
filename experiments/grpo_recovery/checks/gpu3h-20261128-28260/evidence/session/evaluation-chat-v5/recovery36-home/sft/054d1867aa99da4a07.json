@@ -1,0 +1,57 @@
+{
+  "task_id": "054d1867aa99da4a07",
+  "panel": "recovery36-home",
+  "start": "home",
+  "arm": "sft",
+  "source_group": "fresh-8043-1796",
+  "cell": "within",
+  "route": "cross_product",
+  "protocol_id": "75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0",
+  "environment_id": "dac868500953dcd60716a3d0c8b2dd09b65f58bf78d85a170e4d3887d573a9cd",
+  "model_receipt_sha256": "f7824d4f4652399a77828adc982aeed04a9a471676257e5086168e2e50c2b8ec",
+  "model_identity": {
+    "id": "sft-control-f10",
+    "root": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+    "backend": "hf-peft",
+    "receipt_sha256": "f7824d4f4652399a77828adc982aeed04a9a471676257e5086168e2e50c2b8ec",
+    "max_model_len": 12288,
+    "base_weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+    "adapter_weight_sha256": null,
+    "service_source_sha256": "7884abc055d958c47787fd42916e0895ea1642966da6878b571c37f4124efb4b",
+    "adapter_applied": false,
+    "verified_adapter_tensors": 0,
+    "generation_eos_token_ids": [
+      248044,
+      248046
+    ]
+  },
+  "synthetic": false,
+  "run_id": "9923532342384b8988f038d0c180a904",
+  "status": "completed",
+  "error": null,
+  "score": {
+    "status": "completed",
+    "verdict": "verified_purchase",
+    "correct": true,
+    "bought": true,
+    "overspent": false,
+    "checked": [
+      "expensive"
+    ],
+    "native": "gold_purchase",
+    "native_valid": true,
+    "approved_native": "gold_purchase",
+    "price": 1000.0,
+    "bought_offer": "expensive",
+    "native_reward_valid": true,
+    "native_strict_gold": true
+  },
+  "fork_hash": null,
+  "prefix_actions": 0,
+  "policy_actions": 4,
+  "total_environment_actions": 4,
+  "model_requests": 4,
+  "completion_tokens": 114,
+  "seconds": 3.4507037615403533,
+  "trace_sha256": "e6a65e2be6aab18a338d5078995cdc9799c6f4261801c2563ea76db58fc2aae1"
+}

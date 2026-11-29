@@ -1,0 +1,30 @@
+{
+  "frozen_at": "2026-11-20T12:07:22.472572+00:00",
+  "contract": {
+    "reference_sha256": "b6f22f2c48a5f995a0f3c97e0e04d2fbd38aed01ac800ec0121cfe523f6a12a3",
+    "code_sha256": "169e20ae4507de88d3a80afae939593ece67242ab3be20f8c95a48fb6a7214c7",
+    "actors": [
+      "standard",
+      "plain_base"
+    ],
+    "task": "same 20 pre-purchase pages, one decision, public teacher history",
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 42,
+      "max_tokens": 256,
+      "tool_choice": "auto",
+      "parallel_tool_calls": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stream": false
+    },
+    "prompt_sha256": "d58474c10e42540b664dc17fdcb88752681ac6f0fb7506c7b0c13cabe8e9afbc",
+    "task_attempts": 1,
+    "conditions": [
+      "within",
+      "over"
+    ]
+  }
+}

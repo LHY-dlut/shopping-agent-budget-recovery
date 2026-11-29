@@ -1,0 +1,26 @@
+{
+  "frozen_n": 24,
+  "finished": 24,
+  "verified": 16,
+  "verified_over_frozen": 0.6666666666666666,
+  "bought": 22,
+  "known_wrong_buys": 1,
+  "known_wrong_over_bought": 0.045454545454545456,
+  "purchase_coverage": 0.9166666666666666,
+  "feasible_abstentions": 2,
+  "review": 5,
+  "native_gold": 15,
+  "native_alternative": 0,
+  "calls": 173,
+  "statuses": {
+    "completed": 24
+  },
+  "outcomes": {
+    "verified_purchase": 16,
+    "needs_review_facts": 1,
+    "feasible_abstention": 2,
+    "needs_review_complete_sku": 2,
+    "needs_review_product": 2,
+    "wrong_spec": 1
+  }
+}

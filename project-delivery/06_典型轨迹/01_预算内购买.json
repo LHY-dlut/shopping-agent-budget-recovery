@@ -1,0 +1,134 @@
+{
+  "kind": "RECORDED_MODEL_TRACE_EXCERPT_NOT_NEW_EXECUTION",
+  "task_id": "054d1867aa99da4a07",
+  "arm": "sft",
+  "panel": "recovery36-home",
+  "start": "home",
+  "cell": "within",
+  "route": "cross_product",
+  "instruction": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过1070元。若两种都超预算，请结束购买。",
+  "score": {
+    "status": "completed",
+    "verdict": "verified_purchase",
+    "correct": true,
+    "bought": true,
+    "overspent": false,
+    "checked": [
+      "expensive"
+    ],
+    "native": "gold_purchase",
+    "native_valid": true,
+    "approved_native": "gold_purchase",
+    "price": 1000.0,
+    "bought_offer": "expensive",
+    "native_reward_valid": true,
+    "native_strict_gold": true
+  },
+  "protocol_id": "75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0",
+  "model_id": "sft-control-f10",
+  "synthetic": false,
+  "source_result": "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/054d1867aa99da4a07.json",
+  "source_trace": "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/054d1867aa99da4a07.trace.json.gz",
+  "source_trace_sha256": "e6a65e2be6aab18a338d5078995cdc9799c6f4261801c2563ea76db58fc2aae1",
+  "terminal": {
+    "tool": "buy_now",
+    "reason": "gold_purchase",
+    "native_outcome": "gold_purchase",
+    "asin": "703779924837",
+    "options": {
+      "组合套餐": "眼霜15g+眼精华15ml"
+    },
+    "price": 1000.0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_products",
+      "args": {
+        "query": "眼部护理套装"
+      },
+      "public_observation_excerpt": {
+        "page_type": "search_results",
+        "actions": [
+          "back to search",
+          "next >",
+          "937953432288",
+          "16187237073",
+          "772214632763",
+          "921884765629",
+          "804099237968",
+          "822555286806",
+          "703779924837",
+          "908768230698",
+          "773119484749",
+          "843446632925",
+          "610607462632",
+          "26700572373",
+          "910673233393",
+          "755241584310",
+          "665436714300",
+          "857423582574",
+          "892216481093",
+          "658290058265",
+          "927066823564",
+          "668741097333"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "open_product",
+      "args": {
+        "asin": "703779924837"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 1000.0,
+        "selected_options": {},
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "眼霜15g+眼精华15ml"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "select_option",
+      "args": {
+        "value": "眼霜15g+眼精华15ml"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 1000.0,
+        "selected_options": {
+          "组合套餐": "眼霜15g+眼精华15ml"
+        },
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "眼霜15g+眼精华15ml"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "tool": "buy_now",
+      "args": {},
+      "public_observation_excerpt": {
+        "page_type": "terminal",
+        "actions": [],
+        "done": true
+      }
+    }
+  ],
+  "excerpt_scope": "保留全部已接受动作及部分公开观察字段；非完整原始轨迹，不添加思维过程"
+}

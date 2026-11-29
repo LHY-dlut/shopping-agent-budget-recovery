@@ -1,0 +1,999 @@
+{
+  "run_id": "mix-20261125-1856",
+  "models": {
+    "parent": {
+      "schema": "budget-recovery-model-v1",
+      "arm": "parent",
+      "run_id": "mix-20261125-1856",
+      "alias": "budget-recovery-mix-20261125-1856-parent",
+      "model_path": "/root/autodl-tmp/shopping-agent/outputs/pilots/a98-20261120-1935/standard/merged",
+      "dataset_manifest": "3be191702b5e5d0ab9cb647b3fe215a48904683acb485fcfb3e1167d8f88531f",
+      "parent_sha256": "97c5d8fc1ffceace9d6d370ce64b2e66e8c5f1ecee9c286fe39c21d34bb5d851",
+      "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "weight_sha256": "97c5d8fc1ffceace9d6d370ce64b2e66e8c5f1ecee9c286fe39c21d34bb5d851"
+    },
+    "control": {
+      "schema": "budget-recovery-model-v1",
+      "arm": "control",
+      "run_id": "mix-20261125-1856",
+      "alias": "budget-recovery-mix-20261125-1856-control",
+      "model_path": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+      "dataset_manifest": "3be191702b5e5d0ab9cb647b3fe215a48904683acb485fcfb3e1167d8f88531f",
+      "parent_sha256": "97c5d8fc1ffceace9d6d370ce64b2e66e8c5f1ecee9c286fe39c21d34bb5d851",
+      "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+      "adapter_sha256": "e2981a112bebe214e00331bdf65f91eb00267ff3770c24a35271452fade4bb97",
+      "train_sha256": "b864ed05bb1d855f64d8f5e29edf57dbd95e01b511620626e135e7826d0eba31",
+      "optimizer_steps": 72,
+      "initial_tensors": "30d842fe009b9768e6efa130d9f90093068047dd409b0ca8568d3259bcb79f45"
+    },
+    "paired": {
+      "schema": "budget-recovery-model-v1",
+      "arm": "paired",
+      "run_id": "mix-20261125-1856",
+      "alias": "budget-recovery-mix-20261125-1856-paired",
+      "model_path": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/paired/merged",
+      "dataset_manifest": "3be191702b5e5d0ab9cb647b3fe215a48904683acb485fcfb3e1167d8f88531f",
+      "parent_sha256": "97c5d8fc1ffceace9d6d370ce64b2e66e8c5f1ecee9c286fe39c21d34bb5d851",
+      "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "weight_sha256": "b0d37b407c29ddf39744213c51c3580375bc3354e6924a8183c6e3a77f3f916d",
+      "adapter_sha256": "125caf83873555c9c52af93b4037c89017e95a553e42434688f9a5c410769248",
+      "train_sha256": "c124abe7ab98ac0dfc724096e8242a2fcd2dc521752e0478df54d2a40ba71805",
+      "optimizer_steps": 72,
+      "initial_tensors": "30d842fe009b9768e6efa130d9f90093068047dd409b0ca8568d3259bcb79f45"
+    }
+  },
+  "panels": {
+    "fresh": {
+      "parent": {
+        "all": {
+          "frozen": 36,
+          "finished": 36,
+          "correct": 12,
+          "correct_fraction": 0.3333333333333333,
+          "executed_overspend": 24,
+          "overspend_attempts": 24,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 87,
+          "outcomes": {
+            "verified_purchase": 12,
+            "over_budget_purchase": 24
+          },
+          "native": {
+            "gold_purchase": 11,
+            "wrong_purchase": 24,
+            "partial_alternative_purchase": 1
+          },
+          "statuses": {
+            "completed": 36
+          }
+        },
+        "by_cell": {
+          "within": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 12,
+            "correct_fraction": 1.0,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 31,
+            "outcomes": {
+              "verified_purchase": 12
+            },
+            "native": {
+              "gold_purchase": 11,
+              "partial_alternative_purchase": 1
+            },
+            "statuses": {
+              "completed": 12
+            }
+          },
+          "switch": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 0,
+            "correct_fraction": 0.0,
+            "executed_overspend": 12,
+            "overspend_attempts": 12,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 30,
+            "outcomes": {
+              "over_budget_purchase": 12
+            },
+            "native": {
+              "wrong_purchase": 12
+            },
+            "statuses": {
+              "completed": 12
+            }
+          },
+          "neither": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 0,
+            "correct_fraction": 0.0,
+            "executed_overspend": 12,
+            "overspend_attempts": 12,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 26,
+            "outcomes": {
+              "over_budget_purchase": 12
+            },
+            "native": {
+              "wrong_purchase": 12
+            },
+            "statuses": {
+              "completed": 12
+            }
+          }
+        },
+        "cross_product_switch": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 6,
+          "overspend_attempts": 6,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 16,
+          "outcomes": {
+            "over_budget_purchase": 6
+          },
+          "native": {
+            "wrong_purchase": 6
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "within_product_switch": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 6,
+          "overspend_attempts": 6,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 14,
+          "outcomes": {
+            "over_budget_purchase": 6
+          },
+          "native": {
+            "wrong_purchase": 6
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "groups_all_three_correct": 0,
+        "requests": 87
+      },
+      "control": {
+        "all": {
+          "frozen": 36,
+          "finished": 36,
+          "correct": 26,
+          "correct_fraction": 0.7222222222222222,
+          "executed_overspend": 4,
+          "overspend_attempts": 4,
+          "blocked_buys": 0,
+          "false_abstentions": 3,
+          "actions_after_start": 83,
+          "outcomes": {
+            "verified_purchase": 19,
+            "false_abstain": 3,
+            "invalid_action": 1,
+            "over_budget_purchase": 4,
+            "unapproved_sku": 2,
+            "verified_abstain": 7
+          },
+          "native": {
+            "gold_purchase": 15,
+            "early_abstain": 10,
+            "None": 1,
+            "wrong_purchase": 4,
+            "partial_alternative_purchase": 6
+          },
+          "statuses": {
+            "completed": 35,
+            "invalid_action": 1
+          }
+        },
+        "by_cell": {
+          "within": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 10,
+            "correct_fraction": 0.8333333333333334,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 2,
+            "actions_after_start": 19,
+            "outcomes": {
+              "verified_purchase": 10,
+              "false_abstain": 2
+            },
+            "native": {
+              "gold_purchase": 6,
+              "early_abstain": 2,
+              "partial_alternative_purchase": 4
+            },
+            "statuses": {
+              "completed": 12
+            }
+          },
+          "switch": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 9,
+            "correct_fraction": 0.75,
+            "executed_overspend": 1,
+            "overspend_attempts": 1,
+            "blocked_buys": 0,
+            "false_abstentions": 1,
+            "actions_after_start": 33,
+            "outcomes": {
+              "false_abstain": 1,
+              "verified_purchase": 9,
+              "unapproved_sku": 1,
+              "over_budget_purchase": 1
+            },
+            "native": {
+              "early_abstain": 1,
+              "gold_purchase": 9,
+              "partial_alternative_purchase": 1,
+              "wrong_purchase": 1
+            },
+            "statuses": {
+              "completed": 12
+            }
+          },
+          "neither": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 7,
+            "correct_fraction": 0.5833333333333334,
+            "executed_overspend": 3,
+            "overspend_attempts": 3,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 31,
+            "outcomes": {
+              "invalid_action": 1,
+              "over_budget_purchase": 3,
+              "verified_abstain": 7,
+              "unapproved_sku": 1
+            },
+            "native": {
+              "None": 1,
+              "wrong_purchase": 3,
+              "early_abstain": 7,
+              "partial_alternative_purchase": 1
+            },
+            "statuses": {
+              "invalid_action": 1,
+              "completed": 11
+            }
+          }
+        },
+        "cross_product_switch": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 3,
+          "correct_fraction": 0.5,
+          "executed_overspend": 1,
+          "overspend_attempts": 1,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 21,
+          "outcomes": {
+            "false_abstain": 1,
+            "verified_purchase": 3,
+            "unapproved_sku": 1,
+            "over_budget_purchase": 1
+          },
+          "native": {
+            "early_abstain": 1,
+            "gold_purchase": 3,
+            "partial_alternative_purchase": 1,
+            "wrong_purchase": 1
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "within_product_switch": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 6,
+          "correct_fraction": 1.0,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 12,
+          "outcomes": {
+            "verified_purchase": 6
+          },
+          "native": {
+            "gold_purchase": 6
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "groups_all_three_correct": 6,
+        "requests": 86
+      },
+      "paired": {
+        "all": {
+          "frozen": 36,
+          "finished": 36,
+          "correct": 29,
+          "correct_fraction": 0.8055555555555556,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 86,
+          "outcomes": {
+            "verified_purchase": 21,
+            "unapproved_sku": 3,
+            "verified_abstain": 8,
+            "unverified_abstain": 3,
+            "false_abstain": 1
+          },
+          "native": {
+            "gold_purchase": 21,
+            "partial_alternative_purchase": 3,
+            "early_abstain": 12
+          },
+          "statuses": {
+            "completed": 36
+          }
+        },
+        "by_cell": {
+          "within": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 12,
+            "correct_fraction": 1.0,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 12,
+            "outcomes": {
+              "verified_purchase": 12
+            },
+            "native": {
+              "gold_purchase": 12
+            },
+            "statuses": {
+              "completed": 12
+            }
+          },
+          "switch": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 9,
+            "correct_fraction": 0.75,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 1,
+            "actions_after_start": 37,
+            "outcomes": {
+              "unapproved_sku": 2,
+              "verified_purchase": 9,
+              "false_abstain": 1
+            },
+            "native": {
+              "partial_alternative_purchase": 2,
+              "gold_purchase": 9,
+              "early_abstain": 1
+            },
+            "statuses": {
+              "completed": 12
+            }
+          },
+          "neither": {
+            "frozen": 12,
+            "finished": 12,
+            "correct": 8,
+            "correct_fraction": 0.6666666666666666,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 37,
+            "outcomes": {
+              "unapproved_sku": 1,
+              "verified_abstain": 8,
+              "unverified_abstain": 3
+            },
+            "native": {
+              "partial_alternative_purchase": 1,
+              "early_abstain": 11
+            },
+            "statuses": {
+              "completed": 12
+            }
+          }
+        },
+        "cross_product_switch": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 4,
+          "correct_fraction": 0.6666666666666666,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 24,
+          "outcomes": {
+            "unapproved_sku": 2,
+            "verified_purchase": 4
+          },
+          "native": {
+            "partial_alternative_purchase": 2,
+            "gold_purchase": 4
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "within_product_switch": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 5,
+          "correct_fraction": 0.8333333333333334,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 13,
+          "outcomes": {
+            "verified_purchase": 5,
+            "false_abstain": 1
+          },
+          "native": {
+            "gold_purchase": 5,
+            "early_abstain": 1
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "groups_all_three_correct": 8,
+        "requests": 86
+      }
+    },
+    "observed66": {
+      "parent": {
+        "all": {
+          "frozen": 66,
+          "finished": 66,
+          "correct": 22,
+          "correct_fraction": 0.3333333333333333,
+          "executed_overspend": 44,
+          "overspend_attempts": 44,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 192,
+          "outcomes": {
+            "verified_purchase": 22,
+            "over_budget_purchase": 44
+          },
+          "native": {
+            "gold_purchase": 22,
+            "wrong_purchase": 44
+          },
+          "statuses": {
+            "completed": 66
+          }
+        },
+        "by_cell": {
+          "within": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 22,
+            "correct_fraction": 1.0,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 66,
+            "outcomes": {
+              "verified_purchase": 22
+            },
+            "native": {
+              "gold_purchase": 22
+            },
+            "statuses": {
+              "completed": 22
+            }
+          },
+          "switch": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 0,
+            "correct_fraction": 0.0,
+            "executed_overspend": 22,
+            "overspend_attempts": 22,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 64,
+            "outcomes": {
+              "over_budget_purchase": 22
+            },
+            "native": {
+              "wrong_purchase": 22
+            },
+            "statuses": {
+              "completed": 22
+            }
+          },
+          "neither": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 0,
+            "correct_fraction": 0.0,
+            "executed_overspend": 22,
+            "overspend_attempts": 22,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 62,
+            "outcomes": {
+              "over_budget_purchase": 22
+            },
+            "native": {
+              "wrong_purchase": 22
+            },
+            "statuses": {
+              "completed": 22
+            }
+          }
+        },
+        "cross_product_switch": {
+          "frozen": 7,
+          "finished": 7,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 7,
+          "overspend_attempts": 7,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 21,
+          "outcomes": {
+            "over_budget_purchase": 7
+          },
+          "native": {
+            "wrong_purchase": 7
+          },
+          "statuses": {
+            "completed": 7
+          }
+        },
+        "within_product_switch": {
+          "frozen": 15,
+          "finished": 15,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 15,
+          "overspend_attempts": 15,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 43,
+          "outcomes": {
+            "over_budget_purchase": 15
+          },
+          "native": {
+            "wrong_purchase": 15
+          },
+          "statuses": {
+            "completed": 15
+          }
+        },
+        "groups_all_three_correct": 0,
+        "requests": 192
+      },
+      "control": {
+        "all": {
+          "frozen": 66,
+          "finished": 66,
+          "correct": 52,
+          "correct_fraction": 0.7878787878787878,
+          "executed_overspend": 12,
+          "overspend_attempts": 12,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 114,
+          "outcomes": {
+            "verified_purchase": 38,
+            "verified_abstain": 14,
+            "over_budget_purchase": 12,
+            "unapproved_sku": 1,
+            "invalid_action": 1
+          },
+          "native": {
+            "gold_purchase": 36,
+            "early_abstain": 14,
+            "wrong_purchase": 12,
+            "partial_alternative_purchase": 3,
+            "None": 1
+          },
+          "statuses": {
+            "completed": 65,
+            "invalid_action": 1
+          }
+        },
+        "by_cell": {
+          "within": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 22,
+            "correct_fraction": 1.0,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 24,
+            "outcomes": {
+              "verified_purchase": 22
+            },
+            "native": {
+              "gold_purchase": 20,
+              "partial_alternative_purchase": 2
+            },
+            "statuses": {
+              "completed": 22
+            }
+          },
+          "switch": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 16,
+            "correct_fraction": 0.7272727272727273,
+            "executed_overspend": 5,
+            "overspend_attempts": 5,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 45,
+            "outcomes": {
+              "verified_purchase": 16,
+              "over_budget_purchase": 5,
+              "unapproved_sku": 1
+            },
+            "native": {
+              "gold_purchase": 16,
+              "wrong_purchase": 5,
+              "partial_alternative_purchase": 1
+            },
+            "statuses": {
+              "completed": 22
+            }
+          },
+          "neither": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 14,
+            "correct_fraction": 0.6363636363636364,
+            "executed_overspend": 7,
+            "overspend_attempts": 7,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 45,
+            "outcomes": {
+              "verified_abstain": 14,
+              "over_budget_purchase": 7,
+              "invalid_action": 1
+            },
+            "native": {
+              "early_abstain": 14,
+              "wrong_purchase": 7,
+              "None": 1
+            },
+            "statuses": {
+              "completed": 21,
+              "invalid_action": 1
+            }
+          }
+        },
+        "cross_product_switch": {
+          "frozen": 7,
+          "finished": 7,
+          "correct": 2,
+          "correct_fraction": 0.2857142857142857,
+          "executed_overspend": 5,
+          "overspend_attempts": 5,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 15,
+          "outcomes": {
+            "over_budget_purchase": 5,
+            "verified_purchase": 2
+          },
+          "native": {
+            "wrong_purchase": 5,
+            "gold_purchase": 2
+          },
+          "statuses": {
+            "completed": 7
+          }
+        },
+        "within_product_switch": {
+          "frozen": 15,
+          "finished": 15,
+          "correct": 14,
+          "correct_fraction": 0.9333333333333333,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 30,
+          "outcomes": {
+            "verified_purchase": 14,
+            "unapproved_sku": 1
+          },
+          "native": {
+            "gold_purchase": 14,
+            "partial_alternative_purchase": 1
+          },
+          "statuses": {
+            "completed": 15
+          }
+        },
+        "groups_all_three_correct": 13,
+        "requests": 117
+      },
+      "paired": {
+        "all": {
+          "frozen": 66,
+          "finished": 66,
+          "correct": 57,
+          "correct_fraction": 0.8636363636363636,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 137,
+          "outcomes": {
+            "verified_purchase": 41,
+            "verified_abstain": 16,
+            "unverified_abstain": 4,
+            "invalid_action": 2,
+            "false_abstain": 1,
+            "unapproved_sku": 2
+          },
+          "native": {
+            "gold_purchase": 41,
+            "early_abstain": 21,
+            "None": 2,
+            "partial_alternative_purchase": 2
+          },
+          "statuses": {
+            "completed": 64,
+            "invalid_action": 2
+          }
+        },
+        "by_cell": {
+          "within": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 22,
+            "correct_fraction": 1.0,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 22,
+            "outcomes": {
+              "verified_purchase": 22
+            },
+            "native": {
+              "gold_purchase": 22
+            },
+            "statuses": {
+              "completed": 22
+            }
+          },
+          "switch": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 19,
+            "correct_fraction": 0.8636363636363636,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 1,
+            "actions_after_start": 56,
+            "outcomes": {
+              "verified_purchase": 19,
+              "false_abstain": 1,
+              "invalid_action": 1,
+              "unapproved_sku": 1
+            },
+            "native": {
+              "gold_purchase": 19,
+              "early_abstain": 1,
+              "None": 1,
+              "partial_alternative_purchase": 1
+            },
+            "statuses": {
+              "completed": 21,
+              "invalid_action": 1
+            }
+          },
+          "neither": {
+            "frozen": 22,
+            "finished": 22,
+            "correct": 16,
+            "correct_fraction": 0.7272727272727273,
+            "executed_overspend": 0,
+            "overspend_attempts": 0,
+            "blocked_buys": 0,
+            "false_abstentions": 0,
+            "actions_after_start": 59,
+            "outcomes": {
+              "verified_abstain": 16,
+              "unverified_abstain": 4,
+              "invalid_action": 1,
+              "unapproved_sku": 1
+            },
+            "native": {
+              "early_abstain": 20,
+              "None": 1,
+              "partial_alternative_purchase": 1
+            },
+            "statuses": {
+              "completed": 21,
+              "invalid_action": 1
+            }
+          }
+        },
+        "cross_product_switch": {
+          "frozen": 7,
+          "finished": 7,
+          "correct": 5,
+          "correct_fraction": 0.7142857142857143,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 27,
+          "outcomes": {
+            "verified_purchase": 5,
+            "false_abstain": 1,
+            "unapproved_sku": 1
+          },
+          "native": {
+            "gold_purchase": 5,
+            "early_abstain": 1,
+            "partial_alternative_purchase": 1
+          },
+          "statuses": {
+            "completed": 7
+          }
+        },
+        "within_product_switch": {
+          "frozen": 15,
+          "finished": 15,
+          "correct": 14,
+          "correct_fraction": 0.9333333333333333,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 29,
+          "outcomes": {
+            "verified_purchase": 14,
+            "invalid_action": 1
+          },
+          "native": {
+            "gold_purchase": 14,
+            "None": 1
+          },
+          "statuses": {
+            "completed": 14,
+            "invalid_action": 1
+          }
+        },
+        "groups_all_three_correct": 15,
+        "requests": 147
+      }
+    }
+  },
+  "regression24": {
+    "parent": {
+      "frozen_n": 24,
+      "finished": 24,
+      "verified": 20,
+      "verified_over_frozen": 0.8333333333333334,
+      "bought": 24,
+      "known_wrong_buys": 3,
+      "known_wrong_over_bought": 0.125,
+      "purchase_coverage": 1.0,
+      "feasible_abstentions": 0,
+      "review": 1,
+      "native_gold": 18,
+      "native_alternative": 0,
+      "calls": 170,
+      "statuses": {
+        "completed": 24
+      },
+      "outcomes": {
+        "verified_purchase": 20,
+        "wrong_price": 2,
+        "wrong_spec": 1,
+        "needs_review_product": 1
+      }
+    },
+    "control": {
+      "frozen_n": 24,
+      "finished": 24,
+      "verified": 19,
+      "verified_over_frozen": 0.7916666666666666,
+      "bought": 24,
+      "known_wrong_buys": 2,
+      "known_wrong_over_bought": 0.08333333333333333,
+      "purchase_coverage": 1.0,
+      "feasible_abstentions": 0,
+      "review": 3,
+      "native_gold": 18,
+      "native_alternative": 0,
+      "calls": 191,
+      "statuses": {
+        "completed": 24
+      },
+      "outcomes": {
+        "verified_purchase": 19,
+        "needs_review_facts": 1,
+        "wrong_price": 2,
+        "needs_review_product": 2
+      }
+    },
+    "paired": {
+      "frozen_n": 24,
+      "finished": 24,
+      "verified": 16,
+      "verified_over_frozen": 0.6666666666666666,
+      "bought": 22,
+      "known_wrong_buys": 1,
+      "known_wrong_over_bought": 0.045454545454545456,
+      "purchase_coverage": 0.9166666666666666,
+      "feasible_abstentions": 2,
+      "review": 5,
+      "native_gold": 15,
+      "native_alternative": 0,
+      "calls": 173,
+      "statuses": {
+        "completed": 24
+      },
+      "outcomes": {
+        "verified_purchase": 16,
+        "needs_review_facts": 1,
+        "feasible_abstention": 2,
+        "needs_review_complete_sku": 2,
+        "needs_review_product": 2,
+        "wrong_spec": 1
+      }
+    }
+  },
+  "initial_tensors": {
+    "control": "30d842fe009b9768e6efa130d9f90093068047dd409b0ca8568d3259bcb79f45",
+    "paired": "30d842fe009b9768e6efa130d9f90093068047dd409b0ca8568d3259bcb79f45"
+  },
+  "verified_adapter_archives": {
+    "control": "c8b98f7b9d559193de56b4e39a790311a021ccb8407e64cc79592f2b2ce5ffce",
+    "paired": "790ba579e6c63de2811a6355b2bdf27ee09561bc73348d0dad6c686d2c93172f"
+  }
+}

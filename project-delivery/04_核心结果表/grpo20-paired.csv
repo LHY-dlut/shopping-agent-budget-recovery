@@ -1,0 +1,7 @@
+﻿experiment,panel,start,arm,denominator,correct,percent,native_strict_gold,overspend,protocol_id,source
+GRPO20_ChatV5,old24-home,home,sft,24,19,79.17,18,2,6aee7bf646f96099d5276869bbc7d0600d51b9df4ce810f3f74b1ee1cba0f6f4,experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/summary.json
+GRPO20_ChatV5,old24-home,home,grpo,24,19,79.17,18,2,6aee7bf646f96099d5276869bbc7d0600d51b9df4ce810f3f74b1ee1cba0f6f4,experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/summary.json
+GRPO20_ChatV5,recovery36-home,home,sft,36,26,72.22,15,4,75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0,experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/summary.json
+GRPO20_ChatV5,recovery36-home,home,grpo,36,26,72.22,15,4,75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0,experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/summary.json
+GRPO20_ChatV5,recovery36-checkout,checkout,sft,36,27,75.0,17,4,420797269b997881e44dc8e5066c8c9ea0cbb2ad6e17fb627f0926f57da5bf2e,experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/summary.json
+GRPO20_ChatV5,recovery36-checkout,checkout,grpo,36,27,75.0,17,4,420797269b997881e44dc8e5066c8c9ea0cbb2ad6e17fb627f0926f57da5bf2e,experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/summary.json

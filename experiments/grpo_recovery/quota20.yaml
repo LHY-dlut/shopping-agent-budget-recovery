@@ -1,0 +1,17 @@
+# One sampling intervention; identical reward, objective, start model and rollout.
+defaults:
+  - grpo_recovery_pilot
+  - _self_
+
+shopping_dynamic_sampling:
+  effective_quota:
+    enable: true
+    ordinary: 1
+    recovery: 1
+    max_total_generation_batches: 120
+
+trainer:
+  resume_mode: disable
+  total_epochs: 1
+  total_training_steps: 20
+

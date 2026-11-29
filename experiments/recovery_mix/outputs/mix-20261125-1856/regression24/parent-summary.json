@@ -1,0 +1,24 @@
+{
+  "frozen_n": 24,
+  "finished": 24,
+  "verified": 20,
+  "verified_over_frozen": 0.8333333333333334,
+  "bought": 24,
+  "known_wrong_buys": 3,
+  "known_wrong_over_bought": 0.125,
+  "purchase_coverage": 1.0,
+  "feasible_abstentions": 0,
+  "review": 1,
+  "native_gold": 18,
+  "native_alternative": 0,
+  "calls": 170,
+  "statuses": {
+    "completed": 24
+  },
+  "outcomes": {
+    "verified_purchase": 20,
+    "wrong_price": 2,
+    "wrong_spec": 1,
+    "needs_review_product": 1
+  }
+}

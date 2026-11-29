@@ -1,0 +1,187 @@
+{
+  "grpo20": {
+    "generated_groups": 142,
+    "valid_groups": 48,
+    "by_recorded_policy": [
+      {
+        "recorded_policy_version": 0,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 1,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 2,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 3,
+        "valid_ordinary": 1,
+        "valid_recovery": 1,
+        "hard_1plus1_capacity": 1,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 4,
+        "valid_ordinary": 3,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 5,
+        "valid_ordinary": 3,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 6,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 7,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 8,
+        "valid_ordinary": 2,
+        "valid_recovery": 1,
+        "hard_1plus1_capacity": 1,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 9,
+        "valid_ordinary": 3,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 10,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 11,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 12,
+        "valid_ordinary": 2,
+        "valid_recovery": 1,
+        "hard_1plus1_capacity": 1,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 13,
+        "valid_ordinary": 3,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 14,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 15,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 16,
+        "valid_ordinary": 2,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 17,
+        "valid_ordinary": 3,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 18,
+        "valid_ordinary": 3,
+        "valid_recovery": 0,
+        "hard_1plus1_capacity": 0,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 19,
+        "valid_ordinary": 1,
+        "valid_recovery": 1,
+        "hard_1plus1_capacity": 1,
+        "nonblocking_two_group_capacity": 1
+      }
+    ],
+    "scope": "static capacity per recorded weight version; not a sequence of new optimizer steps",
+    "unobserved_proposals": "not invented or backfilled; V8 omitted11 recovery outputs and they remain unknown"
+  },
+  "v7_smoke": {
+    "generated_groups": 24,
+    "valid_groups": 7,
+    "by_recorded_policy": [
+      {
+        "recorded_policy_version": 0,
+        "valid_ordinary": 1,
+        "valid_recovery": 2,
+        "hard_1plus1_capacity": 1,
+        "nonblocking_two_group_capacity": 1
+      },
+      {
+        "recorded_policy_version": 1,
+        "valid_ordinary": 1,
+        "valid_recovery": 3,
+        "hard_1plus1_capacity": 1,
+        "nonblocking_two_group_capacity": 2
+      }
+    ],
+    "scope": "static capacity per recorded weight version; not a sequence of new optimizer steps",
+    "unobserved_proposals": "not invented or backfilled; V8 omitted11 recovery outputs and they remain unknown"
+  },
+  "v8_smoke": {
+    "generated_groups": 13,
+    "valid_groups": 2,
+    "by_recorded_policy": [
+      {
+        "recorded_policy_version": 0,
+        "valid_ordinary": 1,
+        "valid_recovery": 1,
+        "hard_1plus1_capacity": 1,
+        "nonblocking_two_group_capacity": 1
+      }
+    ],
+    "scope": "static capacity per recorded weight version; not a sequence of new optimizer steps",
+    "unobserved_proposals": "not invented or backfilled; V8 omitted11 recovery outputs and they remain unknown"
+  }
+}

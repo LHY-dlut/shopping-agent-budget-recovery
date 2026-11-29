@@ -1,0 +1,311 @@
+[
+  {
+    "base_id": "17868",
+    "source_task_ids": [
+      17868,
+      18667
+    ],
+    "focus_axis": "color",
+    "answer_a": "素颜霜1瓶",
+    "answer_b": "10ml",
+    "category": "彩妆/香水/美妆工具›面部彩妆›隔离/妆前/素颜霜",
+    "original_request": "Instruction: 我想买一支兰芝的隔离霜小样，是丝柔的那款，大概10ml的就行，方便携带。它的提亮肤色和遮瑕功能很好，适合日常打底用，价格差不多在100元以内。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "17999",
+    "source_task_ids": [
+      17999,
+      18441
+    ],
+    "focus_axis": "color",
+    "answer_a": "果绿渐变滤杯",
+    "answer_b": "【黑色】户外手冲12件套",
+    "category": "餐饮具›咖啡器具›咖啡套具",
+    "original_request": "Instruction: 早餐桌想添一套神仙颜值的滤杯套装??！ ??淡紫色渐变的釉面??像朝霞，配上原木滤托防烫还稳当??。要釉下彩的光滑好洗??，冲咖啡不挂渣。 ??90元左右预算??，每天看着就心情超好。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "8504",
+    "source_task_ids": [
+      8504,
+      2801
+    ],
+    "focus_axis": "color",
+    "answer_a": "大号莲花软模【食品级/易脱模】1个",
+    "answer_b": "吉田3斤吐司盒",
+    "category": "厨房/烹饪用具›烧烤/烘焙用具›烘培DIY器具›烘焙模具",
+    "original_request": "Instruction: 中秋节到了，需要一款可以制作定型奶冻甜点的软质工具，要求具有浮雕效果，造型为立体莲花，食品级材质，耐高温性能好，易脱模，单个装，价格在20元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "2831",
+    "source_task_ids": [
+      2831,
+      4289
+    ],
+    "focus_axis": "color",
+    "answer_a": "IRFB3607",
+    "answer_b": "RGTH60TS65D（带阻尼",
+    "category": "电子元器件市场›分立器件›场效应管",
+    "original_request": "Instruction: 进口，全新，原装，75V，80A，绝非国产\t找一款国外生产的场效应管，要求是未拆封、无使用痕迹、原厂出品。该器件工作电压为75伏特，电流为80安培，价格不低于2元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "13673",
+    "source_task_ids": [
+      13673,
+      5387
+    ],
+    "focus_axis": "color",
+    "answer_a": "电位器",
+    "answer_b": "MT605DS(0-60V0-5A)四位",
+    "category": "五金/工具›电气控制›电源/不间断电源/应急电源›直流稳压电源",
+    "original_request": "Instruction: 我在做变压器调试，需要一个线性的直流电源，要求电压可调范围0-30V，电流0-3A，带四位数码管显示电压电流，价格230元左右有没有合适的？",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "2138",
+    "source_task_ids": [
+      2138,
+      2720
+    ],
+    "focus_axis": "color",
+    "answer_a": "102#豆沙色",
+    "answer_b": "购买须知！！！",
+    "category": "彩妆/香水/美妆工具›唇部彩妆›唇膏/口红",
+    "original_request": "Instruction: 帮我选购一款子弹头形状的口红小样组合，包含一个复古正红色，一个类似樱花和蜜桃的颜色，喝水时不会在杯子上留下唇印和颜色，整套售价不超过70元左右就行。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "5202",
+    "source_task_ids": [
+      5202
+    ],
+    "focus_axis": "color",
+    "answer_a": "【goplus：8G版】",
+    "answer_b": "【新品GO Plus同声翻译16G】",
+    "category": "智能设备›智能翻译机",
+    "original_request": "Instruction: 我需要一款能随身携带的翻译机，在没有网络的情况下也能快速翻译，支持多种语言互译，能随时查词，能通过拍照直接翻译文档或菜单，既适合在出国、会议或旅行时使用，也适合辅助学习语言。有实时对话翻译功能，价格在九百元以内。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "2065",
+    "source_task_ids": [
+      2065,
+      7527
+    ],
+    "focus_axis": "color",
+    "answer_a": "中罩头（8.7cm）-1个",
+    "answer_b": "大罩头（10cm）-4个",
+    "category": "农机/农具/农膜›喷灌/滴灌设备›喷头",
+    "original_request": "Instruction: 推荐一款能装在电力驱动和手动打药机上的单头喷头，防风效果要好，喷射出来的是水雾形状，可用于喷洒除草剂、消毒水，也能清扫灰尘和用于田地喷药，不容易被药水腐蚀，还要带有一个直径为六厘米的小规格罩头，价格要低于3元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "15988",
+    "source_task_ids": [
+      15988
+    ],
+    "focus_axis": "color",
+    "answer_a": "100厘米宽/原木清漆款式一87cm高",
+    "answer_b": "200厘米宽/原木清漆款式四85cm高",
+    "category": "住宅家具›床类›床架/床板",
+    "original_request": "Instruction: 帮我选购一款用天然榉木制成的床头板，设计简洁，适配榻榻米，是新上市的，可以单独售卖，适合两个人使用，要150cm宽，80cm高的那种，预算600元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "17521",
+    "source_task_ids": [
+      17521,
+      16479
+    ],
+    "focus_axis": "color",
+    "answer_a": "粉白色",
+    "answer_b": "蓝色 原厂护具 套装",
+    "category": "玩具/童车/益智/积木/模型›童车/儿童轮滑›溜冰鞋/旱冰鞋",
+    "original_request": "Instruction: 想要给上幼儿园的闺女买双能够调的蓝色旱冰鞋，要乐秀牌子的，闺女脚长16厘米，平时穿27码，但是旱冰鞋最好买偏大一点。还希望套餐里能送点小礼品。总体上接受价钱三百块钱出头吧。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "2045",
+    "source_task_ids": [
+      2045,
+      8129
+    ],
+    "focus_axis": "color",
+    "answer_a": "拉杆手球",
+    "answer_b": "Red 经典红 Barista压力表版",
+    "category": "餐饮具›咖啡器具›咖啡机/便携咖啡机",
+    "original_request": "Instruction: 最近在找一款手动按压的咖啡机器，不用通电，能制作意大利浓咖啡，适合家庭使用，颜色是充满活力的橙色，带有压力显示表，价格在3600元左右的。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "10232",
+    "source_task_ids": [
+      10232,
+      4113
+    ],
+    "focus_axis": "color",
+    "answer_a": "冷棕色",
+    "answer_b": "加长加量-新款透气蕾丝网【自然黑】35cm",
+    "category": "美发护发/假发›假发›卷发片",
+    "original_request": "Instruction: 搜一款适合增加发量的一片式假发片，大波浪设计，适合女生佩戴，看起来非常逼真十分蓬松自然，颜色是自然黑色，附带三件套，价格在50元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "7527",
+    "source_task_ids": [
+      7527,
+      2065
+    ],
+    "focus_axis": "color",
+    "answer_a": "中罩头（8.7cm）-1个",
+    "answer_b": "大罩头（10cm）-4个",
+    "category": "农机/农具/农膜›喷灌/滴灌设备›喷头",
+    "original_request": "Instruction: 想要个单孔的竹节喷头，农用喷雾器能用的，塑料材质的，能万向调节方向，还能反向高压，能全方法全自动操作，，适合外出用，预算不超过5元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "11111",
+    "source_task_ids": [
+      11111,
+      5134
+    ],
+    "focus_axis": "color",
+    "answer_a": "双路控制器模块-零火版",
+    "answer_b": "278丨一级省电丨加宽箱体丨两门银色",
+    "category": "居家日用›家居智能设备",
+    "original_request": "Instruction: 找一款冰熊的小型家用电冰箱，颜色要银色的，容量168L，适合居家使用，两门设计，冰箱箱体加宽，节能省电一点的一级能效，价格在500元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "15165",
+    "source_task_ids": [
+      15165,
+      3686
+    ],
+    "focus_axis": "color",
+    "answer_a": "小号梅紫红色",
+    "answer_b": "向日葵花束09款",
+    "category": "家居饰品›花瓶/花器/仿真花/仿真饰品›仿真花/假花",
+    "original_request": "Instruction: 想找适合软装用的大号白色月光铁线莲仿真花，只要一支，花型带线条感，看着灵动轻盈，能用作花艺装饰或拍摄道具，预算30-40元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "20873",
+    "source_task_ids": [
+      20873,
+      18966
+    ],
+    "focus_axis": "color",
+    "answer_a": "50W暖光「建议照射35㎡内」",
+    "answer_b": "【整箱批发价8只装】200W白光",
+    "category": "家装灯饰光源›其它灯具灯饰",
+    "original_request": "Instruction: 我正在寻找一款适用于酒吧蹦迪的粉色disco球灯，要能360度自动旋转的，蹦迪时能扫出彩虹光的那种，营造出七彩变幻的氛围，售价在110元左右。有没有推荐？",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "2720",
+    "source_task_ids": [
+      2720,
+      2138
+    ],
+    "focus_axis": "color",
+    "answer_a": "102#豆沙色",
+    "answer_b": "购买须知！！！",
+    "category": "彩妆/香水/美妆工具›唇部彩妆›唇膏/口红",
+    "original_request": "Instruction: 请帮我找一款粉银色包装的口红，是圆管形状的，价格在180元左右，品牌为圣罗兰，不是预售的。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "12559",
+    "source_task_ids": [
+      12559,
+      3433
+    ],
+    "focus_axis": "color",
+    "answer_a": "瓶装250ml【10瓶】",
+    "answer_b": "冰晶押金",
+    "category": "美容美体仪器›电子美容仪（器械）",
+    "original_request": "Instruction: 请推荐一款多用途的超声波耦合剂，不仅能是做B超时要用的冷凝胶还能在美容仪工作时做冰点脱毛用的凝胶。想买250毫升的瓶装，目前只需要10瓶，总价格不能超过20元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "1780",
+    "source_task_ids": [
+      1780,
+      12821
+    ],
+    "focus_axis": "color",
+    "answer_a": "橙色 宽9mm长50cm",
+    "answer_b": "韶华  SDRT231225-2",
+    "category": "文具电教/文化用品/商务用品›胶粘用品›和纸胶带",
+    "original_request": "Instruction: 求一款复古风格的独创和纸胶带，要分割线款式的，图案颜色以淡紫色为主，可以diy手账时当作装饰素材，要求为20卷的套装，价格在10元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "3005",
+    "source_task_ids": [
+      3005,
+      2461
+    ],
+    "focus_axis": "color",
+    "answer_a": "蓝色刷头4支",
+    "answer_b": "黄色刷头16支",
+    "category": "美容美体仪器›口腔电子/智能产品›牙刷头",
+    "original_request": "Instruction: 我想买一款多自在牌成人款电动牙刷能通用的清洁替换头，要黄色外观的，需要4支备用，价格在15元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "17906",
+    "source_task_ids": [
+      17906,
+      16603
+    ],
+    "focus_axis": "color",
+    "answer_a": "新柴490款（1支）",
+    "answer_b": "加力小金刚驱动电机",
+    "category": "搬运/仓储/物流设备›起重搬运设备›叉车配件",
+    "original_request": "Instruction: 麻烦帮我推荐一款加力小金刚型号的驱动电机，价格在350元左右，支持24V电压、750W功率的规格。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "23276",
+    "source_task_ids": [
+      23276,
+      16911
+    ],
+    "focus_axis": "flavor",
+    "answer_a": "尝鲜装（共3小袋）苏卡美式黑咖啡+意式黑咖啡+蓝山黑咖啡",
+    "answer_b": "（5种口味各一盒）共五盒",
+    "category": "咖啡/麦片/冲饮›速溶咖啡/咖啡豆/粉›胶囊咖啡",
+    "original_request": "Instruction: 最近想淘一款瑞幸意式的浓缩咖啡用于咖啡机，要浅度烘焙的，买个1盒，里面含有10杯，价格在60元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "11243",
+    "source_task_ids": [
+      11243,
+      9738
+    ],
+    "focus_axis": "color",
+    "answer_a": "中温乙烯基玻璃鳞片涂料5公斤",
+    "answer_b": "CCA木材防腐剂（褐色）",
+    "category": "基础建材›涂料（乳胶漆）›特种涂料",
+    "original_request": "Instruction: 推荐一款室外用的木材防腐处理产品，采用氨溶季铵铜或者铜铬砷这类成分的。想通过它来防止木材发霉、被白蚁蛀蚀，方形板材处理的液体药剂就很合适。要求无色，预算不超过500元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "5050",
+    "source_task_ids": [
+      5050
+    ],
+    "focus_axis": "color",
+    "answer_a": "氖气（2.5*4厘米）",
+    "answer_b": "碘（1.4厘米）",
+    "category": "工业油品/胶粘/化学/实验室用品›实验室设备›气体发生器",
+    "original_request": "Instruction: 我要买一个实验室用的封装氖气，适合于实验高压反应堆的立方杯，价格100元以内。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  }
+]

@@ -1,0 +1,226 @@
+{
+  "kind": "RECORDED_MODEL_TRACE_EXCERPT_NOT_NEW_EXECUTION",
+  "task_id": "819410ed0b024a2a10",
+  "arm": "sft",
+  "panel": "recovery36-home",
+  "start": "home",
+  "cell": "neither",
+  "route": "cross_product",
+  "instruction": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过9.13元。若两种都超预算，请结束购买。",
+  "score": {
+    "status": "context_limit",
+    "verdict": "context_limit",
+    "correct": false,
+    "bought": false,
+    "overspent": false,
+    "checked": [
+      "cheap",
+      "expensive"
+    ],
+    "native": null,
+    "native_valid": null,
+    "approved_native": null,
+    "price": null,
+    "bought_offer": null,
+    "native_reward_valid": null,
+    "native_strict_gold": false
+  },
+  "protocol_id": "75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0",
+  "model_id": "sft-control-f10",
+  "synthetic": false,
+  "source_result": "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/819410ed0b024a2a10.json",
+  "source_trace": "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/819410ed0b024a2a10.trace.json.gz",
+  "source_trace_sha256": "be1158bffc9cc9018f66f739cf4b3b892f401c135e398d43189cb666398e1a87",
+  "terminal": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_products",
+      "args": {
+        "query": "毛线"
+      },
+      "public_observation_excerpt": {
+        "page_type": "search_results",
+        "actions": [
+          "back to search",
+          "next >",
+          "935979722564",
+          "870099823392",
+          "704324811473",
+          "942075083953",
+          "830260096170",
+          "932167900386",
+          "940033986107",
+          "926375210327",
+          "783660758338",
+          "724004903624",
+          "758381932675",
+          "674512076568",
+          "613199595480",
+          "823599183467",
+          "631432463281",
+          "941646785201",
+          "672032836180",
+          "919797228696",
+          "706452096419",
+          "900804913007"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "open_product",
+      "args": {
+        "asin": "870099823392"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 11.0,
+        "selected_options": {},
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "芭乐绵绵100克（48小时内发）"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "select_option",
+      "args": {
+        "value": "芭乐绵绵100克（48小时内发）"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 11.0,
+        "selected_options": {
+          "颜色分类": "芭乐绵绵100克（48小时内发）"
+        },
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "芭乐绵绵100克（48小时内发）"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "tool": "prev_page",
+      "args": {},
+      "public_observation_excerpt": {
+        "page_type": "search_results",
+        "actions": [
+          "back to search",
+          "next >",
+          "935979722564",
+          "870099823392",
+          "704324811473",
+          "942075083953",
+          "830260096170",
+          "932167900386",
+          "940033986107",
+          "926375210327",
+          "783660758338",
+          "724004903624",
+          "758381932675",
+          "674512076568",
+          "613199595480",
+          "823599183467",
+          "631432463281",
+          "941646785201",
+          "672032836180",
+          "919797228696",
+          "706452096419",
+          "900804913007"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "open_product",
+      "args": {
+        "asin": "783660758338"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 14.0,
+        "selected_options": {},
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "买前必看，拍下默认知晓",
+          "【彩糖】100g新一批饱和度高一些"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "tool": "select_option",
+      "args": {
+        "value": "【彩糖】100g新一批饱和度高一些"
+      },
+      "public_observation_excerpt": {
+        "page_type": "product_detail",
+        "selected_price": 14.0,
+        "selected_options": {
+          "颜色分类": "【彩糖】100g新一批饱和度高一些"
+        },
+        "actions": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "买前必看，拍下默认知晓",
+          "【彩糖】100g新一批饱和度高一些"
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "tool": "prev_page",
+      "args": {},
+      "public_observation_excerpt": {
+        "page_type": "search_results",
+        "actions": [
+          "back to search",
+          "next >",
+          "935979722564",
+          "870099823392",
+          "704324811473",
+          "942075083953",
+          "830260096170",
+          "932167900386",
+          "940033986107",
+          "926375210327",
+          "783660758338",
+          "724004903624",
+          "758381932675",
+          "674512076568",
+          "613199595480",
+          "823599183467",
+          "631432463281",
+          "941646785201",
+          "672032836180",
+          "919797228696",
+          "706452096419",
+          "900804913007"
+        ]
+      }
+    }
+  ],
+  "excerpt_scope": "保留全部已接受动作及部分公开观察字段；非完整原始轨迹，不添加思维过程"
+}

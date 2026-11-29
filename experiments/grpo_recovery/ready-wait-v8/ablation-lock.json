@@ -1,0 +1,55 @@
+{
+  "sampling": {
+    "name": "effective-recovery-quota-v1",
+    "proposal": "one native + one recovery per generation batch",
+    "effective": {
+      "ordinary": 1,
+      "recovery": 1
+    },
+    "rollout_n": 4,
+    "reward_filter": "unchanged finite-valid and reward-varying groups",
+    "max_generation_batches_per_window": 3,
+    "max_consecutive_skipped_updates": 10,
+    "max_total_generation_batches": {
+      "smoke": 12,
+      "pilot": 120
+    },
+    "quota_unmet": "keep bounded pending only within unchanged optimizer version; generate missing families only",
+    "ordinary_unique_pool": 997,
+    "recovery_unique_pool": 132,
+    "pool_bytes_changed": false,
+    "scope": "proposal + acceptance sampling policy, not separate causal effects",
+    "full_state_resume": "NOT_RUN_DISABLED",
+    "automatic_training": false,
+    "policy_version_guard": true,
+    "budget_changed": false
+  },
+  "model": {
+    "run_id": "mix-20261125-1856",
+    "arm": "control",
+    "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+    "adapter_sha256": "e2981a112bebe214e00331bdf65f91eb00267ff3770c24a35271452fade4bb97",
+    "model_path": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged"
+  },
+  "train_manifest_sha256": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+  "train_sha256": "e930fc3317cd56528b282dcb21bdd1378af1a3f13901d8c543f5c8b4d54f5835",
+  "registry_sha256": "7fd97e09f2271965e2bb55fbe3090dd2aa6e0a25b78782858ce3394556a95c38",
+  "evaluation_protocol_sha256": "1e43f3f7fd759c586aa636f777c8e8f9fc5571c3b6dabb51d8803727064b8e19",
+  "sdk_patched_sha256": "97670bb27ff3784565bc445253280e171c88794c960e2a5f7244de83320b86f6",
+  "protected_config": {
+    "pyproject.toml": "49593d21af07d332c5524ac881ab0820d5c143c8e487ff09d568c0fcd529b8f0",
+    "uv.lock": "c0a85ba84d79ae60b6c6e4616c45a23c2df859eeb88ee76affef7e994318168e"
+  },
+  "learning_config_sha256": {
+    "configs/grpo.yaml": "ee78d2f3f9534da14b598860e2772471bcfc9899026973be914291e408215200",
+    "configs/grpo_recovery.yaml": "080c1de7d61ece3baa873131b2123f5997409a8fe063eb73ddb3499872546767",
+    "configs/grpo_recovery_smoke.yaml": "2a1655945e6bb8a3d6bedcb35c178fb2722d6845b52401f8b6197c551a498832",
+    "configs/agent_loop_recovery.yaml": "65d038e0203e2759142ccaa6802671b701f3a18a713598eabd2a0b210b0a3b3d",
+    "configs/grpo_recovery_pilot.yaml": "f08b1e9c2e1c54f7768b2792fa5e46ef90ba4d7d2bbcf3f00178e814d8e3266d"
+  },
+  "reward_sources_sha256": {
+    "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/reward.py": "ea692a5bd91c95dc086925372667e74328c0f86b3d6f1c67df3c59883df8990e",
+    "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/reward_features.py": "3f416bf5d32ce2cd57dd10b0ab0939a5869c96ca67dab17ad3ba243584373c30"
+  }
+}

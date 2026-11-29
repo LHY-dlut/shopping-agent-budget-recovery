@@ -1,0 +1,6 @@
+{
+  "status": "EXACT_MODULE_TARGETS_WRITTEN",
+  "adapter_sha256": "66a643ed438c8a9ac970e27fdace26c98fc4a46ea5578f0cb68f56ba38edc0ea",
+  "target_modules": 284,
+  "tensor_keys": 568
+}

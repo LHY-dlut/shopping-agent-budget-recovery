@@ -1,0 +1,13 @@
+# Separate fresh diagnostic, never continued/combined into the 20-update arm.
+defaults:
+  - quota20
+  - _self_
+
+shopping_dynamic_sampling:
+  effective_quota:
+    max_total_generation_batches: 12
+
+trainer:
+  total_training_steps: 2
+  save_freq: 2
+

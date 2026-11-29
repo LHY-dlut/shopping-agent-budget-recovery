@@ -1,0 +1,7 @@
+﻿cohort,family,generated_groups,eligible_groups,constant_reward,constant_all_purchase_success,sampling_invalid,optimized_groups
+grpo20,ordinary,130,44,64,44,22,38
+grpo20,recovery,12,4,8,7,0,2
+v7_smoke,recovery,12,5,7,3,0,1
+v7_smoke,ordinary,12,2,8,8,2,1
+v8_smoke,recovery,1,1,0,0,0,1
+v8_smoke,ordinary,12,1,7,7,4,1

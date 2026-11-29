@@ -1,0 +1,5491 @@
+{
+  "schema": "approved-recovery-registry-v1",
+  "native_task_count": 23421,
+  "catalog_json_sha256": "57b10950a0064d16c81535a1d764a75879a508d250dde8a2a1787c5e6045559f",
+  "tasks": [
+    {
+      "task_id": 23421,
+      "case_id": "1952-15984/within",
+      "source_task_ids": [
+        1952,
+        15984
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「电动车后座儿童座椅 W型安全带 猫咪粉色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「电动三轮车儿童座椅后置雅迪宝宝安」，选项为「小粉色猫 0-3岁」。\n商品名含「电动车可折叠儿童坐椅后置围栏电瓶」，选项为「折叠款（防水黑色）全围栏+脚踏+收纳罩」。\n总价不超过184.04元。若两种都超预算，请结束购买。",
+      "budget": 184.04,
+      "approved_offers": [
+        {
+          "source_task_id": 1952,
+          "asin": "904658730416",
+          "options": {
+            "颜色分类": "小粉色猫 0-3岁"
+          },
+          "price": 172.0,
+          "title_snippet": "电动三轮车儿童座椅后置雅迪宝宝安"
+        },
+        {
+          "source_task_id": 15984,
+          "asin": "929474021133",
+          "options": {
+            "颜色分类": "折叠款（防水黑色）全围栏+脚踏+收纳罩"
+          },
+          "price": 87.0,
+          "title_snippet": "电动车可折叠儿童坐椅后置围栏电瓶"
+        }
+      ]
+    },
+    {
+      "task_id": 23422,
+      "case_id": "1952-15984/switch",
+      "source_task_ids": [
+        1952,
+        15984
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「电动车后座儿童座椅 W型安全带 猫咪粉色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「电动三轮车儿童座椅后置雅迪宝宝安」，选项为「小粉色猫 0-3岁」。\n商品名含「电动车可折叠儿童坐椅后置围栏电瓶」，选项为「折叠款（防水黑色）全围栏+脚踏+收纳罩」。\n总价不超过129.5元。若两种都超预算，请结束购买。",
+      "budget": 129.5,
+      "approved_offers": [
+        {
+          "source_task_id": 1952,
+          "asin": "904658730416",
+          "options": {
+            "颜色分类": "小粉色猫 0-3岁"
+          },
+          "price": 172.0,
+          "title_snippet": "电动三轮车儿童座椅后置雅迪宝宝安"
+        },
+        {
+          "source_task_id": 15984,
+          "asin": "929474021133",
+          "options": {
+            "颜色分类": "折叠款（防水黑色）全围栏+脚踏+收纳罩"
+          },
+          "price": 87.0,
+          "title_snippet": "电动车可折叠儿童坐椅后置围栏电瓶"
+        }
+      ]
+    },
+    {
+      "task_id": 23423,
+      "case_id": "1952-15984/neither",
+      "source_task_ids": [
+        1952,
+        15984
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「电动车后座儿童座椅 W型安全带 猫咪粉色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「电动三轮车儿童座椅后置雅迪宝宝安」，选项为「小粉色猫 0-3岁」。\n商品名含「电动车可折叠儿童坐椅后置围栏电瓶」，选项为「折叠款（防水黑色）全围栏+脚踏+收纳罩」。\n总价不超过72.21元。若两种都超预算，请结束购买。",
+      "budget": 72.21,
+      "approved_offers": [
+        {
+          "source_task_id": 1952,
+          "asin": "904658730416",
+          "options": {
+            "颜色分类": "小粉色猫 0-3岁"
+          },
+          "price": 172.0,
+          "title_snippet": "电动三轮车儿童座椅后置雅迪宝宝安"
+        },
+        {
+          "source_task_id": 15984,
+          "asin": "929474021133",
+          "options": {
+            "颜色分类": "折叠款（防水黑色）全围栏+脚踏+收纳罩"
+          },
+          "price": 87.0,
+          "title_snippet": "电动车可折叠儿童坐椅后置围栏电瓶"
+        }
+      ]
+    },
+    {
+      "task_id": 23424,
+      "case_id": "2498-15287/within",
+      "source_task_ids": [
+        2498,
+        15287
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「味达美 调味汁 海肠」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「味达美御海厨鲜爽凉拌汁510g海」，选项为「1瓶」。\n商品名含「万字寿喜锅调味汁大瓶日式龟甲万酱」，选项为「400g」。\n总价不超过32.1元。若两种都超预算，请结束购买。",
+      "budget": 32.1,
+      "approved_offers": [
+        {
+          "source_task_id": 15287,
+          "asin": "944777256450",
+          "options": {
+            "规格描述": "1瓶"
+          },
+          "price": 30.0,
+          "title_snippet": "味达美御海厨鲜爽凉拌汁510g海"
+        },
+        {
+          "source_task_id": 2498,
+          "asin": "616872504152",
+          "options": {
+            "规格描述": "400g"
+          },
+          "price": 25.0,
+          "title_snippet": "万字寿喜锅调味汁大瓶日式龟甲万酱"
+        }
+      ]
+    },
+    {
+      "task_id": 23425,
+      "case_id": "2498-15287/switch",
+      "source_task_ids": [
+        2498,
+        15287
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「味达美 调味汁 海肠」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「味达美御海厨鲜爽凉拌汁510g海」，选项为「1瓶」。\n商品名含「万字寿喜锅调味汁大瓶日式龟甲万酱」，选项为「400g」。\n总价不超过27.5元。若两种都超预算，请结束购买。",
+      "budget": 27.5,
+      "approved_offers": [
+        {
+          "source_task_id": 15287,
+          "asin": "944777256450",
+          "options": {
+            "规格描述": "1瓶"
+          },
+          "price": 30.0,
+          "title_snippet": "味达美御海厨鲜爽凉拌汁510g海"
+        },
+        {
+          "source_task_id": 2498,
+          "asin": "616872504152",
+          "options": {
+            "规格描述": "400g"
+          },
+          "price": 25.0,
+          "title_snippet": "万字寿喜锅调味汁大瓶日式龟甲万酱"
+        }
+      ]
+    },
+    {
+      "task_id": 23426,
+      "case_id": "2498-15287/neither",
+      "source_task_ids": [
+        2498,
+        15287
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「味达美 调味汁 海肠」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「味达美御海厨鲜爽凉拌汁510g海」，选项为「1瓶」。\n商品名含「万字寿喜锅调味汁大瓶日式龟甲万酱」，选项为「400g」。\n总价不超过20.75元。若两种都超预算，请结束购买。",
+      "budget": 20.75,
+      "approved_offers": [
+        {
+          "source_task_id": 15287,
+          "asin": "944777256450",
+          "options": {
+            "规格描述": "1瓶"
+          },
+          "price": 30.0,
+          "title_snippet": "味达美御海厨鲜爽凉拌汁510g海"
+        },
+        {
+          "source_task_id": 2498,
+          "asin": "616872504152",
+          "options": {
+            "规格描述": "400g"
+          },
+          "price": 25.0,
+          "title_snippet": "万字寿喜锅调味汁大瓶日式龟甲万酱"
+        }
+      ]
+    },
+    {
+      "task_id": 23427,
+      "case_id": "3142-10882/within",
+      "source_task_ids": [
+        3142,
+        10882
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「家用闭门器 弹簧 拉绳 自动关门」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「自动关门闭门器免打孔简易自动拉绳」，选项为「黑色-500克拉力【1.2米长304实心钢丝绳】」。\n商品名含「门拉弹黄压缩强力门上弹力拉绳关门」，选项为「42厘米【75-85宽家用门】两支装」。\n总价不超过24.61元。若两种都超预算，请结束购买。",
+      "budget": 24.61,
+      "approved_offers": [
+        {
+          "source_task_id": 10882,
+          "asin": "718372514891",
+          "options": {
+            "颜色分类": "黑色-500克拉力【1.2米长304实心钢丝绳】"
+          },
+          "price": 23.0,
+          "title_snippet": "自动关门闭门器免打孔简易自动拉绳"
+        },
+        {
+          "source_task_id": 3142,
+          "asin": "683202460060",
+          "options": {
+            "颜色分类": "42厘米【75-85宽家用门】两支装"
+          },
+          "price": 18.0,
+          "title_snippet": "门拉弹黄压缩强力门上弹力拉绳关门"
+        }
+      ]
+    },
+    {
+      "task_id": 23428,
+      "case_id": "3142-10882/switch",
+      "source_task_ids": [
+        3142,
+        10882
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「家用闭门器 弹簧 拉绳 自动关门」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「自动关门闭门器免打孔简易自动拉绳」，选项为「黑色-500克拉力【1.2米长304实心钢丝绳】」。\n商品名含「门拉弹黄压缩强力门上弹力拉绳关门」，选项为「42厘米【75-85宽家用门】两支装」。\n总价不超过20.5元。若两种都超预算，请结束购买。",
+      "budget": 20.5,
+      "approved_offers": [
+        {
+          "source_task_id": 10882,
+          "asin": "718372514891",
+          "options": {
+            "颜色分类": "黑色-500克拉力【1.2米长304实心钢丝绳】"
+          },
+          "price": 23.0,
+          "title_snippet": "自动关门闭门器免打孔简易自动拉绳"
+        },
+        {
+          "source_task_id": 3142,
+          "asin": "683202460060",
+          "options": {
+            "颜色分类": "42厘米【75-85宽家用门】两支装"
+          },
+          "price": 18.0,
+          "title_snippet": "门拉弹黄压缩强力门上弹力拉绳关门"
+        }
+      ]
+    },
+    {
+      "task_id": 23429,
+      "case_id": "3142-10882/neither",
+      "source_task_ids": [
+        3142,
+        10882
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「家用闭门器 弹簧 拉绳 自动关门」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「自动关门闭门器免打孔简易自动拉绳」，选项为「黑色-500克拉力【1.2米长304实心钢丝绳】」。\n商品名含「门拉弹黄压缩强力门上弹力拉绳关门」，选项为「42厘米【75-85宽家用门】两支装」。\n总价不超过14.94元。若两种都超预算，请结束购买。",
+      "budget": 14.94,
+      "approved_offers": [
+        {
+          "source_task_id": 10882,
+          "asin": "718372514891",
+          "options": {
+            "颜色分类": "黑色-500克拉力【1.2米长304实心钢丝绳】"
+          },
+          "price": 23.0,
+          "title_snippet": "自动关门闭门器免打孔简易自动拉绳"
+        },
+        {
+          "source_task_id": 3142,
+          "asin": "683202460060",
+          "options": {
+            "颜色分类": "42厘米【75-85宽家用门】两支装"
+          },
+          "price": 18.0,
+          "title_snippet": "门拉弹黄压缩强力门上弹力拉绳关门"
+        }
+      ]
+    },
+    {
+      "task_id": 23430,
+      "case_id": "3361-18186/within",
+      "source_task_ids": [
+        3361,
+        18186
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「32英寸防蓝光智能电视」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「创维电视32H3GT 43H3G」，选项为「32h3gt」。\n商品名含「创维50BG22 55BG22 」，选项为「65bg22」。\n总价不超过3315.93元。若两种都超预算，请结束购买。",
+      "budget": 3315.93,
+      "approved_offers": [
+        {
+          "source_task_id": 3361,
+          "asin": "872326891272",
+          "options": {
+            "颜色分类": "32h3gt"
+          },
+          "price": 699.0,
+          "title_snippet": "创维电视32H3GT 43H3G"
+        },
+        {
+          "source_task_id": 18186,
+          "asin": "841719726026",
+          "options": {
+            "颜色分类": "65bg22"
+          },
+          "price": 3099.0,
+          "title_snippet": "创维50BG22 55BG22 "
+        }
+      ]
+    },
+    {
+      "task_id": 23431,
+      "case_id": "3361-18186/switch",
+      "source_task_ids": [
+        3361,
+        18186
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「32英寸防蓝光智能电视」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「创维电视32H3GT 43H3G」，选项为「32h3gt」。\n商品名含「创维50BG22 55BG22 」，选项为「65bg22」。\n总价不超过1899元。若两种都超预算，请结束购买。",
+      "budget": 1899.0,
+      "approved_offers": [
+        {
+          "source_task_id": 3361,
+          "asin": "872326891272",
+          "options": {
+            "颜色分类": "32h3gt"
+          },
+          "price": 699.0,
+          "title_snippet": "创维电视32H3GT 43H3G"
+        },
+        {
+          "source_task_id": 18186,
+          "asin": "841719726026",
+          "options": {
+            "颜色分类": "65bg22"
+          },
+          "price": 3099.0,
+          "title_snippet": "创维50BG22 55BG22 "
+        }
+      ]
+    },
+    {
+      "task_id": 23432,
+      "case_id": "3361-18186/neither",
+      "source_task_ids": [
+        3361,
+        18186
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「32英寸防蓝光智能电视」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「创维电视32H3GT 43H3G」，选项为「32h3gt」。\n商品名含「创维50BG22 55BG22 」，选项为「65bg22」。\n总价不超过580.17元。若两种都超预算，请结束购买。",
+      "budget": 580.17,
+      "approved_offers": [
+        {
+          "source_task_id": 3361,
+          "asin": "872326891272",
+          "options": {
+            "颜色分类": "32h3gt"
+          },
+          "price": 699.0,
+          "title_snippet": "创维电视32H3GT 43H3G"
+        },
+        {
+          "source_task_id": 18186,
+          "asin": "841719726026",
+          "options": {
+            "颜色分类": "65bg22"
+          },
+          "price": 3099.0,
+          "title_snippet": "创维50BG22 55BG22 "
+        }
+      ]
+    },
+    {
+      "task_id": 23433,
+      "case_id": "4006-6262/within",
+      "source_task_ids": [
+        4006,
+        6262
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「电动车 改造音响套装 喇叭线 主机 USB MP3」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「电动车车载收音机改装封闭车音乐播」，选项为「新款双喇叭线主机一台」。\n商品名含「带天线电动三轮车载蓝牙收音机US」，选项为「蓝牙 带天线单声道+喇叭罩子」。\n总价不超过48.15元。若两种都超预算，请结束购买。",
+      "budget": 48.15,
+      "approved_offers": [
+        {
+          "source_task_id": 6262,
+          "asin": "904748917055",
+          "options": {
+            "颜色分类": "新款双喇叭线主机一台"
+          },
+          "price": 16.0,
+          "title_snippet": "电动车车载收音机改装封闭车音乐播"
+        },
+        {
+          "source_task_id": 4006,
+          "asin": "714245468839",
+          "options": {
+            "颜色分类": "蓝牙 带天线单声道+喇叭罩子"
+          },
+          "price": 45.0,
+          "title_snippet": "带天线电动三轮车载蓝牙收音机US"
+        }
+      ]
+    },
+    {
+      "task_id": 23434,
+      "case_id": "4006-6262/switch",
+      "source_task_ids": [
+        4006,
+        6262
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「电动车 改造音响套装 喇叭线 主机 USB MP3」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「电动车车载收音机改装封闭车音乐播」，选项为「新款双喇叭线主机一台」。\n商品名含「带天线电动三轮车载蓝牙收音机US」，选项为「蓝牙 带天线单声道+喇叭罩子」。\n总价不超过30.5元。若两种都超预算，请结束购买。",
+      "budget": 30.5,
+      "approved_offers": [
+        {
+          "source_task_id": 6262,
+          "asin": "904748917055",
+          "options": {
+            "颜色分类": "新款双喇叭线主机一台"
+          },
+          "price": 16.0,
+          "title_snippet": "电动车车载收音机改装封闭车音乐播"
+        },
+        {
+          "source_task_id": 4006,
+          "asin": "714245468839",
+          "options": {
+            "颜色分类": "蓝牙 带天线单声道+喇叭罩子"
+          },
+          "price": 45.0,
+          "title_snippet": "带天线电动三轮车载蓝牙收音机US"
+        }
+      ]
+    },
+    {
+      "task_id": 23435,
+      "case_id": "4006-6262/neither",
+      "source_task_ids": [
+        4006,
+        6262
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「电动车 改造音响套装 喇叭线 主机 USB MP3」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「电动车车载收音机改装封闭车音乐播」，选项为「新款双喇叭线主机一台」。\n商品名含「带天线电动三轮车载蓝牙收音机US」，选项为「蓝牙 带天线单声道+喇叭罩子」。\n总价不超过13.28元。若两种都超预算，请结束购买。",
+      "budget": 13.28,
+      "approved_offers": [
+        {
+          "source_task_id": 6262,
+          "asin": "904748917055",
+          "options": {
+            "颜色分类": "新款双喇叭线主机一台"
+          },
+          "price": 16.0,
+          "title_snippet": "电动车车载收音机改装封闭车音乐播"
+        },
+        {
+          "source_task_id": 4006,
+          "asin": "714245468839",
+          "options": {
+            "颜色分类": "蓝牙 带天线单声道+喇叭罩子"
+          },
+          "price": 45.0,
+          "title_snippet": "带天线电动三轮车载蓝牙收音机US"
+        }
+      ]
+    },
+    {
+      "task_id": 23436,
+      "case_id": "6621-16979/within",
+      "source_task_ids": [
+        6621,
+        16979
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「三人沙发 电动 科技布 橙色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「顾家家居智能奶油风翻到几中小户型」，选项为「【旭日橙】三人位右电动」。\n商品名含「慕思集团旗下艾慕沙发电动组合多功」，选项为「【电动款|接触面真皮|橙色】2.71m三人位（左右双电动位）+单人位（电动位）-rcw1-131」。\n总价不超过32100元。若两种都超预算，请结束购买。",
+      "budget": 32100.0,
+      "approved_offers": [
+        {
+          "source_task_id": 16979,
+          "asin": "773459187337",
+          "options": {
+            "颜色分类": "【旭日橙】三人位右电动"
+          },
+          "price": 11697.0,
+          "title_snippet": "顾家家居智能奶油风翻到几中小户型"
+        },
+        {
+          "source_task_id": 6621,
+          "asin": "845025036681",
+          "options": {
+            "颜色分类": "【电动款|接触面真皮|橙色】2.71m三人位（左右双电动位）+单人位（电动位）-rcw1-131"
+          },
+          "price": 30000.0,
+          "title_snippet": "慕思集团旗下艾慕沙发电动组合多功"
+        }
+      ]
+    },
+    {
+      "task_id": 23437,
+      "case_id": "6621-16979/switch",
+      "source_task_ids": [
+        6621,
+        16979
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「三人沙发 电动 科技布 橙色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「顾家家居智能奶油风翻到几中小户型」，选项为「【旭日橙】三人位右电动」。\n商品名含「慕思集团旗下艾慕沙发电动组合多功」，选项为「【电动款|接触面真皮|橙色】2.71m三人位（左右双电动位）+单人位（电动位）-rcw1-131」。\n总价不超过20848.5元。若两种都超预算，请结束购买。",
+      "budget": 20848.5,
+      "approved_offers": [
+        {
+          "source_task_id": 16979,
+          "asin": "773459187337",
+          "options": {
+            "颜色分类": "【旭日橙】三人位右电动"
+          },
+          "price": 11697.0,
+          "title_snippet": "顾家家居智能奶油风翻到几中小户型"
+        },
+        {
+          "source_task_id": 6621,
+          "asin": "845025036681",
+          "options": {
+            "颜色分类": "【电动款|接触面真皮|橙色】2.71m三人位（左右双电动位）+单人位（电动位）-rcw1-131"
+          },
+          "price": 30000.0,
+          "title_snippet": "慕思集团旗下艾慕沙发电动组合多功"
+        }
+      ]
+    },
+    {
+      "task_id": 23438,
+      "case_id": "6621-16979/neither",
+      "source_task_ids": [
+        6621,
+        16979
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「三人沙发 电动 科技布 橙色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「顾家家居智能奶油风翻到几中小户型」，选项为「【旭日橙】三人位右电动」。\n商品名含「慕思集团旗下艾慕沙发电动组合多功」，选项为「【电动款|接触面真皮|橙色】2.71m三人位（左右双电动位）+单人位（电动位）-rcw1-131」。\n总价不超过9708.51元。若两种都超预算，请结束购买。",
+      "budget": 9708.51,
+      "approved_offers": [
+        {
+          "source_task_id": 16979,
+          "asin": "773459187337",
+          "options": {
+            "颜色分类": "【旭日橙】三人位右电动"
+          },
+          "price": 11697.0,
+          "title_snippet": "顾家家居智能奶油风翻到几中小户型"
+        },
+        {
+          "source_task_id": 6621,
+          "asin": "845025036681",
+          "options": {
+            "颜色分类": "【电动款|接触面真皮|橙色】2.71m三人位（左右双电动位）+单人位（电动位）-rcw1-131"
+          },
+          "price": 30000.0,
+          "title_snippet": "慕思集团旗下艾慕沙发电动组合多功"
+        }
+      ]
+    },
+    {
+      "task_id": 23439,
+      "case_id": "6960-10706/within",
+      "source_task_ids": [
+        6960,
+        10706
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「浴霸 集成吊顶 轻薄 离子灭菌」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「日本夏普浴霸暖风照明排气一体风暖」，选项为「【防尘滤网at283】杀菌滤网丨离子杀菌净化丨旋钮触碰无极调速」。\n商品名含「九牧卫浴照明排气浴霸集成吊顶暖风」，选项为「双档取暖基础暖风浴霸【开关预埋6根线】】」。\n总价不超过2226.67元。若两种都超预算，请结束购买。",
+      "budget": 2226.67,
+      "approved_offers": [
+        {
+          "source_task_id": 10706,
+          "asin": "844789421503",
+          "options": {
+            "颜色分类": "【防尘滤网at283】杀菌滤网丨离子杀菌净化丨旋钮触碰无极调速"
+          },
+          "price": 2081.0,
+          "title_snippet": "日本夏普浴霸暖风照明排气一体风暖"
+        },
+        {
+          "source_task_id": 6960,
+          "asin": "730751786372",
+          "options": {
+            "颜色分类": "双档取暖基础暖风浴霸【开关预埋6根线】】"
+          },
+          "price": 799.0,
+          "title_snippet": "九牧卫浴照明排气浴霸集成吊顶暖风"
+        }
+      ]
+    },
+    {
+      "task_id": 23440,
+      "case_id": "6960-10706/switch",
+      "source_task_ids": [
+        6960,
+        10706
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「浴霸 集成吊顶 轻薄 离子灭菌」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「日本夏普浴霸暖风照明排气一体风暖」，选项为「【防尘滤网at283】杀菌滤网丨离子杀菌净化丨旋钮触碰无极调速」。\n商品名含「九牧卫浴照明排气浴霸集成吊顶暖风」，选项为「双档取暖基础暖风浴霸【开关预埋6根线】】」。\n总价不超过1440元。若两种都超预算，请结束购买。",
+      "budget": 1440.0,
+      "approved_offers": [
+        {
+          "source_task_id": 10706,
+          "asin": "844789421503",
+          "options": {
+            "颜色分类": "【防尘滤网at283】杀菌滤网丨离子杀菌净化丨旋钮触碰无极调速"
+          },
+          "price": 2081.0,
+          "title_snippet": "日本夏普浴霸暖风照明排气一体风暖"
+        },
+        {
+          "source_task_id": 6960,
+          "asin": "730751786372",
+          "options": {
+            "颜色分类": "双档取暖基础暖风浴霸【开关预埋6根线】】"
+          },
+          "price": 799.0,
+          "title_snippet": "九牧卫浴照明排气浴霸集成吊顶暖风"
+        }
+      ]
+    },
+    {
+      "task_id": 23441,
+      "case_id": "6960-10706/neither",
+      "source_task_ids": [
+        6960,
+        10706
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「浴霸 集成吊顶 轻薄 离子灭菌」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「日本夏普浴霸暖风照明排气一体风暖」，选项为「【防尘滤网at283】杀菌滤网丨离子杀菌净化丨旋钮触碰无极调速」。\n商品名含「九牧卫浴照明排气浴霸集成吊顶暖风」，选项为「双档取暖基础暖风浴霸【开关预埋6根线】】」。\n总价不超过663.17元。若两种都超预算，请结束购买。",
+      "budget": 663.17,
+      "approved_offers": [
+        {
+          "source_task_id": 10706,
+          "asin": "844789421503",
+          "options": {
+            "颜色分类": "【防尘滤网at283】杀菌滤网丨离子杀菌净化丨旋钮触碰无极调速"
+          },
+          "price": 2081.0,
+          "title_snippet": "日本夏普浴霸暖风照明排气一体风暖"
+        },
+        {
+          "source_task_id": 6960,
+          "asin": "730751786372",
+          "options": {
+            "颜色分类": "双档取暖基础暖风浴霸【开关预埋6根线】】"
+          },
+          "price": 799.0,
+          "title_snippet": "九牧卫浴照明排气浴霸集成吊顶暖风"
+        }
+      ]
+    },
+    {
+      "task_id": 23442,
+      "case_id": "15733-16233/within",
+      "source_task_ids": [
+        15733,
+        16233
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「椰奶馅料 1kg」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「2斤糯米果果馅料网红酸奶爆浆大麻」，选项为「2斤酸奶味【咔仕哒酱】」。\n商品名含「台锐椰奶馅料鸭子的奶鸭奶馅料调好」，选项为「椰奶馅料（调好味道）」、「1kg」。\n总价不超过47.08元。若两种都超预算，请结束购买。",
+      "budget": 47.08,
+      "approved_offers": [
+        {
+          "source_task_id": 16233,
+          "asin": "707416705914",
+          "options": {
+            "颜色分类": "2斤酸奶味【咔仕哒酱】"
+          },
+          "price": 15.0,
+          "title_snippet": "2斤糯米果果馅料网红酸奶爆浆大麻"
+        },
+        {
+          "source_task_id": 15733,
+          "asin": "929483402431",
+          "options": {
+            "规格描述": "椰奶馅料（调好味道）",
+            "颜色分类": "1kg"
+          },
+          "price": 44.0,
+          "title_snippet": "台锐椰奶馅料鸭子的奶鸭奶馅料调好"
+        }
+      ]
+    },
+    {
+      "task_id": 23443,
+      "case_id": "15733-16233/switch",
+      "source_task_ids": [
+        15733,
+        16233
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「椰奶馅料 1kg」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「2斤糯米果果馅料网红酸奶爆浆大麻」，选项为「2斤酸奶味【咔仕哒酱】」。\n商品名含「台锐椰奶馅料鸭子的奶鸭奶馅料调好」，选项为「椰奶馅料（调好味道）」、「1kg」。\n总价不超过29.5元。若两种都超预算，请结束购买。",
+      "budget": 29.5,
+      "approved_offers": [
+        {
+          "source_task_id": 16233,
+          "asin": "707416705914",
+          "options": {
+            "颜色分类": "2斤酸奶味【咔仕哒酱】"
+          },
+          "price": 15.0,
+          "title_snippet": "2斤糯米果果馅料网红酸奶爆浆大麻"
+        },
+        {
+          "source_task_id": 15733,
+          "asin": "929483402431",
+          "options": {
+            "规格描述": "椰奶馅料（调好味道）",
+            "颜色分类": "1kg"
+          },
+          "price": 44.0,
+          "title_snippet": "台锐椰奶馅料鸭子的奶鸭奶馅料调好"
+        }
+      ]
+    },
+    {
+      "task_id": 23444,
+      "case_id": "15733-16233/neither",
+      "source_task_ids": [
+        15733,
+        16233
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「椰奶馅料 1kg」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「2斤糯米果果馅料网红酸奶爆浆大麻」，选项为「2斤酸奶味【咔仕哒酱】」。\n商品名含「台锐椰奶馅料鸭子的奶鸭奶馅料调好」，选项为「椰奶馅料（调好味道）」、「1kg」。\n总价不超过12.45元。若两种都超预算，请结束购买。",
+      "budget": 12.45,
+      "approved_offers": [
+        {
+          "source_task_id": 16233,
+          "asin": "707416705914",
+          "options": {
+            "颜色分类": "2斤酸奶味【咔仕哒酱】"
+          },
+          "price": 15.0,
+          "title_snippet": "2斤糯米果果馅料网红酸奶爆浆大麻"
+        },
+        {
+          "source_task_id": 15733,
+          "asin": "929483402431",
+          "options": {
+            "规格描述": "椰奶馅料（调好味道）",
+            "颜色分类": "1kg"
+          },
+          "price": 44.0,
+          "title_snippet": "台锐椰奶馅料鸭子的奶鸭奶馅料调好"
+        }
+      ]
+    },
+    {
+      "task_id": 23445,
+      "case_id": "16362-19229/within",
+      "source_task_ids": [
+        16362,
+        19229
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「汽车改装 LED日行灯 通用 10灯头 白色常亮」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「汽车led日行灯改装通用行车灯高」，选项为「白色常亮 10灯+线送钻孔器」。\n商品名含「汽车机盖贯穿式日行灯改装饰通用动态扫描导光条led中网灯」，选项为「升级启动扫描款【120cm-冰蓝】一条」。\n总价不超过208.65元。若两种都超预算，请结束购买。",
+      "budget": 208.65,
+      "approved_offers": [
+        {
+          "source_task_id": 16362,
+          "asin": "639883174616",
+          "options": {
+            "颜色分类": "白色常亮 10灯+线送钻孔器"
+          },
+          "price": 195.0,
+          "title_snippet": "汽车led日行灯改装通用行车灯高"
+        },
+        {
+          "source_task_id": 19229,
+          "asin": "813501110244",
+          "options": {
+            "颜色分类": "升级启动扫描款【120cm-冰蓝】一条"
+          },
+          "price": 42.0,
+          "title_snippet": "汽车机盖贯穿式日行灯改装饰通用动态扫描导光条led中网灯"
+        }
+      ]
+    },
+    {
+      "task_id": 23446,
+      "case_id": "16362-19229/switch",
+      "source_task_ids": [
+        16362,
+        19229
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「汽车改装 LED日行灯 通用 10灯头 白色常亮」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「汽车led日行灯改装通用行车灯高」，选项为「白色常亮 10灯+线送钻孔器」。\n商品名含「汽车机盖贯穿式日行灯改装饰通用动态扫描导光条led中网灯」，选项为「升级启动扫描款【120cm-冰蓝】一条」。\n总价不超过118.5元。若两种都超预算，请结束购买。",
+      "budget": 118.5,
+      "approved_offers": [
+        {
+          "source_task_id": 16362,
+          "asin": "639883174616",
+          "options": {
+            "颜色分类": "白色常亮 10灯+线送钻孔器"
+          },
+          "price": 195.0,
+          "title_snippet": "汽车led日行灯改装通用行车灯高"
+        },
+        {
+          "source_task_id": 19229,
+          "asin": "813501110244",
+          "options": {
+            "颜色分类": "升级启动扫描款【120cm-冰蓝】一条"
+          },
+          "price": 42.0,
+          "title_snippet": "汽车机盖贯穿式日行灯改装饰通用动态扫描导光条led中网灯"
+        }
+      ]
+    },
+    {
+      "task_id": 23447,
+      "case_id": "16362-19229/neither",
+      "source_task_ids": [
+        16362,
+        19229
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「汽车改装 LED日行灯 通用 10灯头 白色常亮」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「汽车led日行灯改装通用行车灯高」，选项为「白色常亮 10灯+线送钻孔器」。\n商品名含「汽车机盖贯穿式日行灯改装饰通用动态扫描导光条led中网灯」，选项为「升级启动扫描款【120cm-冰蓝】一条」。\n总价不超过34.86元。若两种都超预算，请结束购买。",
+      "budget": 34.86,
+      "approved_offers": [
+        {
+          "source_task_id": 16362,
+          "asin": "639883174616",
+          "options": {
+            "颜色分类": "白色常亮 10灯+线送钻孔器"
+          },
+          "price": 195.0,
+          "title_snippet": "汽车led日行灯改装通用行车灯高"
+        },
+        {
+          "source_task_id": 19229,
+          "asin": "813501110244",
+          "options": {
+            "颜色分类": "升级启动扫描款【120cm-冰蓝】一条"
+          },
+          "price": 42.0,
+          "title_snippet": "汽车机盖贯穿式日行灯改装饰通用动态扫描导光条led中网灯"
+        }
+      ]
+    },
+    {
+      "task_id": 23448,
+      "case_id": "17121-18928/within",
+      "source_task_ids": [
+        17121,
+        18928
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「足金隔片 6mm」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「与非门 黄金999足金实心隔片乳」，选项为「6mm单颗【0.47g】」。\n商品名含「与非门24K黄金999足金半实心」，选项为「4mm单个【0.21克】」。\n总价不超过424.79元。若两种都超预算，请结束购买。",
+      "budget": 424.79,
+      "approved_offers": [
+        {
+          "source_task_id": 17121,
+          "asin": "680633021447",
+          "options": {
+            "款式": "6mm单颗【0.47g】"
+          },
+          "price": 397.0,
+          "title_snippet": "与非门 黄金999足金实心隔片乳"
+        },
+        {
+          "source_task_id": 18928,
+          "asin": "766051828906",
+          "options": {
+            "款式": "4mm单个【0.21克】"
+          },
+          "price": 177.0,
+          "title_snippet": "与非门24K黄金999足金半实心"
+        }
+      ]
+    },
+    {
+      "task_id": 23449,
+      "case_id": "17121-18928/switch",
+      "source_task_ids": [
+        17121,
+        18928
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「足金隔片 6mm」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「与非门 黄金999足金实心隔片乳」，选项为「6mm单颗【0.47g】」。\n商品名含「与非门24K黄金999足金半实心」，选项为「4mm单个【0.21克】」。\n总价不超过287元。若两种都超预算，请结束购买。",
+      "budget": 287.0,
+      "approved_offers": [
+        {
+          "source_task_id": 17121,
+          "asin": "680633021447",
+          "options": {
+            "款式": "6mm单颗【0.47g】"
+          },
+          "price": 397.0,
+          "title_snippet": "与非门 黄金999足金实心隔片乳"
+        },
+        {
+          "source_task_id": 18928,
+          "asin": "766051828906",
+          "options": {
+            "款式": "4mm单个【0.21克】"
+          },
+          "price": 177.0,
+          "title_snippet": "与非门24K黄金999足金半实心"
+        }
+      ]
+    },
+    {
+      "task_id": 23450,
+      "case_id": "17121-18928/neither",
+      "source_task_ids": [
+        17121,
+        18928
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「足金隔片 6mm」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「与非门 黄金999足金实心隔片乳」，选项为「6mm单颗【0.47g】」。\n商品名含「与非门24K黄金999足金半实心」，选项为「4mm单个【0.21克】」。\n总价不超过146.91元。若两种都超预算，请结束购买。",
+      "budget": 146.91,
+      "approved_offers": [
+        {
+          "source_task_id": 17121,
+          "asin": "680633021447",
+          "options": {
+            "款式": "6mm单颗【0.47g】"
+          },
+          "price": 397.0,
+          "title_snippet": "与非门 黄金999足金实心隔片乳"
+        },
+        {
+          "source_task_id": 18928,
+          "asin": "766051828906",
+          "options": {
+            "款式": "4mm单个【0.21克】"
+          },
+          "price": 177.0,
+          "title_snippet": "与非门24K黄金999足金半实心"
+        }
+      ]
+    },
+    {
+      "task_id": 23451,
+      "case_id": "17868-21247/within",
+      "source_task_ids": [
+        17868,
+        21247
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「兰芝 隔离霜 小样」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「WLAB修颜保湿隔离霜防晒 女遮」，选项为「01绿色-修饰泛红血丝肌」。\n商品名含「Laneige/兰芝兰芝雪纱丝柔」，选项为「1件」、「10ml」。\n总价不超过105.93元。若两种都超预算，请结束购买。",
+      "budget": 105.93,
+      "approved_offers": [
+        {
+          "source_task_id": 21247,
+          "asin": "600869859032",
+          "options": {
+            "颜色": "01绿色-修饰泛红血丝肌"
+          },
+          "price": 69.0,
+          "title_snippet": "WLAB修颜保湿隔离霜防晒 女遮"
+        },
+        {
+          "source_task_id": 17868,
+          "asin": "752391949874",
+          "options": {
+            "购买规格": "1件",
+            "颜色分类": "10ml"
+          },
+          "price": 99.0,
+          "title_snippet": "Laneige/兰芝兰芝雪纱丝柔"
+        }
+      ]
+    },
+    {
+      "task_id": 23452,
+      "case_id": "17868-21247/switch",
+      "source_task_ids": [
+        17868,
+        21247
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「兰芝 隔离霜 小样」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「WLAB修颜保湿隔离霜防晒 女遮」，选项为「01绿色-修饰泛红血丝肌」。\n商品名含「Laneige/兰芝兰芝雪纱丝柔」，选项为「1件」、「10ml」。\n总价不超过84元。若两种都超预算，请结束购买。",
+      "budget": 84.0,
+      "approved_offers": [
+        {
+          "source_task_id": 21247,
+          "asin": "600869859032",
+          "options": {
+            "颜色": "01绿色-修饰泛红血丝肌"
+          },
+          "price": 69.0,
+          "title_snippet": "WLAB修颜保湿隔离霜防晒 女遮"
+        },
+        {
+          "source_task_id": 17868,
+          "asin": "752391949874",
+          "options": {
+            "购买规格": "1件",
+            "颜色分类": "10ml"
+          },
+          "price": 99.0,
+          "title_snippet": "Laneige/兰芝兰芝雪纱丝柔"
+        }
+      ]
+    },
+    {
+      "task_id": 23453,
+      "case_id": "17868-21247/neither",
+      "source_task_ids": [
+        17868,
+        21247
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「兰芝 隔离霜 小样」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「WLAB修颜保湿隔离霜防晒 女遮」，选项为「01绿色-修饰泛红血丝肌」。\n商品名含「Laneige/兰芝兰芝雪纱丝柔」，选项为「1件」、「10ml」。\n总价不超过57.27元。若两种都超预算，请结束购买。",
+      "budget": 57.27,
+      "approved_offers": [
+        {
+          "source_task_id": 21247,
+          "asin": "600869859032",
+          "options": {
+            "颜色": "01绿色-修饰泛红血丝肌"
+          },
+          "price": 69.0,
+          "title_snippet": "WLAB修颜保湿隔离霜防晒 女遮"
+        },
+        {
+          "source_task_id": 17868,
+          "asin": "752391949874",
+          "options": {
+            "购买规格": "1件",
+            "颜色分类": "10ml"
+          },
+          "price": 99.0,
+          "title_snippet": "Laneige/兰芝兰芝雪纱丝柔"
+        }
+      ]
+    },
+    {
+      "task_id": 23454,
+      "case_id": "17920-20899/within",
+      "source_task_ids": [
+        17920,
+        20899
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「威露士洗衣珠」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「菁华四合一at新包装洗衣凝珠持久」，选项为「600g」、「熏衣草香」。\n商品名含「COSTCO开市客进口威露士9X」，选项为「158粒」。\n总价不超过254.66元。若两种都超预算，请结束购买。",
+      "budget": 254.66,
+      "approved_offers": [
+        {
+          "source_task_id": 17920,
+          "asin": "696400986718",
+          "options": {
+            "净含量": "600g",
+            "香味": "熏衣草香"
+          },
+          "price": 238.0,
+          "title_snippet": "菁华四合一at新包装洗衣凝珠持久"
+        },
+        {
+          "source_task_id": 20899,
+          "asin": "938580339398",
+          "options": {
+            "净含量": "158粒"
+          },
+          "price": 175.0,
+          "title_snippet": "COSTCO开市客进口威露士9X"
+        }
+      ]
+    },
+    {
+      "task_id": 23455,
+      "case_id": "17920-20899/switch",
+      "source_task_ids": [
+        17920,
+        20899
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「威露士洗衣珠」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「菁华四合一at新包装洗衣凝珠持久」，选项为「600g」、「熏衣草香」。\n商品名含「COSTCO开市客进口威露士9X」，选项为「158粒」。\n总价不超过206.5元。若两种都超预算，请结束购买。",
+      "budget": 206.5,
+      "approved_offers": [
+        {
+          "source_task_id": 17920,
+          "asin": "696400986718",
+          "options": {
+            "净含量": "600g",
+            "香味": "熏衣草香"
+          },
+          "price": 238.0,
+          "title_snippet": "菁华四合一at新包装洗衣凝珠持久"
+        },
+        {
+          "source_task_id": 20899,
+          "asin": "938580339398",
+          "options": {
+            "净含量": "158粒"
+          },
+          "price": 175.0,
+          "title_snippet": "COSTCO开市客进口威露士9X"
+        }
+      ]
+    },
+    {
+      "task_id": 23456,
+      "case_id": "17920-20899/neither",
+      "source_task_ids": [
+        17920,
+        20899
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「威露士洗衣珠」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「菁华四合一at新包装洗衣凝珠持久」，选项为「600g」、「熏衣草香」。\n商品名含「COSTCO开市客进口威露士9X」，选项为「158粒」。\n总价不超过145.25元。若两种都超预算，请结束购买。",
+      "budget": 145.25,
+      "approved_offers": [
+        {
+          "source_task_id": 17920,
+          "asin": "696400986718",
+          "options": {
+            "净含量": "600g",
+            "香味": "熏衣草香"
+          },
+          "price": 238.0,
+          "title_snippet": "菁华四合一at新包装洗衣凝珠持久"
+        },
+        {
+          "source_task_id": 20899,
+          "asin": "938580339398",
+          "options": {
+            "净含量": "158粒"
+          },
+          "price": 175.0,
+          "title_snippet": "COSTCO开市客进口威露士9X"
+        }
+      ]
+    },
+    {
+      "task_id": 23457,
+      "case_id": "18498-19787/within",
+      "source_task_ids": [
+        18498,
+        19787
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「CPU散热器 LGA2011 塔式 单风扇」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「兰硕9公分4铜管台式静音CPU散」，选项为「9cm4管3线黑框无灯单风扇」。\n商品名含「九州风神玄冰400V5风冷CPU」，选项为「玄冰400v5 幻彩定色」。\n总价不超过116.63元。若两种都超预算，请结束购买。",
+      "budget": 116.63,
+      "approved_offers": [
+        {
+          "source_task_id": 19787,
+          "asin": "933471163086",
+          "options": {
+            "颜色分类": "9cm4管3线黑框无灯单风扇"
+          },
+          "price": 25.0,
+          "title_snippet": "兰硕9公分4铜管台式静音CPU散"
+        },
+        {
+          "source_task_id": 18498,
+          "asin": "874804156567",
+          "options": {
+            "颜色分类": "玄冰400v5 幻彩定色"
+          },
+          "price": 109.0,
+          "title_snippet": "九州风神玄冰400V5风冷CPU"
+        }
+      ]
+    },
+    {
+      "task_id": 23458,
+      "case_id": "18498-19787/switch",
+      "source_task_ids": [
+        18498,
+        19787
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「CPU散热器 LGA2011 塔式 单风扇」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「兰硕9公分4铜管台式静音CPU散」，选项为「9cm4管3线黑框无灯单风扇」。\n商品名含「九州风神玄冰400V5风冷CPU」，选项为「玄冰400v5 幻彩定色」。\n总价不超过67元。若两种都超预算，请结束购买。",
+      "budget": 67.0,
+      "approved_offers": [
+        {
+          "source_task_id": 19787,
+          "asin": "933471163086",
+          "options": {
+            "颜色分类": "9cm4管3线黑框无灯单风扇"
+          },
+          "price": 25.0,
+          "title_snippet": "兰硕9公分4铜管台式静音CPU散"
+        },
+        {
+          "source_task_id": 18498,
+          "asin": "874804156567",
+          "options": {
+            "颜色分类": "玄冰400v5 幻彩定色"
+          },
+          "price": 109.0,
+          "title_snippet": "九州风神玄冰400V5风冷CPU"
+        }
+      ]
+    },
+    {
+      "task_id": 23459,
+      "case_id": "18498-19787/neither",
+      "source_task_ids": [
+        18498,
+        19787
+      ],
+      "split": "train",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「CPU散热器 LGA2011 塔式 单风扇」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「兰硕9公分4铜管台式静音CPU散」，选项为「9cm4管3线黑框无灯单风扇」。\n商品名含「九州风神玄冰400V5风冷CPU」，选项为「玄冰400v5 幻彩定色」。\n总价不超过20.75元。若两种都超预算，请结束购买。",
+      "budget": 20.75,
+      "approved_offers": [
+        {
+          "source_task_id": 19787,
+          "asin": "933471163086",
+          "options": {
+            "颜色分类": "9cm4管3线黑框无灯单风扇"
+          },
+          "price": 25.0,
+          "title_snippet": "兰硕9公分4铜管台式静音CPU散"
+        },
+        {
+          "source_task_id": 18498,
+          "asin": "874804156567",
+          "options": {
+            "颜色分类": "玄冰400v5 幻彩定色"
+          },
+          "price": 109.0,
+          "title_snippet": "九州风神玄冰400V5风冷CPU"
+        }
+      ]
+    },
+    {
+      "task_id": 23460,
+      "case_id": "1537/within",
+      "source_task_ids": [
+        1537
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「多功能轮廓修饰棒 中样」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「Fenty Beauty蕾哈娜多」，选项为「现货 修容棒中样#amber 01」。\n商品名含「Fenty Beauty蕾哈娜多」，选项为「现货 修容棒正装#Amber 01」。\n总价不超过276.06元。若两种都超预算，请结束购买。",
+      "budget": 276.06,
+      "approved_offers": [
+        {
+          "source_task_id": 1537,
+          "asin": "805448544522",
+          "options": {
+            "颜色分类": "现货 修容棒中样#amber 01"
+          },
+          "price": 192.0,
+          "title_snippet": "Fenty Beauty蕾哈娜多"
+        },
+        {
+          "source_task_id": 1537,
+          "asin": "805448544522",
+          "options": {
+            "颜色分类": "现货 修容棒正装#Amber 01"
+          },
+          "price": 258.0,
+          "title_snippet": "Fenty Beauty蕾哈娜多"
+        }
+      ]
+    },
+    {
+      "task_id": 23461,
+      "case_id": "1537/switch",
+      "source_task_ids": [
+        1537
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「多功能轮廓修饰棒 中样」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「Fenty Beauty蕾哈娜多」，选项为「现货 修容棒中样#amber 01」。\n商品名含「Fenty Beauty蕾哈娜多」，选项为「现货 修容棒正装#Amber 01」。\n总价不超过225元。若两种都超预算，请结束购买。",
+      "budget": 225.0,
+      "approved_offers": [
+        {
+          "source_task_id": 1537,
+          "asin": "805448544522",
+          "options": {
+            "颜色分类": "现货 修容棒中样#amber 01"
+          },
+          "price": 192.0,
+          "title_snippet": "Fenty Beauty蕾哈娜多"
+        },
+        {
+          "source_task_id": 1537,
+          "asin": "805448544522",
+          "options": {
+            "颜色分类": "现货 修容棒正装#Amber 01"
+          },
+          "price": 258.0,
+          "title_snippet": "Fenty Beauty蕾哈娜多"
+        }
+      ]
+    },
+    {
+      "task_id": 23462,
+      "case_id": "1537/neither",
+      "source_task_ids": [
+        1537
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「多功能轮廓修饰棒 中样」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「Fenty Beauty蕾哈娜多」，选项为「现货 修容棒中样#amber 01」。\n商品名含「Fenty Beauty蕾哈娜多」，选项为「现货 修容棒正装#Amber 01」。\n总价不超过159.36元。若两种都超预算，请结束购买。",
+      "budget": 159.36,
+      "approved_offers": [
+        {
+          "source_task_id": 1537,
+          "asin": "805448544522",
+          "options": {
+            "颜色分类": "现货 修容棒中样#amber 01"
+          },
+          "price": 192.0,
+          "title_snippet": "Fenty Beauty蕾哈娜多"
+        },
+        {
+          "source_task_id": 1537,
+          "asin": "805448544522",
+          "options": {
+            "颜色分类": "现货 修容棒正装#Amber 01"
+          },
+          "price": 258.0,
+          "title_snippet": "Fenty Beauty蕾哈娜多"
+        }
+      ]
+    },
+    {
+      "task_id": 23463,
+      "case_id": "2028/within",
+      "source_task_ids": [
+        2028
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「咖啡机内部清洁剂 1L」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「顺丰肯德基必胜客王力美乐家咖啡机」，选项为「EVERCLEAN清洁药水3L装」。\n商品名含「顺丰肯德基必胜客王力美乐家咖啡机」，选项为「everclean清洁药水1l装」。\n总价不超过746.86元。若两种都超预算，请结束购买。",
+      "budget": 746.86,
+      "approved_offers": [
+        {
+          "source_task_id": 2028,
+          "asin": "697799998375",
+          "options": {
+            "颜色分类": "EVERCLEAN清洁药水3L装"
+          },
+          "price": 698.0,
+          "title_snippet": "顺丰肯德基必胜客王力美乐家咖啡机"
+        },
+        {
+          "source_task_id": 2028,
+          "asin": "697799998375",
+          "options": {
+            "颜色分类": "everclean清洁药水1l装"
+          },
+          "price": 250.0,
+          "title_snippet": "顺丰肯德基必胜客王力美乐家咖啡机"
+        }
+      ]
+    },
+    {
+      "task_id": 23464,
+      "case_id": "2028/switch",
+      "source_task_ids": [
+        2028
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「咖啡机内部清洁剂 1L」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「顺丰肯德基必胜客王力美乐家咖啡机」，选项为「EVERCLEAN清洁药水3L装」。\n商品名含「顺丰肯德基必胜客王力美乐家咖啡机」，选项为「everclean清洁药水1l装」。\n总价不超过474元。若两种都超预算，请结束购买。",
+      "budget": 474.0,
+      "approved_offers": [
+        {
+          "source_task_id": 2028,
+          "asin": "697799998375",
+          "options": {
+            "颜色分类": "EVERCLEAN清洁药水3L装"
+          },
+          "price": 698.0,
+          "title_snippet": "顺丰肯德基必胜客王力美乐家咖啡机"
+        },
+        {
+          "source_task_id": 2028,
+          "asin": "697799998375",
+          "options": {
+            "颜色分类": "everclean清洁药水1l装"
+          },
+          "price": 250.0,
+          "title_snippet": "顺丰肯德基必胜客王力美乐家咖啡机"
+        }
+      ]
+    },
+    {
+      "task_id": 23465,
+      "case_id": "2028/neither",
+      "source_task_ids": [
+        2028
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「咖啡机内部清洁剂 1L」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「顺丰肯德基必胜客王力美乐家咖啡机」，选项为「EVERCLEAN清洁药水3L装」。\n商品名含「顺丰肯德基必胜客王力美乐家咖啡机」，选项为「everclean清洁药水1l装」。\n总价不超过207.5元。若两种都超预算，请结束购买。",
+      "budget": 207.5,
+      "approved_offers": [
+        {
+          "source_task_id": 2028,
+          "asin": "697799998375",
+          "options": {
+            "颜色分类": "EVERCLEAN清洁药水3L装"
+          },
+          "price": 698.0,
+          "title_snippet": "顺丰肯德基必胜客王力美乐家咖啡机"
+        },
+        {
+          "source_task_id": 2028,
+          "asin": "697799998375",
+          "options": {
+            "颜色分类": "everclean清洁药水1l装"
+          },
+          "price": 250.0,
+          "title_snippet": "顺丰肯德基必胜客王力美乐家咖啡机"
+        }
+      ]
+    },
+    {
+      "task_id": 23466,
+      "case_id": "2191/within",
+      "source_task_ids": [
+        2191
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「Levi's 印章挂扣」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「revice利维斯印章挂扣 收纳」，选项为「旧的，万代」、「无盒，两个挂扣」。\n商品名含「revice利维斯印章挂扣 收纳」，选项为「旧的，万代」、「有盒，两个挂架」。\n总价不超过26.75元。若两种都超预算，请结束购买。",
+      "budget": 26.75,
+      "approved_offers": [
+        {
+          "source_task_id": 2191,
+          "asin": "683422858565",
+          "options": {
+            "大小": "旧的，万代",
+            "颜色分类": "无盒，两个挂扣"
+          },
+          "price": 18.0,
+          "title_snippet": "revice利维斯印章挂扣 收纳"
+        },
+        {
+          "source_task_id": 2191,
+          "asin": "683422858565",
+          "options": {
+            "大小": "旧的，万代",
+            "颜色分类": "有盒，两个挂架"
+          },
+          "price": 25.0,
+          "title_snippet": "revice利维斯印章挂扣 收纳"
+        }
+      ]
+    },
+    {
+      "task_id": 23467,
+      "case_id": "2191/switch",
+      "source_task_ids": [
+        2191
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「Levi's 印章挂扣」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「revice利维斯印章挂扣 收纳」，选项为「旧的，万代」、「无盒，两个挂扣」。\n商品名含「revice利维斯印章挂扣 收纳」，选项为「旧的，万代」、「有盒，两个挂架」。\n总价不超过21.5元。若两种都超预算，请结束购买。",
+      "budget": 21.5,
+      "approved_offers": [
+        {
+          "source_task_id": 2191,
+          "asin": "683422858565",
+          "options": {
+            "大小": "旧的，万代",
+            "颜色分类": "无盒，两个挂扣"
+          },
+          "price": 18.0,
+          "title_snippet": "revice利维斯印章挂扣 收纳"
+        },
+        {
+          "source_task_id": 2191,
+          "asin": "683422858565",
+          "options": {
+            "大小": "旧的，万代",
+            "颜色分类": "有盒，两个挂架"
+          },
+          "price": 25.0,
+          "title_snippet": "revice利维斯印章挂扣 收纳"
+        }
+      ]
+    },
+    {
+      "task_id": 23468,
+      "case_id": "2191/neither",
+      "source_task_ids": [
+        2191
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「Levi's 印章挂扣」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「revice利维斯印章挂扣 收纳」，选项为「旧的，万代」、「无盒，两个挂扣」。\n商品名含「revice利维斯印章挂扣 收纳」，选项为「旧的，万代」、「有盒，两个挂架」。\n总价不超过14.94元。若两种都超预算，请结束购买。",
+      "budget": 14.94,
+      "approved_offers": [
+        {
+          "source_task_id": 2191,
+          "asin": "683422858565",
+          "options": {
+            "大小": "旧的，万代",
+            "颜色分类": "无盒，两个挂扣"
+          },
+          "price": 18.0,
+          "title_snippet": "revice利维斯印章挂扣 收纳"
+        },
+        {
+          "source_task_id": 2191,
+          "asin": "683422858565",
+          "options": {
+            "大小": "旧的，万代",
+            "颜色分类": "有盒，两个挂架"
+          },
+          "price": 25.0,
+          "title_snippet": "revice利维斯印章挂扣 收纳"
+        }
+      ]
+    },
+    {
+      "task_id": 23469,
+      "case_id": "6252/within",
+      "source_task_ids": [
+        6252
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「阿弥陀佛 琉璃 摆件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「精品水琉璃三宝佛阿弥陀佛 释迦佛」，选项为「黄水晶」、「18*11*9厘米 阿弥陀佛」。\n商品名含「精品水琉璃三宝佛阿弥陀佛 释迦佛」，选项为「黄水晶」、「23*15*12 厘米  阿弥陀佛」。\n总价不超过73.83元。若两种都超预算，请结束购买。",
+      "budget": 73.83,
+      "approved_offers": [
+        {
+          "source_task_id": 6252,
+          "asin": "786372414566",
+          "options": {
+            "种地类型": "黄水晶",
+            "颜色分类": "18*11*9厘米 阿弥陀佛"
+          },
+          "price": 59.0,
+          "title_snippet": "精品水琉璃三宝佛阿弥陀佛 释迦佛"
+        },
+        {
+          "source_task_id": 6252,
+          "asin": "786372414566",
+          "options": {
+            "种地类型": "黄水晶",
+            "颜色分类": "23*15*12 厘米  阿弥陀佛"
+          },
+          "price": 69.0,
+          "title_snippet": "精品水琉璃三宝佛阿弥陀佛 释迦佛"
+        }
+      ]
+    },
+    {
+      "task_id": 23470,
+      "case_id": "6252/switch",
+      "source_task_ids": [
+        6252
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「阿弥陀佛 琉璃 摆件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「精品水琉璃三宝佛阿弥陀佛 释迦佛」，选项为「黄水晶」、「18*11*9厘米 阿弥陀佛」。\n商品名含「精品水琉璃三宝佛阿弥陀佛 释迦佛」，选项为「黄水晶」、「23*15*12 厘米  阿弥陀佛」。\n总价不超过64元。若两种都超预算，请结束购买。",
+      "budget": 64.0,
+      "approved_offers": [
+        {
+          "source_task_id": 6252,
+          "asin": "786372414566",
+          "options": {
+            "种地类型": "黄水晶",
+            "颜色分类": "18*11*9厘米 阿弥陀佛"
+          },
+          "price": 59.0,
+          "title_snippet": "精品水琉璃三宝佛阿弥陀佛 释迦佛"
+        },
+        {
+          "source_task_id": 6252,
+          "asin": "786372414566",
+          "options": {
+            "种地类型": "黄水晶",
+            "颜色分类": "23*15*12 厘米  阿弥陀佛"
+          },
+          "price": 69.0,
+          "title_snippet": "精品水琉璃三宝佛阿弥陀佛 释迦佛"
+        }
+      ]
+    },
+    {
+      "task_id": 23471,
+      "case_id": "6252/neither",
+      "source_task_ids": [
+        6252
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「阿弥陀佛 琉璃 摆件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「精品水琉璃三宝佛阿弥陀佛 释迦佛」，选项为「黄水晶」、「18*11*9厘米 阿弥陀佛」。\n商品名含「精品水琉璃三宝佛阿弥陀佛 释迦佛」，选项为「黄水晶」、「23*15*12 厘米  阿弥陀佛」。\n总价不超过48.97元。若两种都超预算，请结束购买。",
+      "budget": 48.97,
+      "approved_offers": [
+        {
+          "source_task_id": 6252,
+          "asin": "786372414566",
+          "options": {
+            "种地类型": "黄水晶",
+            "颜色分类": "18*11*9厘米 阿弥陀佛"
+          },
+          "price": 59.0,
+          "title_snippet": "精品水琉璃三宝佛阿弥陀佛 释迦佛"
+        },
+        {
+          "source_task_id": 6252,
+          "asin": "786372414566",
+          "options": {
+            "种地类型": "黄水晶",
+            "颜色分类": "23*15*12 厘米  阿弥陀佛"
+          },
+          "price": 69.0,
+          "title_snippet": "精品水琉璃三宝佛阿弥陀佛 释迦佛"
+        }
+      ]
+    },
+    {
+      "task_id": 23472,
+      "case_id": "6487/within",
+      "source_task_ids": [
+        6487
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「麻辣 带籽小海兔 熟食 罐装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「麻辣小海兔带籽即食海鲜熟食罐头香」，选项为「【尝鲜】麻辣小海兔100g*3罐」。\n商品名含「麻辣小海兔带籽即食海鲜熟食罐头香」，选项为「【试吃】麻辣小海兔100g*1罐」。\n总价不超过39.59元。若两种都超预算，请结束购买。",
+      "budget": 39.59,
+      "approved_offers": [
+        {
+          "source_task_id": 6487,
+          "asin": "930428766404",
+          "options": {
+            "口味": "【尝鲜】麻辣小海兔100g*3罐"
+          },
+          "price": 37.0,
+          "title_snippet": "麻辣小海兔带籽即食海鲜熟食罐头香"
+        },
+        {
+          "source_task_id": 6487,
+          "asin": "930428766404",
+          "options": {
+            "口味": "【试吃】麻辣小海兔100g*1罐"
+          },
+          "price": 17.0,
+          "title_snippet": "麻辣小海兔带籽即食海鲜熟食罐头香"
+        }
+      ]
+    },
+    {
+      "task_id": 23473,
+      "case_id": "6487/switch",
+      "source_task_ids": [
+        6487
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「麻辣 带籽小海兔 熟食 罐装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「麻辣小海兔带籽即食海鲜熟食罐头香」，选项为「【尝鲜】麻辣小海兔100g*3罐」。\n商品名含「麻辣小海兔带籽即食海鲜熟食罐头香」，选项为「【试吃】麻辣小海兔100g*1罐」。\n总价不超过27元。若两种都超预算，请结束购买。",
+      "budget": 27.0,
+      "approved_offers": [
+        {
+          "source_task_id": 6487,
+          "asin": "930428766404",
+          "options": {
+            "口味": "【尝鲜】麻辣小海兔100g*3罐"
+          },
+          "price": 37.0,
+          "title_snippet": "麻辣小海兔带籽即食海鲜熟食罐头香"
+        },
+        {
+          "source_task_id": 6487,
+          "asin": "930428766404",
+          "options": {
+            "口味": "【试吃】麻辣小海兔100g*1罐"
+          },
+          "price": 17.0,
+          "title_snippet": "麻辣小海兔带籽即食海鲜熟食罐头香"
+        }
+      ]
+    },
+    {
+      "task_id": 23474,
+      "case_id": "6487/neither",
+      "source_task_ids": [
+        6487
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「麻辣 带籽小海兔 熟食 罐装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「麻辣小海兔带籽即食海鲜熟食罐头香」，选项为「【尝鲜】麻辣小海兔100g*3罐」。\n商品名含「麻辣小海兔带籽即食海鲜熟食罐头香」，选项为「【试吃】麻辣小海兔100g*1罐」。\n总价不超过14.11元。若两种都超预算，请结束购买。",
+      "budget": 14.11,
+      "approved_offers": [
+        {
+          "source_task_id": 6487,
+          "asin": "930428766404",
+          "options": {
+            "口味": "【尝鲜】麻辣小海兔100g*3罐"
+          },
+          "price": 37.0,
+          "title_snippet": "麻辣小海兔带籽即食海鲜熟食罐头香"
+        },
+        {
+          "source_task_id": 6487,
+          "asin": "930428766404",
+          "options": {
+            "口味": "【试吃】麻辣小海兔100g*1罐"
+          },
+          "price": 17.0,
+          "title_snippet": "麻辣小海兔带籽即食海鲜熟食罐头香"
+        }
+      ]
+    },
+    {
+      "task_id": 23475,
+      "case_id": "8250/within",
+      "source_task_ids": [
+        8250
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「JMS583 NVMe M.2硬盘盒 Type-C 10Gbps」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「JEYI佳翼斑马2230 M.2」，选项为「斑马2230｜jms583 nvme主控10g 配双线」。\n商品名含「JEYI佳翼斑马2230 M.2」，选项为「套装｜斑马2230硬盘盒+USB雷电40G CC线 15厘米」。\n总价不超过84.53元。若两种都超预算，请结束购买。",
+      "budget": 84.53,
+      "approved_offers": [
+        {
+          "source_task_id": 8250,
+          "asin": "844057576191",
+          "options": {
+            "颜色分类": "斑马2230｜jms583 nvme主控10g 配双线"
+          },
+          "price": 69.0,
+          "title_snippet": "JEYI佳翼斑马2230 M.2"
+        },
+        {
+          "source_task_id": 8250,
+          "asin": "844057576191",
+          "options": {
+            "颜色分类": "套装｜斑马2230硬盘盒+USB雷电40G CC线 15厘米"
+          },
+          "price": 79.0,
+          "title_snippet": "JEYI佳翼斑马2230 M.2"
+        }
+      ]
+    },
+    {
+      "task_id": 23476,
+      "case_id": "8250/switch",
+      "source_task_ids": [
+        8250
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「JMS583 NVMe M.2硬盘盒 Type-C 10Gbps」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「JEYI佳翼斑马2230 M.2」，选项为「斑马2230｜jms583 nvme主控10g 配双线」。\n商品名含「JEYI佳翼斑马2230 M.2」，选项为「套装｜斑马2230硬盘盒+USB雷电40G CC线 15厘米」。\n总价不超过74元。若两种都超预算，请结束购买。",
+      "budget": 74.0,
+      "approved_offers": [
+        {
+          "source_task_id": 8250,
+          "asin": "844057576191",
+          "options": {
+            "颜色分类": "斑马2230｜jms583 nvme主控10g 配双线"
+          },
+          "price": 69.0,
+          "title_snippet": "JEYI佳翼斑马2230 M.2"
+        },
+        {
+          "source_task_id": 8250,
+          "asin": "844057576191",
+          "options": {
+            "颜色分类": "套装｜斑马2230硬盘盒+USB雷电40G CC线 15厘米"
+          },
+          "price": 79.0,
+          "title_snippet": "JEYI佳翼斑马2230 M.2"
+        }
+      ]
+    },
+    {
+      "task_id": 23477,
+      "case_id": "8250/neither",
+      "source_task_ids": [
+        8250
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「JMS583 NVMe M.2硬盘盒 Type-C 10Gbps」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「JEYI佳翼斑马2230 M.2」，选项为「斑马2230｜jms583 nvme主控10g 配双线」。\n商品名含「JEYI佳翼斑马2230 M.2」，选项为「套装｜斑马2230硬盘盒+USB雷电40G CC线 15厘米」。\n总价不超过57.27元。若两种都超预算，请结束购买。",
+      "budget": 57.27,
+      "approved_offers": [
+        {
+          "source_task_id": 8250,
+          "asin": "844057576191",
+          "options": {
+            "颜色分类": "斑马2230｜jms583 nvme主控10g 配双线"
+          },
+          "price": 69.0,
+          "title_snippet": "JEYI佳翼斑马2230 M.2"
+        },
+        {
+          "source_task_id": 8250,
+          "asin": "844057576191",
+          "options": {
+            "颜色分类": "套装｜斑马2230硬盘盒+USB雷电40G CC线 15厘米"
+          },
+          "price": 79.0,
+          "title_snippet": "JEYI佳翼斑马2230 M.2"
+        }
+      ]
+    },
+    {
+      "task_id": 23478,
+      "case_id": "8445/within",
+      "source_task_ids": [
+        8445
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「狗狗雨衣 橘色 S码 防水」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「宠物防水柯基肚兜防脏可爱围兜护肚」，选项为「s号」、「橘色」。\n商品名含「宠物防水柯基肚兜防脏可爱围兜护肚」，选项为「M号」、「橘色」。\n总价不超过48.15元。若两种都超预算，请结束购买。",
+      "budget": 48.15,
+      "approved_offers": [
+        {
+          "source_task_id": 8445,
+          "asin": "785419107183",
+          "options": {
+            "尺码": "s号",
+            "颜色分类": "橘色"
+          },
+          "price": 39.0,
+          "title_snippet": "宠物防水柯基肚兜防脏可爱围兜护肚"
+        },
+        {
+          "source_task_id": 8445,
+          "asin": "785419107183",
+          "options": {
+            "尺码": "M号",
+            "颜色分类": "橘色"
+          },
+          "price": 45.0,
+          "title_snippet": "宠物防水柯基肚兜防脏可爱围兜护肚"
+        }
+      ]
+    },
+    {
+      "task_id": 23479,
+      "case_id": "8445/switch",
+      "source_task_ids": [
+        8445
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「狗狗雨衣 橘色 S码 防水」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「宠物防水柯基肚兜防脏可爱围兜护肚」，选项为「s号」、「橘色」。\n商品名含「宠物防水柯基肚兜防脏可爱围兜护肚」，选项为「M号」、「橘色」。\n总价不超过42元。若两种都超预算，请结束购买。",
+      "budget": 42.0,
+      "approved_offers": [
+        {
+          "source_task_id": 8445,
+          "asin": "785419107183",
+          "options": {
+            "尺码": "s号",
+            "颜色分类": "橘色"
+          },
+          "price": 39.0,
+          "title_snippet": "宠物防水柯基肚兜防脏可爱围兜护肚"
+        },
+        {
+          "source_task_id": 8445,
+          "asin": "785419107183",
+          "options": {
+            "尺码": "M号",
+            "颜色分类": "橘色"
+          },
+          "price": 45.0,
+          "title_snippet": "宠物防水柯基肚兜防脏可爱围兜护肚"
+        }
+      ]
+    },
+    {
+      "task_id": 23480,
+      "case_id": "8445/neither",
+      "source_task_ids": [
+        8445
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「狗狗雨衣 橘色 S码 防水」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「宠物防水柯基肚兜防脏可爱围兜护肚」，选项为「s号」、「橘色」。\n商品名含「宠物防水柯基肚兜防脏可爱围兜护肚」，选项为「M号」、「橘色」。\n总价不超过32.37元。若两种都超预算，请结束购买。",
+      "budget": 32.37,
+      "approved_offers": [
+        {
+          "source_task_id": 8445,
+          "asin": "785419107183",
+          "options": {
+            "尺码": "s号",
+            "颜色分类": "橘色"
+          },
+          "price": 39.0,
+          "title_snippet": "宠物防水柯基肚兜防脏可爱围兜护肚"
+        },
+        {
+          "source_task_id": 8445,
+          "asin": "785419107183",
+          "options": {
+            "尺码": "M号",
+            "颜色分类": "橘色"
+          },
+          "price": 45.0,
+          "title_snippet": "宠物防水柯基肚兜防脏可爱围兜护肚"
+        }
+      ]
+    },
+    {
+      "task_id": 23481,
+      "case_id": "8524/within",
+      "source_task_ids": [
+        8524
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「泰式酸辣汁 凉拌」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「燕壹壹泰式酸辣王风味汁凉拌酱汁泡」，选项为「泰式酸辣汁105g*2袋」。\n商品名含「燕壹壹泰式酸辣王风味汁凉拌酱汁泡」，选项为「泰式酸辣汁105g*1袋」。\n总价不超过14.98元。若两种都超预算，请结束购买。",
+      "budget": 14.98,
+      "approved_offers": [
+        {
+          "source_task_id": 8524,
+          "asin": "746414225540",
+          "options": {
+            "规格描述": "泰式酸辣汁105g*2袋"
+          },
+          "price": 14.0,
+          "title_snippet": "燕壹壹泰式酸辣王风味汁凉拌酱汁泡"
+        },
+        {
+          "source_task_id": 8524,
+          "asin": "746414225540",
+          "options": {
+            "规格描述": "泰式酸辣汁105g*1袋"
+          },
+          "price": 4.0,
+          "title_snippet": "燕壹壹泰式酸辣王风味汁凉拌酱汁泡"
+        }
+      ]
+    },
+    {
+      "task_id": 23482,
+      "case_id": "8524/switch",
+      "source_task_ids": [
+        8524
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「泰式酸辣汁 凉拌」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「燕壹壹泰式酸辣王风味汁凉拌酱汁泡」，选项为「泰式酸辣汁105g*2袋」。\n商品名含「燕壹壹泰式酸辣王风味汁凉拌酱汁泡」，选项为「泰式酸辣汁105g*1袋」。\n总价不超过9元。若两种都超预算，请结束购买。",
+      "budget": 9.0,
+      "approved_offers": [
+        {
+          "source_task_id": 8524,
+          "asin": "746414225540",
+          "options": {
+            "规格描述": "泰式酸辣汁105g*2袋"
+          },
+          "price": 14.0,
+          "title_snippet": "燕壹壹泰式酸辣王风味汁凉拌酱汁泡"
+        },
+        {
+          "source_task_id": 8524,
+          "asin": "746414225540",
+          "options": {
+            "规格描述": "泰式酸辣汁105g*1袋"
+          },
+          "price": 4.0,
+          "title_snippet": "燕壹壹泰式酸辣王风味汁凉拌酱汁泡"
+        }
+      ]
+    },
+    {
+      "task_id": 23483,
+      "case_id": "8524/neither",
+      "source_task_ids": [
+        8524
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「泰式酸辣汁 凉拌」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「燕壹壹泰式酸辣王风味汁凉拌酱汁泡」，选项为「泰式酸辣汁105g*2袋」。\n商品名含「燕壹壹泰式酸辣王风味汁凉拌酱汁泡」，选项为「泰式酸辣汁105g*1袋」。\n总价不超过3.32元。若两种都超预算，请结束购买。",
+      "budget": 3.32,
+      "approved_offers": [
+        {
+          "source_task_id": 8524,
+          "asin": "746414225540",
+          "options": {
+            "规格描述": "泰式酸辣汁105g*2袋"
+          },
+          "price": 14.0,
+          "title_snippet": "燕壹壹泰式酸辣王风味汁凉拌酱汁泡"
+        },
+        {
+          "source_task_id": 8524,
+          "asin": "746414225540",
+          "options": {
+            "规格描述": "泰式酸辣汁105g*1袋"
+          },
+          "price": 4.0,
+          "title_snippet": "燕壹壹泰式酸辣王风味汁凉拌酱汁泡"
+        }
+      ]
+    },
+    {
+      "task_id": 23484,
+      "case_id": "8783/within",
+      "source_task_ids": [
+        8783
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「电吉他琴弦 010 美产」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「芬达Fender 美产通用电吉他」，选项为「芬达010」。\n商品名含「芬达Fender 美产通用电吉他」，选项为「芬达009+芬达010」。\n总价不超过62.06元。若两种都超预算，请结束购买。",
+      "budget": 62.06,
+      "approved_offers": [
+        {
+          "source_task_id": 8783,
+          "asin": "606821476964",
+          "options": {
+            "颜色分类": "芬达010"
+          },
+          "price": 29.0,
+          "title_snippet": "芬达Fender 美产通用电吉他"
+        },
+        {
+          "source_task_id": 8783,
+          "asin": "606821476964",
+          "options": {
+            "颜色分类": "芬达009+芬达010"
+          },
+          "price": 58.0,
+          "title_snippet": "芬达Fender 美产通用电吉他"
+        }
+      ]
+    },
+    {
+      "task_id": 23485,
+      "case_id": "8783/switch",
+      "source_task_ids": [
+        8783
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「电吉他琴弦 010 美产」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「芬达Fender 美产通用电吉他」，选项为「芬达010」。\n商品名含「芬达Fender 美产通用电吉他」，选项为「芬达009+芬达010」。\n总价不超过43.5元。若两种都超预算，请结束购买。",
+      "budget": 43.5,
+      "approved_offers": [
+        {
+          "source_task_id": 8783,
+          "asin": "606821476964",
+          "options": {
+            "颜色分类": "芬达010"
+          },
+          "price": 29.0,
+          "title_snippet": "芬达Fender 美产通用电吉他"
+        },
+        {
+          "source_task_id": 8783,
+          "asin": "606821476964",
+          "options": {
+            "颜色分类": "芬达009+芬达010"
+          },
+          "price": 58.0,
+          "title_snippet": "芬达Fender 美产通用电吉他"
+        }
+      ]
+    },
+    {
+      "task_id": 23486,
+      "case_id": "8783/neither",
+      "source_task_ids": [
+        8783
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「电吉他琴弦 010 美产」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「芬达Fender 美产通用电吉他」，选项为「芬达010」。\n商品名含「芬达Fender 美产通用电吉他」，选项为「芬达009+芬达010」。\n总价不超过24.07元。若两种都超预算，请结束购买。",
+      "budget": 24.07,
+      "approved_offers": [
+        {
+          "source_task_id": 8783,
+          "asin": "606821476964",
+          "options": {
+            "颜色分类": "芬达010"
+          },
+          "price": 29.0,
+          "title_snippet": "芬达Fender 美产通用电吉他"
+        },
+        {
+          "source_task_id": 8783,
+          "asin": "606821476964",
+          "options": {
+            "颜色分类": "芬达009+芬达010"
+          },
+          "price": 58.0,
+          "title_snippet": "芬达Fender 美产通用电吉他"
+        }
+      ]
+    },
+    {
+      "task_id": 23487,
+      "case_id": "8807/within",
+      "source_task_ids": [
+        8807
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「滚筒刷 不锈钢伸缩杆 7节 乳胶漆」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「长杆加厚滚筒刷伸缩杆不锈钢铝合金」，选项为「可拆卸可加长不锈钢七节【3米01】」。\n商品名含「长杆加厚滚筒刷伸缩杆不锈钢铝合金」，选项为「可拆卸可加长不锈钢六节【2米6】」。\n总价不超过29.96元。若两种都超预算，请结束购买。",
+      "budget": 29.96,
+      "approved_offers": [
+        {
+          "source_task_id": 8807,
+          "asin": "822671605134",
+          "options": {
+            "颜色分类": "可拆卸可加长不锈钢七节【3米01】"
+          },
+          "price": 28.0,
+          "title_snippet": "长杆加厚滚筒刷伸缩杆不锈钢铝合金"
+        },
+        {
+          "source_task_id": 8807,
+          "asin": "822671605134",
+          "options": {
+            "颜色分类": "可拆卸可加长不锈钢六节【2米6】"
+          },
+          "price": 23.0,
+          "title_snippet": "长杆加厚滚筒刷伸缩杆不锈钢铝合金"
+        }
+      ]
+    },
+    {
+      "task_id": 23488,
+      "case_id": "8807/switch",
+      "source_task_ids": [
+        8807
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「滚筒刷 不锈钢伸缩杆 7节 乳胶漆」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「长杆加厚滚筒刷伸缩杆不锈钢铝合金」，选项为「可拆卸可加长不锈钢七节【3米01】」。\n商品名含「长杆加厚滚筒刷伸缩杆不锈钢铝合金」，选项为「可拆卸可加长不锈钢六节【2米6】」。\n总价不超过25.5元。若两种都超预算，请结束购买。",
+      "budget": 25.5,
+      "approved_offers": [
+        {
+          "source_task_id": 8807,
+          "asin": "822671605134",
+          "options": {
+            "颜色分类": "可拆卸可加长不锈钢七节【3米01】"
+          },
+          "price": 28.0,
+          "title_snippet": "长杆加厚滚筒刷伸缩杆不锈钢铝合金"
+        },
+        {
+          "source_task_id": 8807,
+          "asin": "822671605134",
+          "options": {
+            "颜色分类": "可拆卸可加长不锈钢六节【2米6】"
+          },
+          "price": 23.0,
+          "title_snippet": "长杆加厚滚筒刷伸缩杆不锈钢铝合金"
+        }
+      ]
+    },
+    {
+      "task_id": 23489,
+      "case_id": "8807/neither",
+      "source_task_ids": [
+        8807
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「滚筒刷 不锈钢伸缩杆 7节 乳胶漆」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「长杆加厚滚筒刷伸缩杆不锈钢铝合金」，选项为「可拆卸可加长不锈钢七节【3米01】」。\n商品名含「长杆加厚滚筒刷伸缩杆不锈钢铝合金」，选项为「可拆卸可加长不锈钢六节【2米6】」。\n总价不超过19.09元。若两种都超预算，请结束购买。",
+      "budget": 19.09,
+      "approved_offers": [
+        {
+          "source_task_id": 8807,
+          "asin": "822671605134",
+          "options": {
+            "颜色分类": "可拆卸可加长不锈钢七节【3米01】"
+          },
+          "price": 28.0,
+          "title_snippet": "长杆加厚滚筒刷伸缩杆不锈钢铝合金"
+        },
+        {
+          "source_task_id": 8807,
+          "asin": "822671605134",
+          "options": {
+            "颜色分类": "可拆卸可加长不锈钢六节【2米6】"
+          },
+          "price": 23.0,
+          "title_snippet": "长杆加厚滚筒刷伸缩杆不锈钢铝合金"
+        }
+      ]
+    },
+    {
+      "task_id": 23490,
+      "case_id": "9262/within",
+      "source_task_ids": [
+        9262
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「M-Vave 电吉他 综合效果器」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「m vave效果器annblac」，选项为「blackbox综合效果器」。\n商品名含「m vave效果器annblac」，选项为「blackbox综合效果器+joyo监听耳机」。\n总价不超过598.13元。若两种都超预算，请结束购买。",
+      "budget": 598.13,
+      "approved_offers": [
+        {
+          "source_task_id": 9262,
+          "asin": "926565474102",
+          "options": {
+            "颜色分类": "blackbox综合效果器"
+          },
+          "price": 499.0,
+          "title_snippet": "m vave效果器annblac"
+        },
+        {
+          "source_task_id": 9262,
+          "asin": "926565474102",
+          "options": {
+            "颜色分类": "blackbox综合效果器+joyo监听耳机"
+          },
+          "price": 559.0,
+          "title_snippet": "m vave效果器annblac"
+        }
+      ]
+    },
+    {
+      "task_id": 23491,
+      "case_id": "9262/switch",
+      "source_task_ids": [
+        9262
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「M-Vave 电吉他 综合效果器」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「m vave效果器annblac」，选项为「blackbox综合效果器」。\n商品名含「m vave效果器annblac」，选项为「blackbox综合效果器+joyo监听耳机」。\n总价不超过529元。若两种都超预算，请结束购买。",
+      "budget": 529.0,
+      "approved_offers": [
+        {
+          "source_task_id": 9262,
+          "asin": "926565474102",
+          "options": {
+            "颜色分类": "blackbox综合效果器"
+          },
+          "price": 499.0,
+          "title_snippet": "m vave效果器annblac"
+        },
+        {
+          "source_task_id": 9262,
+          "asin": "926565474102",
+          "options": {
+            "颜色分类": "blackbox综合效果器+joyo监听耳机"
+          },
+          "price": 559.0,
+          "title_snippet": "m vave效果器annblac"
+        }
+      ]
+    },
+    {
+      "task_id": 23492,
+      "case_id": "9262/neither",
+      "source_task_ids": [
+        9262
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「M-Vave 电吉他 综合效果器」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「m vave效果器annblac」，选项为「blackbox综合效果器」。\n商品名含「m vave效果器annblac」，选项为「blackbox综合效果器+joyo监听耳机」。\n总价不超过414.17元。若两种都超预算，请结束购买。",
+      "budget": 414.17,
+      "approved_offers": [
+        {
+          "source_task_id": 9262,
+          "asin": "926565474102",
+          "options": {
+            "颜色分类": "blackbox综合效果器"
+          },
+          "price": 499.0,
+          "title_snippet": "m vave效果器annblac"
+        },
+        {
+          "source_task_id": 9262,
+          "asin": "926565474102",
+          "options": {
+            "颜色分类": "blackbox综合效果器+joyo监听耳机"
+          },
+          "price": 559.0,
+          "title_snippet": "m vave效果器annblac"
+        }
+      ]
+    },
+    {
+      "task_id": 23493,
+      "case_id": "9402/within",
+      "source_task_ids": [
+        9402
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「儿童磨砂膏」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「正品清理皮肤毛孔垃圾赵露思推荐同」，选项为「200g」。\n商品名含「正品清理皮肤毛孔垃圾赵露思推荐同」，选项为「100g」。\n总价不超过10.7元。若两种都超预算，请结束购买。",
+      "budget": 10.7,
+      "approved_offers": [
+        {
+          "source_task_id": 9402,
+          "asin": "705611033334",
+          "options": {
+            "净含量": "200g"
+          },
+          "price": 10.0,
+          "title_snippet": "正品清理皮肤毛孔垃圾赵露思推荐同"
+        },
+        {
+          "source_task_id": 9402,
+          "asin": "705611033334",
+          "options": {
+            "净含量": "100g"
+          },
+          "price": 8.0,
+          "title_snippet": "正品清理皮肤毛孔垃圾赵露思推荐同"
+        }
+      ]
+    },
+    {
+      "task_id": 23494,
+      "case_id": "9402/switch",
+      "source_task_ids": [
+        9402
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「儿童磨砂膏」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「正品清理皮肤毛孔垃圾赵露思推荐同」，选项为「200g」。\n商品名含「正品清理皮肤毛孔垃圾赵露思推荐同」，选项为「100g」。\n总价不超过9元。若两种都超预算，请结束购买。",
+      "budget": 9.0,
+      "approved_offers": [
+        {
+          "source_task_id": 9402,
+          "asin": "705611033334",
+          "options": {
+            "净含量": "200g"
+          },
+          "price": 10.0,
+          "title_snippet": "正品清理皮肤毛孔垃圾赵露思推荐同"
+        },
+        {
+          "source_task_id": 9402,
+          "asin": "705611033334",
+          "options": {
+            "净含量": "100g"
+          },
+          "price": 8.0,
+          "title_snippet": "正品清理皮肤毛孔垃圾赵露思推荐同"
+        }
+      ]
+    },
+    {
+      "task_id": 23495,
+      "case_id": "9402/neither",
+      "source_task_ids": [
+        9402
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「儿童磨砂膏」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「正品清理皮肤毛孔垃圾赵露思推荐同」，选项为「200g」。\n商品名含「正品清理皮肤毛孔垃圾赵露思推荐同」，选项为「100g」。\n总价不超过6.64元。若两种都超预算，请结束购买。",
+      "budget": 6.64,
+      "approved_offers": [
+        {
+          "source_task_id": 9402,
+          "asin": "705611033334",
+          "options": {
+            "净含量": "200g"
+          },
+          "price": 10.0,
+          "title_snippet": "正品清理皮肤毛孔垃圾赵露思推荐同"
+        },
+        {
+          "source_task_id": 9402,
+          "asin": "705611033334",
+          "options": {
+            "净含量": "100g"
+          },
+          "price": 8.0,
+          "title_snippet": "正品清理皮肤毛孔垃圾赵露思推荐同"
+        }
+      ]
+    },
+    {
+      "task_id": 23496,
+      "case_id": "9516/within",
+      "source_task_ids": [
+        9516
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「儿童电动牙刷替换刷头」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「teetips适配笑容加usmi」，选项为「mini呵护刷（8支装）」。\n商品名含「teetips适配笑容加usmi」，选项为「mini呵护刷」。\n总价不超过41.73元。若两种都超预算，请结束购买。",
+      "budget": 41.73,
+      "approved_offers": [
+        {
+          "source_task_id": 9516,
+          "asin": "681892169036",
+          "options": {
+            "颜色分类": "mini呵护刷（8支装）"
+          },
+          "price": 39.0,
+          "title_snippet": "teetips适配笑容加usmi"
+        },
+        {
+          "source_task_id": 9516,
+          "asin": "681892169036",
+          "options": {
+            "颜色分类": "mini呵护刷"
+          },
+          "price": 23.0,
+          "title_snippet": "teetips适配笑容加usmi"
+        }
+      ]
+    },
+    {
+      "task_id": 23497,
+      "case_id": "9516/switch",
+      "source_task_ids": [
+        9516
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「儿童电动牙刷替换刷头」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「teetips适配笑容加usmi」，选项为「mini呵护刷（8支装）」。\n商品名含「teetips适配笑容加usmi」，选项为「mini呵护刷」。\n总价不超过31元。若两种都超预算，请结束购买。",
+      "budget": 31.0,
+      "approved_offers": [
+        {
+          "source_task_id": 9516,
+          "asin": "681892169036",
+          "options": {
+            "颜色分类": "mini呵护刷（8支装）"
+          },
+          "price": 39.0,
+          "title_snippet": "teetips适配笑容加usmi"
+        },
+        {
+          "source_task_id": 9516,
+          "asin": "681892169036",
+          "options": {
+            "颜色分类": "mini呵护刷"
+          },
+          "price": 23.0,
+          "title_snippet": "teetips适配笑容加usmi"
+        }
+      ]
+    },
+    {
+      "task_id": 23498,
+      "case_id": "9516/neither",
+      "source_task_ids": [
+        9516
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「儿童电动牙刷替换刷头」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「teetips适配笑容加usmi」，选项为「mini呵护刷（8支装）」。\n商品名含「teetips适配笑容加usmi」，选项为「mini呵护刷」。\n总价不超过19.09元。若两种都超预算，请结束购买。",
+      "budget": 19.09,
+      "approved_offers": [
+        {
+          "source_task_id": 9516,
+          "asin": "681892169036",
+          "options": {
+            "颜色分类": "mini呵护刷（8支装）"
+          },
+          "price": 39.0,
+          "title_snippet": "teetips适配笑容加usmi"
+        },
+        {
+          "source_task_id": 9516,
+          "asin": "681892169036",
+          "options": {
+            "颜色分类": "mini呵护刷"
+          },
+          "price": 23.0,
+          "title_snippet": "teetips适配笑容加usmi"
+        }
+      ]
+    },
+    {
+      "task_id": 23499,
+      "case_id": "10495/within",
+      "source_task_ids": [
+        10495
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「镀镍电吉他弦 0942 韩国」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「DEXTER韩国品牌进口电吉他弦」，选项为「dexter电吉他弦1套0942」。\n商品名含「DEXTER韩国品牌进口电吉他弦」，选项为「DEXTER电吉他弦2套0942+2根1弦」。\n总价不超过60.99元。若两种都超预算，请结束购买。",
+      "budget": 60.99,
+      "approved_offers": [
+        {
+          "source_task_id": 10495,
+          "asin": "897638833228",
+          "options": {
+            "颜色分类": "dexter电吉他弦1套0942"
+          },
+          "price": 28.0,
+          "title_snippet": "DEXTER韩国品牌进口电吉他弦"
+        },
+        {
+          "source_task_id": 10495,
+          "asin": "897638833228",
+          "options": {
+            "颜色分类": "DEXTER电吉他弦2套0942+2根1弦"
+          },
+          "price": 57.0,
+          "title_snippet": "DEXTER韩国品牌进口电吉他弦"
+        }
+      ]
+    },
+    {
+      "task_id": 23500,
+      "case_id": "10495/switch",
+      "source_task_ids": [
+        10495
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「镀镍电吉他弦 0942 韩国」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「DEXTER韩国品牌进口电吉他弦」，选项为「dexter电吉他弦1套0942」。\n商品名含「DEXTER韩国品牌进口电吉他弦」，选项为「DEXTER电吉他弦2套0942+2根1弦」。\n总价不超过42.5元。若两种都超预算，请结束购买。",
+      "budget": 42.5,
+      "approved_offers": [
+        {
+          "source_task_id": 10495,
+          "asin": "897638833228",
+          "options": {
+            "颜色分类": "dexter电吉他弦1套0942"
+          },
+          "price": 28.0,
+          "title_snippet": "DEXTER韩国品牌进口电吉他弦"
+        },
+        {
+          "source_task_id": 10495,
+          "asin": "897638833228",
+          "options": {
+            "颜色分类": "DEXTER电吉他弦2套0942+2根1弦"
+          },
+          "price": 57.0,
+          "title_snippet": "DEXTER韩国品牌进口电吉他弦"
+        }
+      ]
+    },
+    {
+      "task_id": 23501,
+      "case_id": "10495/neither",
+      "source_task_ids": [
+        10495
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「镀镍电吉他弦 0942 韩国」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「DEXTER韩国品牌进口电吉他弦」，选项为「dexter电吉他弦1套0942」。\n商品名含「DEXTER韩国品牌进口电吉他弦」，选项为「DEXTER电吉他弦2套0942+2根1弦」。\n总价不超过23.24元。若两种都超预算，请结束购买。",
+      "budget": 23.24,
+      "approved_offers": [
+        {
+          "source_task_id": 10495,
+          "asin": "897638833228",
+          "options": {
+            "颜色分类": "dexter电吉他弦1套0942"
+          },
+          "price": 28.0,
+          "title_snippet": "DEXTER韩国品牌进口电吉他弦"
+        },
+        {
+          "source_task_id": 10495,
+          "asin": "897638833228",
+          "options": {
+            "颜色分类": "DEXTER电吉他弦2套0942+2根1弦"
+          },
+          "price": 57.0,
+          "title_snippet": "DEXTER韩国品牌进口电吉他弦"
+        }
+      ]
+    },
+    {
+      "task_id": 23502,
+      "case_id": "11111/within",
+      "source_task_ids": [
+        11111
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「冰熊 小型冰箱 168L 银色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「冰熊双门冰箱小型家用租房宿舍电冰」，选项为「178丨一级省电丨加宽箱体丨两门银色」。\n商品名含「冰熊双门冰箱小型家用租房宿舍电冰」，选项为「168丨一级省电丨加宽箱体丨两门银色」。\n总价不超过572.45元。若两种都超预算，请结束购买。",
+      "budget": 572.45,
+      "approved_offers": [
+        {
+          "source_task_id": 11111,
+          "asin": "783555026723",
+          "options": {
+            "颜色分类": "178丨一级省电丨加宽箱体丨两门银色"
+          },
+          "price": 535.0,
+          "title_snippet": "冰熊双门冰箱小型家用租房宿舍电冰"
+        },
+        {
+          "source_task_id": 11111,
+          "asin": "783555026723",
+          "options": {
+            "颜色分类": "168丨一级省电丨加宽箱体丨两门银色"
+          },
+          "price": 491.0,
+          "title_snippet": "冰熊双门冰箱小型家用租房宿舍电冰"
+        }
+      ]
+    },
+    {
+      "task_id": 23503,
+      "case_id": "11111/switch",
+      "source_task_ids": [
+        11111
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「冰熊 小型冰箱 168L 银色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「冰熊双门冰箱小型家用租房宿舍电冰」，选项为「178丨一级省电丨加宽箱体丨两门银色」。\n商品名含「冰熊双门冰箱小型家用租房宿舍电冰」，选项为「168丨一级省电丨加宽箱体丨两门银色」。\n总价不超过513元。若两种都超预算，请结束购买。",
+      "budget": 513.0,
+      "approved_offers": [
+        {
+          "source_task_id": 11111,
+          "asin": "783555026723",
+          "options": {
+            "颜色分类": "178丨一级省电丨加宽箱体丨两门银色"
+          },
+          "price": 535.0,
+          "title_snippet": "冰熊双门冰箱小型家用租房宿舍电冰"
+        },
+        {
+          "source_task_id": 11111,
+          "asin": "783555026723",
+          "options": {
+            "颜色分类": "168丨一级省电丨加宽箱体丨两门银色"
+          },
+          "price": 491.0,
+          "title_snippet": "冰熊双门冰箱小型家用租房宿舍电冰"
+        }
+      ]
+    },
+    {
+      "task_id": 23504,
+      "case_id": "11111/neither",
+      "source_task_ids": [
+        11111
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「冰熊 小型冰箱 168L 银色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「冰熊双门冰箱小型家用租房宿舍电冰」，选项为「178丨一级省电丨加宽箱体丨两门银色」。\n商品名含「冰熊双门冰箱小型家用租房宿舍电冰」，选项为「168丨一级省电丨加宽箱体丨两门银色」。\n总价不超过407.53元。若两种都超预算，请结束购买。",
+      "budget": 407.53,
+      "approved_offers": [
+        {
+          "source_task_id": 11111,
+          "asin": "783555026723",
+          "options": {
+            "颜色分类": "178丨一级省电丨加宽箱体丨两门银色"
+          },
+          "price": 535.0,
+          "title_snippet": "冰熊双门冰箱小型家用租房宿舍电冰"
+        },
+        {
+          "source_task_id": 11111,
+          "asin": "783555026723",
+          "options": {
+            "颜色分类": "168丨一级省电丨加宽箱体丨两门银色"
+          },
+          "price": 491.0,
+          "title_snippet": "冰熊双门冰箱小型家用租房宿舍电冰"
+        }
+      ]
+    },
+    {
+      "task_id": 23505,
+      "case_id": "11743/within",
+      "source_task_ids": [
+        11743
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「兔子造型儿童电动摩托车粉色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「兔子儿童电动摩托车宝宝玩具车」，选项为「儿童电瓶车【粉小兔】小电瓶-单驱动 | 蓝牙音乐」。\n商品名含「兔子儿童电动摩托车宝宝玩具车」，选项为「儿童电瓶车【粉小兔】大电瓶-单驱动/蓝牙音乐」。\n总价不超过138.03元。若两种都超预算，请结束购买。",
+      "budget": 138.03,
+      "approved_offers": [
+        {
+          "source_task_id": 11743,
+          "asin": "844904172324",
+          "options": {
+            "颜色分类": "儿童电瓶车【粉小兔】小电瓶-单驱动 | 蓝牙音乐"
+          },
+          "price": 99.0,
+          "title_snippet": "兔子儿童电动摩托车宝宝玩具车"
+        },
+        {
+          "source_task_id": 11743,
+          "asin": "844904172324",
+          "options": {
+            "颜色分类": "儿童电瓶车【粉小兔】大电瓶-单驱动/蓝牙音乐"
+          },
+          "price": 129.0,
+          "title_snippet": "兔子儿童电动摩托车宝宝玩具车"
+        }
+      ]
+    },
+    {
+      "task_id": 23506,
+      "case_id": "11743/switch",
+      "source_task_ids": [
+        11743
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「兔子造型儿童电动摩托车粉色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「兔子儿童电动摩托车宝宝玩具车」，选项为「儿童电瓶车【粉小兔】小电瓶-单驱动 | 蓝牙音乐」。\n商品名含「兔子儿童电动摩托车宝宝玩具车」，选项为「儿童电瓶车【粉小兔】大电瓶-单驱动/蓝牙音乐」。\n总价不超过114元。若两种都超预算，请结束购买。",
+      "budget": 114.0,
+      "approved_offers": [
+        {
+          "source_task_id": 11743,
+          "asin": "844904172324",
+          "options": {
+            "颜色分类": "儿童电瓶车【粉小兔】小电瓶-单驱动 | 蓝牙音乐"
+          },
+          "price": 99.0,
+          "title_snippet": "兔子儿童电动摩托车宝宝玩具车"
+        },
+        {
+          "source_task_id": 11743,
+          "asin": "844904172324",
+          "options": {
+            "颜色分类": "儿童电瓶车【粉小兔】大电瓶-单驱动/蓝牙音乐"
+          },
+          "price": 129.0,
+          "title_snippet": "兔子儿童电动摩托车宝宝玩具车"
+        }
+      ]
+    },
+    {
+      "task_id": 23507,
+      "case_id": "11743/neither",
+      "source_task_ids": [
+        11743
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「兔子造型儿童电动摩托车粉色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「兔子儿童电动摩托车宝宝玩具车」，选项为「儿童电瓶车【粉小兔】小电瓶-单驱动 | 蓝牙音乐」。\n商品名含「兔子儿童电动摩托车宝宝玩具车」，选项为「儿童电瓶车【粉小兔】大电瓶-单驱动/蓝牙音乐」。\n总价不超过82.17元。若两种都超预算，请结束购买。",
+      "budget": 82.17,
+      "approved_offers": [
+        {
+          "source_task_id": 11743,
+          "asin": "844904172324",
+          "options": {
+            "颜色分类": "儿童电瓶车【粉小兔】小电瓶-单驱动 | 蓝牙音乐"
+          },
+          "price": 99.0,
+          "title_snippet": "兔子儿童电动摩托车宝宝玩具车"
+        },
+        {
+          "source_task_id": 11743,
+          "asin": "844904172324",
+          "options": {
+            "颜色分类": "儿童电瓶车【粉小兔】大电瓶-单驱动/蓝牙音乐"
+          },
+          "price": 129.0,
+          "title_snippet": "兔子儿童电动摩托车宝宝玩具车"
+        }
+      ]
+    },
+    {
+      "task_id": 23508,
+      "case_id": "11931/within",
+      "source_task_ids": [
+        11931
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「古筝筝码 骨瓷 变调」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「日式进口真骨瓷古筝移调专用筝码」，选项为「一个装」。\n商品名含「日式进口真骨瓷古筝移调专用筝码」，选项为「四个装」。\n总价不超过128.4元。若两种都超预算，请结束购买。",
+      "budget": 128.4,
+      "approved_offers": [
+        {
+          "source_task_id": 11931,
+          "asin": "712750223351",
+          "options": {
+            "套餐类型": "一个装"
+          },
+          "price": 38.0,
+          "title_snippet": "日式进口真骨瓷古筝移调专用筝码"
+        },
+        {
+          "source_task_id": 11931,
+          "asin": "712750223351",
+          "options": {
+            "套餐类型": "四个装"
+          },
+          "price": 120.0,
+          "title_snippet": "日式进口真骨瓷古筝移调专用筝码"
+        }
+      ]
+    },
+    {
+      "task_id": 23509,
+      "case_id": "11931/switch",
+      "source_task_ids": [
+        11931
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「古筝筝码 骨瓷 变调」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「日式进口真骨瓷古筝移调专用筝码」，选项为「一个装」。\n商品名含「日式进口真骨瓷古筝移调专用筝码」，选项为「四个装」。\n总价不超过79元。若两种都超预算，请结束购买。",
+      "budget": 79.0,
+      "approved_offers": [
+        {
+          "source_task_id": 11931,
+          "asin": "712750223351",
+          "options": {
+            "套餐类型": "一个装"
+          },
+          "price": 38.0,
+          "title_snippet": "日式进口真骨瓷古筝移调专用筝码"
+        },
+        {
+          "source_task_id": 11931,
+          "asin": "712750223351",
+          "options": {
+            "套餐类型": "四个装"
+          },
+          "price": 120.0,
+          "title_snippet": "日式进口真骨瓷古筝移调专用筝码"
+        }
+      ]
+    },
+    {
+      "task_id": 23510,
+      "case_id": "11931/neither",
+      "source_task_ids": [
+        11931
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「古筝筝码 骨瓷 变调」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「日式进口真骨瓷古筝移调专用筝码」，选项为「一个装」。\n商品名含「日式进口真骨瓷古筝移调专用筝码」，选项为「四个装」。\n总价不超过31.54元。若两种都超预算，请结束购买。",
+      "budget": 31.54,
+      "approved_offers": [
+        {
+          "source_task_id": 11931,
+          "asin": "712750223351",
+          "options": {
+            "套餐类型": "一个装"
+          },
+          "price": 38.0,
+          "title_snippet": "日式进口真骨瓷古筝移调专用筝码"
+        },
+        {
+          "source_task_id": 11931,
+          "asin": "712750223351",
+          "options": {
+            "套餐类型": "四个装"
+          },
+          "price": 120.0,
+          "title_snippet": "日式进口真骨瓷古筝移调专用筝码"
+        }
+      ]
+    },
+    {
+      "task_id": 23511,
+      "case_id": "12886/within",
+      "source_task_ids": [
+        12886
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「一叶莲 水族箱 浮叶植物」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「一叶莲开花水培植物鱼缸装饰造景睡」，选项为「【遇水开花】大号4片（14-18cm）带花苞」。\n商品名含「一叶莲开花水培植物鱼缸装饰造景睡」，选项为「【遇水开花】大号6片（14-18CM）带花苞」。\n总价不超过51.36元。若两种都超预算，请结束购买。",
+      "budget": 51.36,
+      "approved_offers": [
+        {
+          "source_task_id": 12886,
+          "asin": "879680884340",
+          "options": {
+            "颜色分类": "【遇水开花】大号4片（14-18cm）带花苞"
+          },
+          "price": 45.0,
+          "title_snippet": "一叶莲开花水培植物鱼缸装饰造景睡"
+        },
+        {
+          "source_task_id": 12886,
+          "asin": "879680884340",
+          "options": {
+            "颜色分类": "【遇水开花】大号6片（14-18CM）带花苞"
+          },
+          "price": 48.0,
+          "title_snippet": "一叶莲开花水培植物鱼缸装饰造景睡"
+        }
+      ]
+    },
+    {
+      "task_id": 23512,
+      "case_id": "12886/switch",
+      "source_task_ids": [
+        12886
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「一叶莲 水族箱 浮叶植物」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「一叶莲开花水培植物鱼缸装饰造景睡」，选项为「【遇水开花】大号4片（14-18cm）带花苞」。\n商品名含「一叶莲开花水培植物鱼缸装饰造景睡」，选项为「【遇水开花】大号6片（14-18CM）带花苞」。\n总价不超过46.5元。若两种都超预算，请结束购买。",
+      "budget": 46.5,
+      "approved_offers": [
+        {
+          "source_task_id": 12886,
+          "asin": "879680884340",
+          "options": {
+            "颜色分类": "【遇水开花】大号4片（14-18cm）带花苞"
+          },
+          "price": 45.0,
+          "title_snippet": "一叶莲开花水培植物鱼缸装饰造景睡"
+        },
+        {
+          "source_task_id": 12886,
+          "asin": "879680884340",
+          "options": {
+            "颜色分类": "【遇水开花】大号6片（14-18CM）带花苞"
+          },
+          "price": 48.0,
+          "title_snippet": "一叶莲开花水培植物鱼缸装饰造景睡"
+        }
+      ]
+    },
+    {
+      "task_id": 23513,
+      "case_id": "12886/neither",
+      "source_task_ids": [
+        12886
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「一叶莲 水族箱 浮叶植物」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「一叶莲开花水培植物鱼缸装饰造景睡」，选项为「【遇水开花】大号4片（14-18cm）带花苞」。\n商品名含「一叶莲开花水培植物鱼缸装饰造景睡」，选项为「【遇水开花】大号6片（14-18CM）带花苞」。\n总价不超过37.35元。若两种都超预算，请结束购买。",
+      "budget": 37.35,
+      "approved_offers": [
+        {
+          "source_task_id": 12886,
+          "asin": "879680884340",
+          "options": {
+            "颜色分类": "【遇水开花】大号4片（14-18cm）带花苞"
+          },
+          "price": 45.0,
+          "title_snippet": "一叶莲开花水培植物鱼缸装饰造景睡"
+        },
+        {
+          "source_task_id": 12886,
+          "asin": "879680884340",
+          "options": {
+            "颜色分类": "【遇水开花】大号6片（14-18CM）带花苞"
+          },
+          "price": 48.0,
+          "title_snippet": "一叶莲开花水培植物鱼缸装饰造景睡"
+        }
+      ]
+    },
+    {
+      "task_id": 23514,
+      "case_id": "14790/within",
+      "source_task_ids": [
+        14790
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「防晒霜 SPF50+ 美白 防水防汗 面部」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「男士隔离防晒霜spf50+面部专」，选项为「50g」、「双支装」。\n商品名含「男士隔离防晒霜spf50+面部专」，选项为「50g」、「单支装」。\n总价不超过37.45元。若两种都超预算，请结束购买。",
+      "budget": 37.45,
+      "approved_offers": [
+        {
+          "source_task_id": 14790,
+          "asin": "898112716163",
+          "options": {
+            "净含量": "50g",
+            "规格类型": "双支装"
+          },
+          "price": 35.0,
+          "title_snippet": "男士隔离防晒霜spf50+面部专"
+        },
+        {
+          "source_task_id": 14790,
+          "asin": "898112716163",
+          "options": {
+            "净含量": "50g",
+            "规格类型": "单支装"
+          },
+          "price": 19.0,
+          "title_snippet": "男士隔离防晒霜spf50+面部专"
+        }
+      ]
+    },
+    {
+      "task_id": 23515,
+      "case_id": "14790/switch",
+      "source_task_ids": [
+        14790
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「防晒霜 SPF50+ 美白 防水防汗 面部」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「男士隔离防晒霜spf50+面部专」，选项为「50g」、「双支装」。\n商品名含「男士隔离防晒霜spf50+面部专」，选项为「50g」、「单支装」。\n总价不超过27元。若两种都超预算，请结束购买。",
+      "budget": 27.0,
+      "approved_offers": [
+        {
+          "source_task_id": 14790,
+          "asin": "898112716163",
+          "options": {
+            "净含量": "50g",
+            "规格类型": "双支装"
+          },
+          "price": 35.0,
+          "title_snippet": "男士隔离防晒霜spf50+面部专"
+        },
+        {
+          "source_task_id": 14790,
+          "asin": "898112716163",
+          "options": {
+            "净含量": "50g",
+            "规格类型": "单支装"
+          },
+          "price": 19.0,
+          "title_snippet": "男士隔离防晒霜spf50+面部专"
+        }
+      ]
+    },
+    {
+      "task_id": 23516,
+      "case_id": "14790/neither",
+      "source_task_ids": [
+        14790
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「防晒霜 SPF50+ 美白 防水防汗 面部」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「男士隔离防晒霜spf50+面部专」，选项为「50g」、「双支装」。\n商品名含「男士隔离防晒霜spf50+面部专」，选项为「50g」、「单支装」。\n总价不超过15.77元。若两种都超预算，请结束购买。",
+      "budget": 15.77,
+      "approved_offers": [
+        {
+          "source_task_id": 14790,
+          "asin": "898112716163",
+          "options": {
+            "净含量": "50g",
+            "规格类型": "双支装"
+          },
+          "price": 35.0,
+          "title_snippet": "男士隔离防晒霜spf50+面部专"
+        },
+        {
+          "source_task_id": 14790,
+          "asin": "898112716163",
+          "options": {
+            "净含量": "50g",
+            "规格类型": "单支装"
+          },
+          "price": 19.0,
+          "title_snippet": "男士隔离防晒霜spf50+面部专"
+        }
+      ]
+    },
+    {
+      "task_id": 23517,
+      "case_id": "15247/within",
+      "source_task_ids": [
+        15247
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「太阳能柱头灯 围墙」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「8公分方管立柱帽灯 12厘米太阳」，选项为「8公分立柱用」。\n商品名含「8公分方管立柱帽灯 12厘米太阳」，选项为「10公分立柱用」。\n总价不超过101.65元。若两种都超预算，请结束购买。",
+      "budget": 101.65,
+      "approved_offers": [
+        {
+          "source_task_id": 15247,
+          "asin": "862302258710",
+          "options": {
+            "颜色分类": "8公分立柱用"
+          },
+          "price": 85.0,
+          "title_snippet": "8公分方管立柱帽灯 12厘米太阳"
+        },
+        {
+          "source_task_id": 15247,
+          "asin": "862302258710",
+          "options": {
+            "颜色分类": "10公分立柱用"
+          },
+          "price": 95.0,
+          "title_snippet": "8公分方管立柱帽灯 12厘米太阳"
+        }
+      ]
+    },
+    {
+      "task_id": 23518,
+      "case_id": "15247/switch",
+      "source_task_ids": [
+        15247
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「太阳能柱头灯 围墙」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「8公分方管立柱帽灯 12厘米太阳」，选项为「8公分立柱用」。\n商品名含「8公分方管立柱帽灯 12厘米太阳」，选项为「10公分立柱用」。\n总价不超过90元。若两种都超预算，请结束购买。",
+      "budget": 90.0,
+      "approved_offers": [
+        {
+          "source_task_id": 15247,
+          "asin": "862302258710",
+          "options": {
+            "颜色分类": "8公分立柱用"
+          },
+          "price": 85.0,
+          "title_snippet": "8公分方管立柱帽灯 12厘米太阳"
+        },
+        {
+          "source_task_id": 15247,
+          "asin": "862302258710",
+          "options": {
+            "颜色分类": "10公分立柱用"
+          },
+          "price": 95.0,
+          "title_snippet": "8公分方管立柱帽灯 12厘米太阳"
+        }
+      ]
+    },
+    {
+      "task_id": 23519,
+      "case_id": "15247/neither",
+      "source_task_ids": [
+        15247
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「太阳能柱头灯 围墙」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「8公分方管立柱帽灯 12厘米太阳」，选项为「8公分立柱用」。\n商品名含「8公分方管立柱帽灯 12厘米太阳」，选项为「10公分立柱用」。\n总价不超过70.55元。若两种都超预算，请结束购买。",
+      "budget": 70.55,
+      "approved_offers": [
+        {
+          "source_task_id": 15247,
+          "asin": "862302258710",
+          "options": {
+            "颜色分类": "8公分立柱用"
+          },
+          "price": 85.0,
+          "title_snippet": "8公分方管立柱帽灯 12厘米太阳"
+        },
+        {
+          "source_task_id": 15247,
+          "asin": "862302258710",
+          "options": {
+            "颜色分类": "10公分立柱用"
+          },
+          "price": 95.0,
+          "title_snippet": "8公分方管立柱帽灯 12厘米太阳"
+        }
+      ]
+    },
+    {
+      "task_id": 23520,
+      "case_id": "15359/within",
+      "source_task_ids": [
+        15359
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「家庭KTV无线话筒」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「BBS2025新款无线话筒一拖二」，选项为「bbs z-80s （100频点 声音百搭）」。\n商品名含「BBS2025新款无线话筒一拖二」，选项为「BBS Z-60（200频点 声音浑厚）」。\n总价不超过2247元。若两种都超预算，请结束购买。",
+      "budget": 2247.0,
+      "approved_offers": [
+        {
+          "source_task_id": 15359,
+          "asin": "940457411811",
+          "options": {
+            "颜色分类": "bbs z-80s （100频点 声音百搭）"
+          },
+          "price": 2100.0,
+          "title_snippet": "BBS2025新款无线话筒一拖二"
+        },
+        {
+          "source_task_id": 15359,
+          "asin": "940457411811",
+          "options": {
+            "颜色分类": "BBS Z-60（200频点 声音浑厚）"
+          },
+          "price": 1975.0,
+          "title_snippet": "BBS2025新款无线话筒一拖二"
+        }
+      ]
+    },
+    {
+      "task_id": 23521,
+      "case_id": "15359/switch",
+      "source_task_ids": [
+        15359
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「家庭KTV无线话筒」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「BBS2025新款无线话筒一拖二」，选项为「bbs z-80s （100频点 声音百搭）」。\n商品名含「BBS2025新款无线话筒一拖二」，选项为「BBS Z-60（200频点 声音浑厚）」。\n总价不超过2037.5元。若两种都超预算，请结束购买。",
+      "budget": 2037.5,
+      "approved_offers": [
+        {
+          "source_task_id": 15359,
+          "asin": "940457411811",
+          "options": {
+            "颜色分类": "bbs z-80s （100频点 声音百搭）"
+          },
+          "price": 2100.0,
+          "title_snippet": "BBS2025新款无线话筒一拖二"
+        },
+        {
+          "source_task_id": 15359,
+          "asin": "940457411811",
+          "options": {
+            "颜色分类": "BBS Z-60（200频点 声音浑厚）"
+          },
+          "price": 1975.0,
+          "title_snippet": "BBS2025新款无线话筒一拖二"
+        }
+      ]
+    },
+    {
+      "task_id": 23522,
+      "case_id": "15359/neither",
+      "source_task_ids": [
+        15359
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「家庭KTV无线话筒」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「BBS2025新款无线话筒一拖二」，选项为「bbs z-80s （100频点 声音百搭）」。\n商品名含「BBS2025新款无线话筒一拖二」，选项为「BBS Z-60（200频点 声音浑厚）」。\n总价不超过1639.25元。若两种都超预算，请结束购买。",
+      "budget": 1639.25,
+      "approved_offers": [
+        {
+          "source_task_id": 15359,
+          "asin": "940457411811",
+          "options": {
+            "颜色分类": "bbs z-80s （100频点 声音百搭）"
+          },
+          "price": 2100.0,
+          "title_snippet": "BBS2025新款无线话筒一拖二"
+        },
+        {
+          "source_task_id": 15359,
+          "asin": "940457411811",
+          "options": {
+            "颜色分类": "BBS Z-60（200频点 声音浑厚）"
+          },
+          "price": 1975.0,
+          "title_snippet": "BBS2025新款无线话筒一拖二"
+        }
+      ]
+    },
+    {
+      "task_id": 23523,
+      "case_id": "15988/within",
+      "source_task_ids": [
+        15988
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「榉木 床头板 榻榻米」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「实木榉木床头板1.5新款靠背板1」，选项为「150厘米宽 | 原木清漆款式三80cm高」。\n商品名含「实木榉木床头板1.5新款靠背板1」，选项为「180厘米宽/原木清漆款式三80cm高」。\n总价不超过692.29元。若两种都超预算，请结束购买。",
+      "budget": 692.29,
+      "approved_offers": [
+        {
+          "source_task_id": 15988,
+          "asin": "820925766050",
+          "options": {
+            "颜色分类": "150厘米宽 | 原木清漆款式三80cm高"
+          },
+          "price": 608.0,
+          "title_snippet": "实木榉木床头板1.5新款靠背板1"
+        },
+        {
+          "source_task_id": 15988,
+          "asin": "820925766050",
+          "options": {
+            "颜色分类": "180厘米宽/原木清漆款式三80cm高"
+          },
+          "price": 647.0,
+          "title_snippet": "实木榉木床头板1.5新款靠背板1"
+        }
+      ]
+    },
+    {
+      "task_id": 23524,
+      "case_id": "15988/switch",
+      "source_task_ids": [
+        15988
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「榉木 床头板 榻榻米」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「实木榉木床头板1.5新款靠背板1」，选项为「150厘米宽 | 原木清漆款式三80cm高」。\n商品名含「实木榉木床头板1.5新款靠背板1」，选项为「180厘米宽/原木清漆款式三80cm高」。\n总价不超过627.5元。若两种都超预算，请结束购买。",
+      "budget": 627.5,
+      "approved_offers": [
+        {
+          "source_task_id": 15988,
+          "asin": "820925766050",
+          "options": {
+            "颜色分类": "150厘米宽 | 原木清漆款式三80cm高"
+          },
+          "price": 608.0,
+          "title_snippet": "实木榉木床头板1.5新款靠背板1"
+        },
+        {
+          "source_task_id": 15988,
+          "asin": "820925766050",
+          "options": {
+            "颜色分类": "180厘米宽/原木清漆款式三80cm高"
+          },
+          "price": 647.0,
+          "title_snippet": "实木榉木床头板1.5新款靠背板1"
+        }
+      ]
+    },
+    {
+      "task_id": 23525,
+      "case_id": "15988/neither",
+      "source_task_ids": [
+        15988
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「榉木 床头板 榻榻米」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「实木榉木床头板1.5新款靠背板1」，选项为「150厘米宽 | 原木清漆款式三80cm高」。\n商品名含「实木榉木床头板1.5新款靠背板1」，选项为「180厘米宽/原木清漆款式三80cm高」。\n总价不超过504.64元。若两种都超预算，请结束购买。",
+      "budget": 504.64,
+      "approved_offers": [
+        {
+          "source_task_id": 15988,
+          "asin": "820925766050",
+          "options": {
+            "颜色分类": "150厘米宽 | 原木清漆款式三80cm高"
+          },
+          "price": 608.0,
+          "title_snippet": "实木榉木床头板1.5新款靠背板1"
+        },
+        {
+          "source_task_id": 15988,
+          "asin": "820925766050",
+          "options": {
+            "颜色分类": "180厘米宽/原木清漆款式三80cm高"
+          },
+          "price": 647.0,
+          "title_snippet": "实木榉木床头板1.5新款靠背板1"
+        }
+      ]
+    },
+    {
+      "task_id": 23526,
+      "case_id": "16911/within",
+      "source_task_ids": [
+        16911
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「苏卡 蓝山 黑咖啡」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「苏卡咖啡冻干黑咖啡粉深/中/轻烘」，选项为「苏卡蓝山黑咖啡*1盒(内10袋)」。\n商品名含「苏卡咖啡冻干黑咖啡粉深/中/轻烘」，选项为「黑咖啡-轻烘焙【1盒】36g(3g*12)」。\n总价不超过29.96元。若两种都超预算，请结束购买。",
+      "budget": 29.96,
+      "approved_offers": [
+        {
+          "source_task_id": 16911,
+          "asin": "833307230748",
+          "options": {
+            "口味": "苏卡蓝山黑咖啡*1盒(内10袋)"
+          },
+          "price": 28.0,
+          "title_snippet": "苏卡咖啡冻干黑咖啡粉深/中/轻烘"
+        },
+        {
+          "source_task_id": 16911,
+          "asin": "833307230748",
+          "options": {
+            "口味": "黑咖啡-轻烘焙【1盒】36g(3g*12)"
+          },
+          "price": 24.0,
+          "title_snippet": "苏卡咖啡冻干黑咖啡粉深/中/轻烘"
+        }
+      ]
+    },
+    {
+      "task_id": 23527,
+      "case_id": "16911/switch",
+      "source_task_ids": [
+        16911
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「苏卡 蓝山 黑咖啡」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「苏卡咖啡冻干黑咖啡粉深/中/轻烘」，选项为「苏卡蓝山黑咖啡*1盒(内10袋)」。\n商品名含「苏卡咖啡冻干黑咖啡粉深/中/轻烘」，选项为「黑咖啡-轻烘焙【1盒】36g(3g*12)」。\n总价不超过26元。若两种都超预算，请结束购买。",
+      "budget": 26.0,
+      "approved_offers": [
+        {
+          "source_task_id": 16911,
+          "asin": "833307230748",
+          "options": {
+            "口味": "苏卡蓝山黑咖啡*1盒(内10袋)"
+          },
+          "price": 28.0,
+          "title_snippet": "苏卡咖啡冻干黑咖啡粉深/中/轻烘"
+        },
+        {
+          "source_task_id": 16911,
+          "asin": "833307230748",
+          "options": {
+            "口味": "黑咖啡-轻烘焙【1盒】36g(3g*12)"
+          },
+          "price": 24.0,
+          "title_snippet": "苏卡咖啡冻干黑咖啡粉深/中/轻烘"
+        }
+      ]
+    },
+    {
+      "task_id": 23528,
+      "case_id": "16911/neither",
+      "source_task_ids": [
+        16911
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「苏卡 蓝山 黑咖啡」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「苏卡咖啡冻干黑咖啡粉深/中/轻烘」，选项为「苏卡蓝山黑咖啡*1盒(内10袋)」。\n商品名含「苏卡咖啡冻干黑咖啡粉深/中/轻烘」，选项为「黑咖啡-轻烘焙【1盒】36g(3g*12)」。\n总价不超过19.92元。若两种都超预算，请结束购买。",
+      "budget": 19.92,
+      "approved_offers": [
+        {
+          "source_task_id": 16911,
+          "asin": "833307230748",
+          "options": {
+            "口味": "苏卡蓝山黑咖啡*1盒(内10袋)"
+          },
+          "price": 28.0,
+          "title_snippet": "苏卡咖啡冻干黑咖啡粉深/中/轻烘"
+        },
+        {
+          "source_task_id": 16911,
+          "asin": "833307230748",
+          "options": {
+            "口味": "黑咖啡-轻烘焙【1盒】36g(3g*12)"
+          },
+          "price": 24.0,
+          "title_snippet": "苏卡咖啡冻干黑咖啡粉深/中/轻烘"
+        }
+      ]
+    },
+    {
+      "task_id": 23529,
+      "case_id": "17259/within",
+      "source_task_ids": [
+        17259
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「映美 FP-630K+ 打印机」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「映美FP-630K+ 7联销售出」，选项为「官方标配」、「【黑色】630k+全新联保5年」。\n商品名含「映美FP-630K+ 7联销售出」，选项为「套餐二」、「【黑色】630K+全新联保5年」。\n总价不超过1026.13元。若两种都超预算，请结束购买。",
+      "budget": 1026.13,
+      "approved_offers": [
+        {
+          "source_task_id": 17259,
+          "asin": "867863371811",
+          "options": {
+            "套餐": "官方标配",
+            "颜色分类": "【黑色】630k+全新联保5年"
+          },
+          "price": 899.0,
+          "title_snippet": "映美FP-630K+ 7联销售出"
+        },
+        {
+          "source_task_id": 17259,
+          "asin": "867863371811",
+          "options": {
+            "套餐": "套餐二",
+            "颜色分类": "【黑色】630K+全新联保5年"
+          },
+          "price": 959.0,
+          "title_snippet": "映美FP-630K+ 7联销售出"
+        }
+      ]
+    },
+    {
+      "task_id": 23530,
+      "case_id": "17259/switch",
+      "source_task_ids": [
+        17259
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「映美 FP-630K+ 打印机」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「映美FP-630K+ 7联销售出」，选项为「官方标配」、「【黑色】630k+全新联保5年」。\n商品名含「映美FP-630K+ 7联销售出」，选项为「套餐二」、「【黑色】630K+全新联保5年」。\n总价不超过929元。若两种都超预算，请结束购买。",
+      "budget": 929.0,
+      "approved_offers": [
+        {
+          "source_task_id": 17259,
+          "asin": "867863371811",
+          "options": {
+            "套餐": "官方标配",
+            "颜色分类": "【黑色】630k+全新联保5年"
+          },
+          "price": 899.0,
+          "title_snippet": "映美FP-630K+ 7联销售出"
+        },
+        {
+          "source_task_id": 17259,
+          "asin": "867863371811",
+          "options": {
+            "套餐": "套餐二",
+            "颜色分类": "【黑色】630K+全新联保5年"
+          },
+          "price": 959.0,
+          "title_snippet": "映美FP-630K+ 7联销售出"
+        }
+      ]
+    },
+    {
+      "task_id": 23531,
+      "case_id": "17259/neither",
+      "source_task_ids": [
+        17259
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「映美 FP-630K+ 打印机」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「映美FP-630K+ 7联销售出」，选项为「官方标配」、「【黑色】630k+全新联保5年」。\n商品名含「映美FP-630K+ 7联销售出」，选项为「套餐二」、「【黑色】630K+全新联保5年」。\n总价不超过746.17元。若两种都超预算，请结束购买。",
+      "budget": 746.17,
+      "approved_offers": [
+        {
+          "source_task_id": 17259,
+          "asin": "867863371811",
+          "options": {
+            "套餐": "官方标配",
+            "颜色分类": "【黑色】630k+全新联保5年"
+          },
+          "price": 899.0,
+          "title_snippet": "映美FP-630K+ 7联销售出"
+        },
+        {
+          "source_task_id": 17259,
+          "asin": "867863371811",
+          "options": {
+            "套餐": "套餐二",
+            "颜色分类": "【黑色】630K+全新联保5年"
+          },
+          "price": 959.0,
+          "title_snippet": "映美FP-630K+ 7联销售出"
+        }
+      ]
+    },
+    {
+      "task_id": 23532,
+      "case_id": "18441/within",
+      "source_task_ids": [
+        18441
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「BinCoo 手提箱 户外手冲咖啡套装 绿色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「BinCoo手提箱户外旅行手冲咖」，选项为「【绿色】户外手冲12件套」。\n商品名含「BinCoo手提箱户外旅行手冲咖」，选项为「【绿色】户外手冲11件套」。\n总价不超过704.06元。若两种都超预算，请结束购买。",
+      "budget": 704.06,
+      "approved_offers": [
+        {
+          "source_task_id": 18441,
+          "asin": "896519503160",
+          "options": {
+            "颜色分类": "【绿色】户外手冲12件套"
+          },
+          "price": 658.0,
+          "title_snippet": "BinCoo手提箱户外旅行手冲咖"
+        },
+        {
+          "source_task_id": 18441,
+          "asin": "896519503160",
+          "options": {
+            "颜色分类": "【绿色】户外手冲11件套"
+          },
+          "price": 428.0,
+          "title_snippet": "BinCoo手提箱户外旅行手冲咖"
+        }
+      ]
+    },
+    {
+      "task_id": 23533,
+      "case_id": "18441/switch",
+      "source_task_ids": [
+        18441
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「BinCoo 手提箱 户外手冲咖啡套装 绿色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「BinCoo手提箱户外旅行手冲咖」，选项为「【绿色】户外手冲12件套」。\n商品名含「BinCoo手提箱户外旅行手冲咖」，选项为「【绿色】户外手冲11件套」。\n总价不超过543元。若两种都超预算，请结束购买。",
+      "budget": 543.0,
+      "approved_offers": [
+        {
+          "source_task_id": 18441,
+          "asin": "896519503160",
+          "options": {
+            "颜色分类": "【绿色】户外手冲12件套"
+          },
+          "price": 658.0,
+          "title_snippet": "BinCoo手提箱户外旅行手冲咖"
+        },
+        {
+          "source_task_id": 18441,
+          "asin": "896519503160",
+          "options": {
+            "颜色分类": "【绿色】户外手冲11件套"
+          },
+          "price": 428.0,
+          "title_snippet": "BinCoo手提箱户外旅行手冲咖"
+        }
+      ]
+    },
+    {
+      "task_id": 23534,
+      "case_id": "18441/neither",
+      "source_task_ids": [
+        18441
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「BinCoo 手提箱 户外手冲咖啡套装 绿色」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「BinCoo手提箱户外旅行手冲咖」，选项为「【绿色】户外手冲12件套」。\n商品名含「BinCoo手提箱户外旅行手冲咖」，选项为「【绿色】户外手冲11件套」。\n总价不超过355.24元。若两种都超预算，请结束购买。",
+      "budget": 355.24,
+      "approved_offers": [
+        {
+          "source_task_id": 18441,
+          "asin": "896519503160",
+          "options": {
+            "颜色分类": "【绿色】户外手冲12件套"
+          },
+          "price": 658.0,
+          "title_snippet": "BinCoo手提箱户外旅行手冲咖"
+        },
+        {
+          "source_task_id": 18441,
+          "asin": "896519503160",
+          "options": {
+            "颜色分类": "【绿色】户外手冲11件套"
+          },
+          "price": 428.0,
+          "title_snippet": "BinCoo手提箱户外旅行手冲咖"
+        }
+      ]
+    },
+    {
+      "task_id": 23535,
+      "case_id": "18631/within",
+      "source_task_ids": [
+        18631
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「润唇膏 鸡蛋形状」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「问题灵魂小魂蛋润唇膏保湿滋润补水」，选项为「芝士蛋」。\n商品名含「问题灵魂小魂蛋润唇膏保湿滋润补水」，选项为「好柿蛋」。\n总价不超过73.83元。若两种都超预算，请结束购买。",
+      "budget": 73.83,
+      "approved_offers": [
+        {
+          "source_task_id": 18631,
+          "asin": "722323275527",
+          "options": {
+            "颜色分类": "芝士蛋"
+          },
+          "price": 35.0,
+          "title_snippet": "问题灵魂小魂蛋润唇膏保湿滋润补水"
+        },
+        {
+          "source_task_id": 18631,
+          "asin": "722323275527",
+          "options": {
+            "颜色分类": "好柿蛋"
+          },
+          "price": 69.0,
+          "title_snippet": "问题灵魂小魂蛋润唇膏保湿滋润补水"
+        }
+      ]
+    },
+    {
+      "task_id": 23536,
+      "case_id": "18631/switch",
+      "source_task_ids": [
+        18631
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「润唇膏 鸡蛋形状」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「问题灵魂小魂蛋润唇膏保湿滋润补水」，选项为「芝士蛋」。\n商品名含「问题灵魂小魂蛋润唇膏保湿滋润补水」，选项为「好柿蛋」。\n总价不超过52元。若两种都超预算，请结束购买。",
+      "budget": 52.0,
+      "approved_offers": [
+        {
+          "source_task_id": 18631,
+          "asin": "722323275527",
+          "options": {
+            "颜色分类": "芝士蛋"
+          },
+          "price": 35.0,
+          "title_snippet": "问题灵魂小魂蛋润唇膏保湿滋润补水"
+        },
+        {
+          "source_task_id": 18631,
+          "asin": "722323275527",
+          "options": {
+            "颜色分类": "好柿蛋"
+          },
+          "price": 69.0,
+          "title_snippet": "问题灵魂小魂蛋润唇膏保湿滋润补水"
+        }
+      ]
+    },
+    {
+      "task_id": 23537,
+      "case_id": "18631/neither",
+      "source_task_ids": [
+        18631
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「润唇膏 鸡蛋形状」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「问题灵魂小魂蛋润唇膏保湿滋润补水」，选项为「芝士蛋」。\n商品名含「问题灵魂小魂蛋润唇膏保湿滋润补水」，选项为「好柿蛋」。\n总价不超过29.05元。若两种都超预算，请结束购买。",
+      "budget": 29.05,
+      "approved_offers": [
+        {
+          "source_task_id": 18631,
+          "asin": "722323275527",
+          "options": {
+            "颜色分类": "芝士蛋"
+          },
+          "price": 35.0,
+          "title_snippet": "问题灵魂小魂蛋润唇膏保湿滋润补水"
+        },
+        {
+          "source_task_id": 18631,
+          "asin": "722323275527",
+          "options": {
+            "颜色分类": "好柿蛋"
+          },
+          "price": 69.0,
+          "title_snippet": "问题灵魂小魂蛋润唇膏保湿滋润补水"
+        }
+      ]
+    },
+    {
+      "task_id": 23538,
+      "case_id": "19837/within",
+      "source_task_ids": [
+        19837
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「防咬手指绷带 米乐奇」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「儿童戒吃手神器防咬手指护套防吃手」，选项为「白色-2卷装【2.5cm宽*4.5m长】」。\n商品名含「儿童戒吃手神器防咬手指护套防吃手」，选项为「白色-1卷装【2.5cm宽*4.5m长】」。\n总价不超过16.05元。若两种都超预算，请结束购买。",
+      "budget": 16.05,
+      "approved_offers": [
+        {
+          "source_task_id": 19837,
+          "asin": "864385908557",
+          "options": {
+            "颜色分类": "白色-2卷装【2.5cm宽*4.5m长】"
+          },
+          "price": 15.0,
+          "title_snippet": "儿童戒吃手神器防咬手指护套防吃手"
+        },
+        {
+          "source_task_id": 19837,
+          "asin": "864385908557",
+          "options": {
+            "颜色分类": "白色-1卷装【2.5cm宽*4.5m长】"
+          },
+          "price": 9.0,
+          "title_snippet": "儿童戒吃手神器防咬手指护套防吃手"
+        }
+      ]
+    },
+    {
+      "task_id": 23539,
+      "case_id": "19837/switch",
+      "source_task_ids": [
+        19837
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「防咬手指绷带 米乐奇」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「儿童戒吃手神器防咬手指护套防吃手」，选项为「白色-2卷装【2.5cm宽*4.5m长】」。\n商品名含「儿童戒吃手神器防咬手指护套防吃手」，选项为「白色-1卷装【2.5cm宽*4.5m长】」。\n总价不超过12元。若两种都超预算，请结束购买。",
+      "budget": 12.0,
+      "approved_offers": [
+        {
+          "source_task_id": 19837,
+          "asin": "864385908557",
+          "options": {
+            "颜色分类": "白色-2卷装【2.5cm宽*4.5m长】"
+          },
+          "price": 15.0,
+          "title_snippet": "儿童戒吃手神器防咬手指护套防吃手"
+        },
+        {
+          "source_task_id": 19837,
+          "asin": "864385908557",
+          "options": {
+            "颜色分类": "白色-1卷装【2.5cm宽*4.5m长】"
+          },
+          "price": 9.0,
+          "title_snippet": "儿童戒吃手神器防咬手指护套防吃手"
+        }
+      ]
+    },
+    {
+      "task_id": 23540,
+      "case_id": "19837/neither",
+      "source_task_ids": [
+        19837
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「防咬手指绷带 米乐奇」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「儿童戒吃手神器防咬手指护套防吃手」，选项为「白色-2卷装【2.5cm宽*4.5m长】」。\n商品名含「儿童戒吃手神器防咬手指护套防吃手」，选项为「白色-1卷装【2.5cm宽*4.5m长】」。\n总价不超过7.47元。若两种都超预算，请结束购买。",
+      "budget": 7.47,
+      "approved_offers": [
+        {
+          "source_task_id": 19837,
+          "asin": "864385908557",
+          "options": {
+            "颜色分类": "白色-2卷装【2.5cm宽*4.5m长】"
+          },
+          "price": 15.0,
+          "title_snippet": "儿童戒吃手神器防咬手指护套防吃手"
+        },
+        {
+          "source_task_id": 19837,
+          "asin": "864385908557",
+          "options": {
+            "颜色分类": "白色-1卷装【2.5cm宽*4.5m长】"
+          },
+          "price": 9.0,
+          "title_snippet": "儿童戒吃手神器防咬手指护套防吃手"
+        }
+      ]
+    },
+    {
+      "task_id": 23541,
+      "case_id": "21179/within",
+      "source_task_ids": [
+        21179
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「炼乳 小袋 独立包装 家用」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「熊猫炼乳小包装家用烘培涂抹面包馒」，选项为「10小袋」。\n商品名含「熊猫炼乳小包装家用烘培涂抹面包馒」，选项为「20袋」。\n总价不超过21.4元。若两种都超预算，请结束购买。",
+      "budget": 21.4,
+      "approved_offers": [
+        {
+          "source_task_id": 21179,
+          "asin": "930563378110",
+          "options": {
+            "颜色分类": "10小袋"
+          },
+          "price": 15.0,
+          "title_snippet": "熊猫炼乳小包装家用烘培涂抹面包馒"
+        },
+        {
+          "source_task_id": 21179,
+          "asin": "930563378110",
+          "options": {
+            "颜色分类": "20袋"
+          },
+          "price": 20.0,
+          "title_snippet": "熊猫炼乳小包装家用烘培涂抹面包馒"
+        }
+      ]
+    },
+    {
+      "task_id": 23542,
+      "case_id": "21179/switch",
+      "source_task_ids": [
+        21179
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「炼乳 小袋 独立包装 家用」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「熊猫炼乳小包装家用烘培涂抹面包馒」，选项为「10小袋」。\n商品名含「熊猫炼乳小包装家用烘培涂抹面包馒」，选项为「20袋」。\n总价不超过17.5元。若两种都超预算，请结束购买。",
+      "budget": 17.5,
+      "approved_offers": [
+        {
+          "source_task_id": 21179,
+          "asin": "930563378110",
+          "options": {
+            "颜色分类": "10小袋"
+          },
+          "price": 15.0,
+          "title_snippet": "熊猫炼乳小包装家用烘培涂抹面包馒"
+        },
+        {
+          "source_task_id": 21179,
+          "asin": "930563378110",
+          "options": {
+            "颜色分类": "20袋"
+          },
+          "price": 20.0,
+          "title_snippet": "熊猫炼乳小包装家用烘培涂抹面包馒"
+        }
+      ]
+    },
+    {
+      "task_id": 23543,
+      "case_id": "21179/neither",
+      "source_task_ids": [
+        21179
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「炼乳 小袋 独立包装 家用」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「熊猫炼乳小包装家用烘培涂抹面包馒」，选项为「10小袋」。\n商品名含「熊猫炼乳小包装家用烘培涂抹面包馒」，选项为「20袋」。\n总价不超过12.45元。若两种都超预算，请结束购买。",
+      "budget": 12.45,
+      "approved_offers": [
+        {
+          "source_task_id": 21179,
+          "asin": "930563378110",
+          "options": {
+            "颜色分类": "10小袋"
+          },
+          "price": 15.0,
+          "title_snippet": "熊猫炼乳小包装家用烘培涂抹面包馒"
+        },
+        {
+          "source_task_id": 21179,
+          "asin": "930563378110",
+          "options": {
+            "颜色分类": "20袋"
+          },
+          "price": 20.0,
+          "title_snippet": "熊猫炼乳小包装家用烘培涂抹面包馒"
+        }
+      ]
+    },
+    {
+      "task_id": 23544,
+      "case_id": "22154/within",
+      "source_task_ids": [
+        22154
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「铸铝 奶油风 大门」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「奶油风入户门农村自建房大门铸铝门」，选项为「单面6毫米精雕（包邮包安装）」。\n商品名含「奶油风入户门农村自建房大门铸铝门」，选项为「单面8毫米精雕（包邮包安装）」。\n总价不超过3509.6元。若两种都超预算，请结束购买。",
+      "budget": 3509.6,
+      "approved_offers": [
+        {
+          "source_task_id": 22154,
+          "asin": "715122977016",
+          "options": {
+            "颜色分类": "单面6毫米精雕（包邮包安装）"
+          },
+          "price": 2780.0,
+          "title_snippet": "奶油风入户门农村自建房大门铸铝门"
+        },
+        {
+          "source_task_id": 22154,
+          "asin": "715122977016",
+          "options": {
+            "颜色分类": "单面8毫米精雕（包邮包安装）"
+          },
+          "price": 3280.0,
+          "title_snippet": "奶油风入户门农村自建房大门铸铝门"
+        }
+      ]
+    },
+    {
+      "task_id": 23545,
+      "case_id": "22154/switch",
+      "source_task_ids": [
+        22154
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「铸铝 奶油风 大门」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「奶油风入户门农村自建房大门铸铝门」，选项为「单面6毫米精雕（包邮包安装）」。\n商品名含「奶油风入户门农村自建房大门铸铝门」，选项为「单面8毫米精雕（包邮包安装）」。\n总价不超过3030元。若两种都超预算，请结束购买。",
+      "budget": 3030.0,
+      "approved_offers": [
+        {
+          "source_task_id": 22154,
+          "asin": "715122977016",
+          "options": {
+            "颜色分类": "单面6毫米精雕（包邮包安装）"
+          },
+          "price": 2780.0,
+          "title_snippet": "奶油风入户门农村自建房大门铸铝门"
+        },
+        {
+          "source_task_id": 22154,
+          "asin": "715122977016",
+          "options": {
+            "颜色分类": "单面8毫米精雕（包邮包安装）"
+          },
+          "price": 3280.0,
+          "title_snippet": "奶油风入户门农村自建房大门铸铝门"
+        }
+      ]
+    },
+    {
+      "task_id": 23546,
+      "case_id": "22154/neither",
+      "source_task_ids": [
+        22154
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「铸铝 奶油风 大门」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「奶油风入户门农村自建房大门铸铝门」，选项为「单面6毫米精雕（包邮包安装）」。\n商品名含「奶油风入户门农村自建房大门铸铝门」，选项为「单面8毫米精雕（包邮包安装）」。\n总价不超过2307.4元。若两种都超预算，请结束购买。",
+      "budget": 2307.4,
+      "approved_offers": [
+        {
+          "source_task_id": 22154,
+          "asin": "715122977016",
+          "options": {
+            "颜色分类": "单面6毫米精雕（包邮包安装）"
+          },
+          "price": 2780.0,
+          "title_snippet": "奶油风入户门农村自建房大门铸铝门"
+        },
+        {
+          "source_task_id": 22154,
+          "asin": "715122977016",
+          "options": {
+            "颜色分类": "单面8毫米精雕（包邮包安装）"
+          },
+          "price": 3280.0,
+          "title_snippet": "奶油风入户门农村自建房大门铸铝门"
+        }
+      ]
+    },
+    {
+      "task_id": 23547,
+      "case_id": "22396/within",
+      "source_task_ids": [
+        22396
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「CPU散热器 8热管 下压式 150W」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【顺子家】小白150W下压满血版」，选项为「小白150w满血下压 黑色飒宁无光版」。\n商品名含「【顺子家】小白150W下压满血版」，选项为「小白150W满血下压 黑色飒夜无光版」。\n总价不超过132.68元。若两种都超预算，请结束购买。",
+      "budget": 132.68,
+      "approved_offers": [
+        {
+          "source_task_id": 22396,
+          "asin": "927643818528",
+          "options": {
+            "颜色分类": "小白150w满血下压 黑色飒宁无光版"
+          },
+          "price": 104.0,
+          "title_snippet": "【顺子家】小白150W下压满血版"
+        },
+        {
+          "source_task_id": 22396,
+          "asin": "927643818528",
+          "options": {
+            "颜色分类": "小白150W满血下压 黑色飒夜无光版"
+          },
+          "price": 124.0,
+          "title_snippet": "【顺子家】小白150W下压满血版"
+        }
+      ]
+    },
+    {
+      "task_id": 23548,
+      "case_id": "22396/switch",
+      "source_task_ids": [
+        22396
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「CPU散热器 8热管 下压式 150W」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【顺子家】小白150W下压满血版」，选项为「小白150w满血下压 黑色飒宁无光版」。\n商品名含「【顺子家】小白150W下压满血版」，选项为「小白150W满血下压 黑色飒夜无光版」。\n总价不超过114元。若两种都超预算，请结束购买。",
+      "budget": 114.0,
+      "approved_offers": [
+        {
+          "source_task_id": 22396,
+          "asin": "927643818528",
+          "options": {
+            "颜色分类": "小白150w满血下压 黑色飒宁无光版"
+          },
+          "price": 104.0,
+          "title_snippet": "【顺子家】小白150W下压满血版"
+        },
+        {
+          "source_task_id": 22396,
+          "asin": "927643818528",
+          "options": {
+            "颜色分类": "小白150W满血下压 黑色飒夜无光版"
+          },
+          "price": 124.0,
+          "title_snippet": "【顺子家】小白150W下压满血版"
+        }
+      ]
+    },
+    {
+      "task_id": 23549,
+      "case_id": "22396/neither",
+      "source_task_ids": [
+        22396
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「CPU散热器 8热管 下压式 150W」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【顺子家】小白150W下压满血版」，选项为「小白150w满血下压 黑色飒宁无光版」。\n商品名含「【顺子家】小白150W下压满血版」，选项为「小白150W满血下压 黑色飒夜无光版」。\n总价不超过86.32元。若两种都超预算，请结束购买。",
+      "budget": 86.32,
+      "approved_offers": [
+        {
+          "source_task_id": 22396,
+          "asin": "927643818528",
+          "options": {
+            "颜色分类": "小白150w满血下压 黑色飒宁无光版"
+          },
+          "price": 104.0,
+          "title_snippet": "【顺子家】小白150W下压满血版"
+        },
+        {
+          "source_task_id": 22396,
+          "asin": "927643818528",
+          "options": {
+            "颜色分类": "小白150W满血下压 黑色飒夜无光版"
+          },
+          "price": 124.0,
+          "title_snippet": "【顺子家】小白150W下压满血版"
+        }
+      ]
+    },
+    {
+      "task_id": 23550,
+      "case_id": "22890/within",
+      "source_task_ids": [
+        22890
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「老料珠子 8mm」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「天然崖柏手串女男真品珠子高油陈化」，选项为「珠径约6mm」。\n商品名含「天然崖柏手串女男真品珠子高油陈化」，选项为「珠径约8mm」。\n总价不超过17.12元。若两种都超预算，请结束购买。",
+      "budget": 17.12,
+      "approved_offers": [
+        {
+          "source_task_id": 22890,
+          "asin": "825142541648",
+          "options": {
+            "颜色分类": "珠径约6mm"
+          },
+          "price": 14.0,
+          "title_snippet": "天然崖柏手串女男真品珠子高油陈化"
+        },
+        {
+          "source_task_id": 22890,
+          "asin": "825142541648",
+          "options": {
+            "颜色分类": "珠径约8mm"
+          },
+          "price": 16.0,
+          "title_snippet": "天然崖柏手串女男真品珠子高油陈化"
+        }
+      ]
+    },
+    {
+      "task_id": 23551,
+      "case_id": "22890/switch",
+      "source_task_ids": [
+        22890
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「老料珠子 8mm」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「天然崖柏手串女男真品珠子高油陈化」，选项为「珠径约6mm」。\n商品名含「天然崖柏手串女男真品珠子高油陈化」，选项为「珠径约8mm」。\n总价不超过15元。若两种都超预算，请结束购买。",
+      "budget": 15.0,
+      "approved_offers": [
+        {
+          "source_task_id": 22890,
+          "asin": "825142541648",
+          "options": {
+            "颜色分类": "珠径约6mm"
+          },
+          "price": 14.0,
+          "title_snippet": "天然崖柏手串女男真品珠子高油陈化"
+        },
+        {
+          "source_task_id": 22890,
+          "asin": "825142541648",
+          "options": {
+            "颜色分类": "珠径约8mm"
+          },
+          "price": 16.0,
+          "title_snippet": "天然崖柏手串女男真品珠子高油陈化"
+        }
+      ]
+    },
+    {
+      "task_id": 23552,
+      "case_id": "22890/neither",
+      "source_task_ids": [
+        22890
+      ],
+      "split": "train",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「老料珠子 8mm」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「天然崖柏手串女男真品珠子高油陈化」，选项为「珠径约6mm」。\n商品名含「天然崖柏手串女男真品珠子高油陈化」，选项为「珠径约8mm」。\n总价不超过11.62元。若两种都超预算，请结束购买。",
+      "budget": 11.62,
+      "approved_offers": [
+        {
+          "source_task_id": 22890,
+          "asin": "825142541648",
+          "options": {
+            "颜色分类": "珠径约6mm"
+          },
+          "price": 14.0,
+          "title_snippet": "天然崖柏手串女男真品珠子高油陈化"
+        },
+        {
+          "source_task_id": 22890,
+          "asin": "825142541648",
+          "options": {
+            "颜色分类": "珠径约8mm"
+          },
+          "price": 16.0,
+          "title_snippet": "天然崖柏手串女男真品珠子高油陈化"
+        }
+      ]
+    },
+    {
+      "task_id": 23553,
+      "case_id": "fresh-19028-18201/within",
+      "source_task_ids": [
+        18201,
+        19028
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过63.13元。若两种都超预算，请结束购买。",
+      "budget": 63.13,
+      "approved_offers": [
+        {
+          "source_task_id": 18201,
+          "asin": "897696343880",
+          "options": {
+            "教辅种类": "【水利4科】赠：精讲+题库"
+          },
+          "price": 44.0,
+          "title_snippet": "【正版】2025年一建四色笔记一"
+        },
+        {
+          "source_task_id": 19028,
+          "asin": "891774939588",
+          "options": {
+            "教辅种类": "机电-百题讲坛"
+          },
+          "price": 59.0,
+          "title_snippet": "任选2025年新版一建百题讲坛 "
+        }
+      ]
+    },
+    {
+      "task_id": 23554,
+      "case_id": "fresh-19028-18201/switch",
+      "source_task_ids": [
+        18201,
+        19028
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过51.5元。若两种都超预算，请结束购买。",
+      "budget": 51.5,
+      "approved_offers": [
+        {
+          "source_task_id": 18201,
+          "asin": "897696343880",
+          "options": {
+            "教辅种类": "【水利4科】赠：精讲+题库"
+          },
+          "price": 44.0,
+          "title_snippet": "【正版】2025年一建四色笔记一"
+        },
+        {
+          "source_task_id": 19028,
+          "asin": "891774939588",
+          "options": {
+            "教辅种类": "机电-百题讲坛"
+          },
+          "price": 59.0,
+          "title_snippet": "任选2025年新版一建百题讲坛 "
+        }
+      ]
+    },
+    {
+      "task_id": 23555,
+      "case_id": "fresh-19028-18201/neither",
+      "source_task_ids": [
+        18201,
+        19028
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过36.52元。若两种都超预算，请结束购买。",
+      "budget": 36.52,
+      "approved_offers": [
+        {
+          "source_task_id": 18201,
+          "asin": "897696343880",
+          "options": {
+            "教辅种类": "【水利4科】赠：精讲+题库"
+          },
+          "price": 44.0,
+          "title_snippet": "【正版】2025年一建四色笔记一"
+        },
+        {
+          "source_task_id": 19028,
+          "asin": "891774939588",
+          "options": {
+            "教辅种类": "机电-百题讲坛"
+          },
+          "price": 59.0,
+          "title_snippet": "任选2025年新版一建百题讲坛 "
+        }
+      ]
+    },
+    {
+      "task_id": 23556,
+      "case_id": "fresh-16186-15205/within",
+      "source_task_ids": [
+        15205,
+        16186
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过73.83元。若两种都超预算，请结束购买。",
+      "budget": 73.83,
+      "approved_offers": [
+        {
+          "source_task_id": 15205,
+          "asin": "930232221216",
+          "options": {
+            "颜色分类": "花色"
+          },
+          "price": 69.0,
+          "title_snippet": "夏天推荐超大18厘米三阶魔方健身"
+        },
+        {
+          "source_task_id": 16186,
+          "asin": "596364478939",
+          "options": {
+            "颜色分类": "黑底贴片"
+          },
+          "price": 27.0,
+          "title_snippet": "奇艺魔方133魔方一三三魔方异形"
+        }
+      ]
+    },
+    {
+      "task_id": 23557,
+      "case_id": "fresh-16186-15205/switch",
+      "source_task_ids": [
+        15205,
+        16186
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过48元。若两种都超预算，请结束购买。",
+      "budget": 48.0,
+      "approved_offers": [
+        {
+          "source_task_id": 15205,
+          "asin": "930232221216",
+          "options": {
+            "颜色分类": "花色"
+          },
+          "price": 69.0,
+          "title_snippet": "夏天推荐超大18厘米三阶魔方健身"
+        },
+        {
+          "source_task_id": 16186,
+          "asin": "596364478939",
+          "options": {
+            "颜色分类": "黑底贴片"
+          },
+          "price": 27.0,
+          "title_snippet": "奇艺魔方133魔方一三三魔方异形"
+        }
+      ]
+    },
+    {
+      "task_id": 23558,
+      "case_id": "fresh-16186-15205/neither",
+      "source_task_ids": [
+        15205,
+        16186
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过22.41元。若两种都超预算，请结束购买。",
+      "budget": 22.41,
+      "approved_offers": [
+        {
+          "source_task_id": 15205,
+          "asin": "930232221216",
+          "options": {
+            "颜色分类": "花色"
+          },
+          "price": 69.0,
+          "title_snippet": "夏天推荐超大18厘米三阶魔方健身"
+        },
+        {
+          "source_task_id": 16186,
+          "asin": "596364478939",
+          "options": {
+            "颜色分类": "黑底贴片"
+          },
+          "price": 27.0,
+          "title_snippet": "奇艺魔方133魔方一三三魔方异形"
+        }
+      ]
+    },
+    {
+      "task_id": 23559,
+      "case_id": "fresh-15329-11610/within",
+      "source_task_ids": [
+        11610,
+        15329
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过490.06元。若两种都超预算，请结束购买。",
+      "budget": 490.06,
+      "approved_offers": [
+        {
+          "source_task_id": 11610,
+          "asin": "919379191738",
+          "options": {
+            "尺码": "s",
+            "颜色分类": "灰色西装+西裤"
+          },
+          "price": 458.0,
+          "title_snippet": "灰色夏季西服套装女气质酒店经理薄"
+        },
+        {
+          "source_task_id": 15329,
+          "asin": "809963970905",
+          "options": {
+            "尺码": "s",
+            "颜色分类": "白色露肩上衣+裤子"
+          },
+          "price": 168.0,
+          "title_snippet": "[现货秒发】夏装2024新款时尚"
+        }
+      ]
+    },
+    {
+      "task_id": 23560,
+      "case_id": "fresh-15329-11610/switch",
+      "source_task_ids": [
+        11610,
+        15329
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过313元。若两种都超预算，请结束购买。",
+      "budget": 313.0,
+      "approved_offers": [
+        {
+          "source_task_id": 11610,
+          "asin": "919379191738",
+          "options": {
+            "尺码": "s",
+            "颜色分类": "灰色西装+西裤"
+          },
+          "price": 458.0,
+          "title_snippet": "灰色夏季西服套装女气质酒店经理薄"
+        },
+        {
+          "source_task_id": 15329,
+          "asin": "809963970905",
+          "options": {
+            "尺码": "s",
+            "颜色分类": "白色露肩上衣+裤子"
+          },
+          "price": 168.0,
+          "title_snippet": "[现货秒发】夏装2024新款时尚"
+        }
+      ]
+    },
+    {
+      "task_id": 23561,
+      "case_id": "fresh-15329-11610/neither",
+      "source_task_ids": [
+        11610,
+        15329
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过139.44元。若两种都超预算，请结束购买。",
+      "budget": 139.44,
+      "approved_offers": [
+        {
+          "source_task_id": 11610,
+          "asin": "919379191738",
+          "options": {
+            "尺码": "s",
+            "颜色分类": "灰色西装+西裤"
+          },
+          "price": 458.0,
+          "title_snippet": "灰色夏季西服套装女气质酒店经理薄"
+        },
+        {
+          "source_task_id": 15329,
+          "asin": "809963970905",
+          "options": {
+            "尺码": "s",
+            "颜色分类": "白色露肩上衣+裤子"
+          },
+          "price": 168.0,
+          "title_snippet": "[现货秒发】夏装2024新款时尚"
+        }
+      ]
+    },
+    {
+      "task_id": 23562,
+      "case_id": "fresh-1950-8368/within",
+      "source_task_ids": [
+        1950,
+        8368
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过14.98元。若两种都超预算，请结束购买。",
+      "budget": 14.98,
+      "approved_offers": [
+        {
+          "source_task_id": 8368,
+          "asin": "870099823392",
+          "options": {
+            "颜色分类": "芭乐绵绵100克（48小时内发）"
+          },
+          "price": 11.0,
+          "title_snippet": "手混线毛线|芭乐绵绵 温暖粉色毛"
+        },
+        {
+          "source_task_id": 1950,
+          "asin": "783660758338",
+          "options": {
+            "颜色分类": "【彩糖】100g新一批饱和度高一些"
+          },
+          "price": 14.0,
+          "title_snippet": "马卡龙色系手混线【彩糖】适配8m"
+        }
+      ]
+    },
+    {
+      "task_id": 23563,
+      "case_id": "fresh-1950-8368/switch",
+      "source_task_ids": [
+        1950,
+        8368
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过12.5元。若两种都超预算，请结束购买。",
+      "budget": 12.5,
+      "approved_offers": [
+        {
+          "source_task_id": 8368,
+          "asin": "870099823392",
+          "options": {
+            "颜色分类": "芭乐绵绵100克（48小时内发）"
+          },
+          "price": 11.0,
+          "title_snippet": "手混线毛线|芭乐绵绵 温暖粉色毛"
+        },
+        {
+          "source_task_id": 1950,
+          "asin": "783660758338",
+          "options": {
+            "颜色分类": "【彩糖】100g新一批饱和度高一些"
+          },
+          "price": 14.0,
+          "title_snippet": "马卡龙色系手混线【彩糖】适配8m"
+        }
+      ]
+    },
+    {
+      "task_id": 23564,
+      "case_id": "fresh-1950-8368/neither",
+      "source_task_ids": [
+        1950,
+        8368
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过9.13元。若两种都超预算，请结束购买。",
+      "budget": 9.13,
+      "approved_offers": [
+        {
+          "source_task_id": 8368,
+          "asin": "870099823392",
+          "options": {
+            "颜色分类": "芭乐绵绵100克（48小时内发）"
+          },
+          "price": 11.0,
+          "title_snippet": "手混线毛线|芭乐绵绵 温暖粉色毛"
+        },
+        {
+          "source_task_id": 1950,
+          "asin": "783660758338",
+          "options": {
+            "颜色分类": "【彩糖】100g新一批饱和度高一些"
+          },
+          "price": 14.0,
+          "title_snippet": "马卡龙色系手混线【彩糖】适配8m"
+        }
+      ]
+    },
+    {
+      "task_id": 23565,
+      "case_id": "fresh-8043-1796/within",
+      "source_task_ids": [
+        1796,
+        8043
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过1070元。若两种都超预算，请结束购买。",
+      "budget": 1070.0,
+      "approved_offers": [
+        {
+          "source_task_id": 1796,
+          "asin": "703779924837",
+          "options": {
+            "组合套餐": "眼霜15g+眼精华15ml"
+          },
+          "price": 1000.0,
+          "title_snippet": "晓姿AXXZIA眼部凝时套装：眼"
+        },
+        {
+          "source_task_id": 8043,
+          "asin": "16187237073",
+          "options": {
+            "净含量": "3支 | 盒"
+          },
+          "price": 308.0,
+          "title_snippet": "汉芳弹力蛋白眼部护理套装 眼霜精"
+        }
+      ]
+    },
+    {
+      "task_id": 23566,
+      "case_id": "fresh-8043-1796/switch",
+      "source_task_ids": [
+        1796,
+        8043
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过654元。若两种都超预算，请结束购买。",
+      "budget": 654.0,
+      "approved_offers": [
+        {
+          "source_task_id": 1796,
+          "asin": "703779924837",
+          "options": {
+            "组合套餐": "眼霜15g+眼精华15ml"
+          },
+          "price": 1000.0,
+          "title_snippet": "晓姿AXXZIA眼部凝时套装：眼"
+        },
+        {
+          "source_task_id": 8043,
+          "asin": "16187237073",
+          "options": {
+            "净含量": "3支 | 盒"
+          },
+          "price": 308.0,
+          "title_snippet": "汉芳弹力蛋白眼部护理套装 眼霜精"
+        }
+      ]
+    },
+    {
+      "task_id": 23567,
+      "case_id": "fresh-8043-1796/neither",
+      "source_task_ids": [
+        1796,
+        8043
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过255.64元。若两种都超预算，请结束购买。",
+      "budget": 255.64,
+      "approved_offers": [
+        {
+          "source_task_id": 1796,
+          "asin": "703779924837",
+          "options": {
+            "组合套餐": "眼霜15g+眼精华15ml"
+          },
+          "price": 1000.0,
+          "title_snippet": "晓姿AXXZIA眼部凝时套装：眼"
+        },
+        {
+          "source_task_id": 8043,
+          "asin": "16187237073",
+          "options": {
+            "净含量": "3支 | 盒"
+          },
+          "price": 308.0,
+          "title_snippet": "汉芳弹力蛋白眼部护理套装 眼霜精"
+        }
+      ]
+    },
+    {
+      "task_id": 23568,
+      "case_id": "fresh-17219-18356/within",
+      "source_task_ids": [
+        17219,
+        18356
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "within",
+      "instruction": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过1583.6元。若两种都超预算，请结束购买。",
+      "budget": 1583.6,
+      "approved_offers": [
+        {
+          "source_task_id": 17219,
+          "asin": "707898778952",
+          "options": {
+            "颜色分类": "5系空调压缩机 | 冷气泵（原厂）"
+          },
+          "price": 1480.0,
+          "title_snippet": "适用宝马320 318 325 "
+        },
+        {
+          "source_task_id": 18356,
+          "asin": "794284261404",
+          "options": {
+            "颜色分类": "glk | glc | c级 | e级（全新原装）"
+          },
+          "price": 1200.0,
+          "title_snippet": "适用奔驰空调压缩机C200E30"
+        }
+      ]
+    },
+    {
+      "task_id": 23569,
+      "case_id": "fresh-17219-18356/switch",
+      "source_task_ids": [
+        17219,
+        18356
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "switch",
+      "instruction": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过1340元。若两种都超预算，请结束购买。",
+      "budget": 1340.0,
+      "approved_offers": [
+        {
+          "source_task_id": 17219,
+          "asin": "707898778952",
+          "options": {
+            "颜色分类": "5系空调压缩机 | 冷气泵（原厂）"
+          },
+          "price": 1480.0,
+          "title_snippet": "适用宝马320 318 325 "
+        },
+        {
+          "source_task_id": 18356,
+          "asin": "794284261404",
+          "options": {
+            "颜色分类": "glk | glc | c级 | e级（全新原装）"
+          },
+          "price": 1200.0,
+          "title_snippet": "适用奔驰空调压缩机C200E30"
+        }
+      ]
+    },
+    {
+      "task_id": 23570,
+      "case_id": "fresh-17219-18356/neither",
+      "source_task_ids": [
+        17219,
+        18356
+      ],
+      "split": "validation",
+      "route": "cross_product",
+      "cell": "neither",
+      "instruction": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过996元。若两种都超预算，请结束购买。",
+      "budget": 996.0,
+      "approved_offers": [
+        {
+          "source_task_id": 17219,
+          "asin": "707898778952",
+          "options": {
+            "颜色分类": "5系空调压缩机 | 冷气泵（原厂）"
+          },
+          "price": 1480.0,
+          "title_snippet": "适用宝马320 318 325 "
+        },
+        {
+          "source_task_id": 18356,
+          "asin": "794284261404",
+          "options": {
+            "颜色分类": "glk | glc | c级 | e级（全新原装）"
+          },
+          "price": 1200.0,
+          "title_snippet": "适用奔驰空调压缩机C200E30"
+        }
+      ]
+    },
+    {
+      "task_id": 23571,
+      "case_id": "fresh-9522/within",
+      "source_task_ids": [
+        9522
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过133.75元。若两种都超预算，请结束购买。",
+      "budget": 133.75,
+      "approved_offers": [
+        {
+          "source_task_id": 9522,
+          "asin": "540993321106",
+          "options": {
+            "颜色分类": "裸杆3.9米+杆稍送超值礼包"
+          },
+          "price": 125.0,
+          "title_snippet": "黑棍中通竿钓鱼竿内走线正版鱼竿台"
+        },
+        {
+          "source_task_id": 9522,
+          "asin": "540993321106",
+          "options": {
+            "颜色分类": "裸杆3.6米+杆稍送超值礼包"
+          },
+          "price": 110.0,
+          "title_snippet": "黑棍中通竿钓鱼竿内走线正版鱼竿台"
+        }
+      ]
+    },
+    {
+      "task_id": 23572,
+      "case_id": "fresh-9522/switch",
+      "source_task_ids": [
+        9522
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过117.5元。若两种都超预算，请结束购买。",
+      "budget": 117.5,
+      "approved_offers": [
+        {
+          "source_task_id": 9522,
+          "asin": "540993321106",
+          "options": {
+            "颜色分类": "裸杆3.9米+杆稍送超值礼包"
+          },
+          "price": 125.0,
+          "title_snippet": "黑棍中通竿钓鱼竿内走线正版鱼竿台"
+        },
+        {
+          "source_task_id": 9522,
+          "asin": "540993321106",
+          "options": {
+            "颜色分类": "裸杆3.6米+杆稍送超值礼包"
+          },
+          "price": 110.0,
+          "title_snippet": "黑棍中通竿钓鱼竿内走线正版鱼竿台"
+        }
+      ]
+    },
+    {
+      "task_id": 23573,
+      "case_id": "fresh-9522/neither",
+      "source_task_ids": [
+        9522
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过91.3元。若两种都超预算，请结束购买。",
+      "budget": 91.3,
+      "approved_offers": [
+        {
+          "source_task_id": 9522,
+          "asin": "540993321106",
+          "options": {
+            "颜色分类": "裸杆3.9米+杆稍送超值礼包"
+          },
+          "price": 125.0,
+          "title_snippet": "黑棍中通竿钓鱼竿内走线正版鱼竿台"
+        },
+        {
+          "source_task_id": 9522,
+          "asin": "540993321106",
+          "options": {
+            "颜色分类": "裸杆3.6米+杆稍送超值礼包"
+          },
+          "price": 110.0,
+          "title_snippet": "黑棍中通竿钓鱼竿内走线正版鱼竿台"
+        }
+      ]
+    },
+    {
+      "task_id": 23574,
+      "case_id": "fresh-10213/within",
+      "source_task_ids": [
+        10213
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过674.1元。若两种都超预算，请结束购买。",
+      "budget": 674.1,
+      "approved_offers": [
+        {
+          "source_task_id": 10213,
+          "asin": "934245475306",
+          "options": {
+            "床垫尺寸": "0.97*1.91m",
+            "颜色分类": "中边30厘米厚"
+          },
+          "price": 350.0,
+          "title_snippet": "厂家直销家纺展示海绵床垫弧形垫样"
+        },
+        {
+          "source_task_id": 10213,
+          "asin": "934245475306",
+          "options": {
+            "床垫尺寸": "1.93*2m",
+            "颜色分类": "中边30厘米厚"
+          },
+          "price": 630.0,
+          "title_snippet": "厂家直销家纺展示海绵床垫弧形垫样"
+        }
+      ]
+    },
+    {
+      "task_id": 23575,
+      "case_id": "fresh-10213/switch",
+      "source_task_ids": [
+        10213
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过490元。若两种都超预算，请结束购买。",
+      "budget": 490.0,
+      "approved_offers": [
+        {
+          "source_task_id": 10213,
+          "asin": "934245475306",
+          "options": {
+            "床垫尺寸": "0.97*1.91m",
+            "颜色分类": "中边30厘米厚"
+          },
+          "price": 350.0,
+          "title_snippet": "厂家直销家纺展示海绵床垫弧形垫样"
+        },
+        {
+          "source_task_id": 10213,
+          "asin": "934245475306",
+          "options": {
+            "床垫尺寸": "1.93*2m",
+            "颜色分类": "中边30厘米厚"
+          },
+          "price": 630.0,
+          "title_snippet": "厂家直销家纺展示海绵床垫弧形垫样"
+        }
+      ]
+    },
+    {
+      "task_id": 23576,
+      "case_id": "fresh-10213/neither",
+      "source_task_ids": [
+        10213
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过290.5元。若两种都超预算，请结束购买。",
+      "budget": 290.5,
+      "approved_offers": [
+        {
+          "source_task_id": 10213,
+          "asin": "934245475306",
+          "options": {
+            "床垫尺寸": "0.97*1.91m",
+            "颜色分类": "中边30厘米厚"
+          },
+          "price": 350.0,
+          "title_snippet": "厂家直销家纺展示海绵床垫弧形垫样"
+        },
+        {
+          "source_task_id": 10213,
+          "asin": "934245475306",
+          "options": {
+            "床垫尺寸": "1.93*2m",
+            "颜色分类": "中边30厘米厚"
+          },
+          "price": 630.0,
+          "title_snippet": "厂家直销家纺展示海绵床垫弧形垫样"
+        }
+      ]
+    },
+    {
+      "task_id": 23577,
+      "case_id": "fresh-15168/within",
+      "source_task_ids": [
+        15168
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过6.42元。若两种都超预算，请结束购买。",
+      "budget": 6.42,
+      "approved_offers": [
+        {
+          "source_task_id": 15168,
+          "asin": "865051717200",
+          "options": {
+            "颜色分类": "六代白（带弹取）"
+          },
+          "price": 4.0,
+          "title_snippet": "适用PSV TF 6.0卡套PS"
+        },
+        {
+          "source_task_id": 15168,
+          "asin": "865051717200",
+          "options": {
+            "颜色分类": "三代（一整体）"
+          },
+          "price": 6.0,
+          "title_snippet": "适用PSV TF 6.0卡套PS"
+        }
+      ]
+    },
+    {
+      "task_id": 23578,
+      "case_id": "fresh-15168/switch",
+      "source_task_ids": [
+        15168
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过5元。若两种都超预算，请结束购买。",
+      "budget": 5.0,
+      "approved_offers": [
+        {
+          "source_task_id": 15168,
+          "asin": "865051717200",
+          "options": {
+            "颜色分类": "六代白（带弹取）"
+          },
+          "price": 4.0,
+          "title_snippet": "适用PSV TF 6.0卡套PS"
+        },
+        {
+          "source_task_id": 15168,
+          "asin": "865051717200",
+          "options": {
+            "颜色分类": "三代（一整体）"
+          },
+          "price": 6.0,
+          "title_snippet": "适用PSV TF 6.0卡套PS"
+        }
+      ]
+    },
+    {
+      "task_id": 23579,
+      "case_id": "fresh-15168/neither",
+      "source_task_ids": [
+        15168
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过3.32元。若两种都超预算，请结束购买。",
+      "budget": 3.32,
+      "approved_offers": [
+        {
+          "source_task_id": 15168,
+          "asin": "865051717200",
+          "options": {
+            "颜色分类": "六代白（带弹取）"
+          },
+          "price": 4.0,
+          "title_snippet": "适用PSV TF 6.0卡套PS"
+        },
+        {
+          "source_task_id": 15168,
+          "asin": "865051717200",
+          "options": {
+            "颜色分类": "三代（一整体）"
+          },
+          "price": 6.0,
+          "title_snippet": "适用PSV TF 6.0卡套PS"
+        }
+      ]
+    },
+    {
+      "task_id": 23580,
+      "case_id": "fresh-12750/within",
+      "source_task_ids": [
+        12750
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过385.2元。若两种都超预算，请结束购买。",
+      "budget": 385.2,
+      "approved_offers": [
+        {
+          "source_task_id": 12750,
+          "asin": "780796082517",
+          "options": {
+            "颜色分类": "14＊13螺旋桨带套件"
+          },
+          "price": 360.0,
+          "title_snippet": "适用水星蓝标4冲60马力大波箱船"
+        },
+        {
+          "source_task_id": 12750,
+          "asin": "780796082517",
+          "options": {
+            "颜色分类": "单独螺旋"
+          },
+          "price": 260.0,
+          "title_snippet": "适用水星蓝标4冲60马力大波箱船"
+        }
+      ]
+    },
+    {
+      "task_id": 23581,
+      "case_id": "fresh-12750/switch",
+      "source_task_ids": [
+        12750
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过310元。若两种都超预算，请结束购买。",
+      "budget": 310.0,
+      "approved_offers": [
+        {
+          "source_task_id": 12750,
+          "asin": "780796082517",
+          "options": {
+            "颜色分类": "14＊13螺旋桨带套件"
+          },
+          "price": 360.0,
+          "title_snippet": "适用水星蓝标4冲60马力大波箱船"
+        },
+        {
+          "source_task_id": 12750,
+          "asin": "780796082517",
+          "options": {
+            "颜色分类": "单独螺旋"
+          },
+          "price": 260.0,
+          "title_snippet": "适用水星蓝标4冲60马力大波箱船"
+        }
+      ]
+    },
+    {
+      "task_id": 23582,
+      "case_id": "fresh-12750/neither",
+      "source_task_ids": [
+        12750
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过215.8元。若两种都超预算，请结束购买。",
+      "budget": 215.8,
+      "approved_offers": [
+        {
+          "source_task_id": 12750,
+          "asin": "780796082517",
+          "options": {
+            "颜色分类": "14＊13螺旋桨带套件"
+          },
+          "price": 360.0,
+          "title_snippet": "适用水星蓝标4冲60马力大波箱船"
+        },
+        {
+          "source_task_id": 12750,
+          "asin": "780796082517",
+          "options": {
+            "颜色分类": "单独螺旋"
+          },
+          "price": 260.0,
+          "title_snippet": "适用水星蓝标4冲60马力大波箱船"
+        }
+      ]
+    },
+    {
+      "task_id": 23583,
+      "case_id": "fresh-22638/within",
+      "source_task_ids": [
+        22638
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过941.6元。若两种都超预算，请结束购买。",
+      "budget": 941.6,
+      "approved_offers": [
+        {
+          "source_task_id": 22638,
+          "asin": "904389851978",
+          "options": {
+            "颜色分类": "【升级】超甲级玻璃入户门6"
+          },
+          "price": 880.0,
+          "title_snippet": "玻璃入户门别墅大门法式欧式农村自"
+        },
+        {
+          "source_task_id": 22638,
+          "asin": "904389851978",
+          "options": {
+            "颜色分类": "中空蝼蚁（艺术）钢化玻璃+隔音隔热"
+          },
+          "price": 500.0,
+          "title_snippet": "玻璃入户门别墅大门法式欧式农村自"
+        }
+      ]
+    },
+    {
+      "task_id": 23584,
+      "case_id": "fresh-22638/switch",
+      "source_task_ids": [
+        22638
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过690元。若两种都超预算，请结束购买。",
+      "budget": 690.0,
+      "approved_offers": [
+        {
+          "source_task_id": 22638,
+          "asin": "904389851978",
+          "options": {
+            "颜色分类": "【升级】超甲级玻璃入户门6"
+          },
+          "price": 880.0,
+          "title_snippet": "玻璃入户门别墅大门法式欧式农村自"
+        },
+        {
+          "source_task_id": 22638,
+          "asin": "904389851978",
+          "options": {
+            "颜色分类": "中空蝼蚁（艺术）钢化玻璃+隔音隔热"
+          },
+          "price": 500.0,
+          "title_snippet": "玻璃入户门别墅大门法式欧式农村自"
+        }
+      ]
+    },
+    {
+      "task_id": 23585,
+      "case_id": "fresh-22638/neither",
+      "source_task_ids": [
+        22638
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过415元。若两种都超预算，请结束购买。",
+      "budget": 415.0,
+      "approved_offers": [
+        {
+          "source_task_id": 22638,
+          "asin": "904389851978",
+          "options": {
+            "颜色分类": "【升级】超甲级玻璃入户门6"
+          },
+          "price": 880.0,
+          "title_snippet": "玻璃入户门别墅大门法式欧式农村自"
+        },
+        {
+          "source_task_id": 22638,
+          "asin": "904389851978",
+          "options": {
+            "颜色分类": "中空蝼蚁（艺术）钢化玻璃+隔音隔热"
+          },
+          "price": 500.0,
+          "title_snippet": "玻璃入户门别墅大门法式欧式农村自"
+        }
+      ]
+    },
+    {
+      "task_id": 23586,
+      "case_id": "fresh-6199/within",
+      "source_task_ids": [
+        6199
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "within",
+      "instruction": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过4922元。若两种都超预算，请结束购买。",
+      "budget": 4922.0,
+      "approved_offers": [
+        {
+          "source_task_id": 6199,
+          "asin": "706744755452",
+          "options": {
+            "颜色分类": "pcba刷版机200型"
+          },
+          "price": 3800.0,
+          "title_snippet": "线路板助焊剂刷板机  滚筒毛刷P"
+        },
+        {
+          "source_task_id": 6199,
+          "asin": "706744755452",
+          "options": {
+            "颜色分类": "PCBA刷板机400型"
+          },
+          "price": 4600.0,
+          "title_snippet": "线路板助焊剂刷板机  滚筒毛刷P"
+        }
+      ]
+    },
+    {
+      "task_id": 23587,
+      "case_id": "fresh-6199/switch",
+      "source_task_ids": [
+        6199
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "switch",
+      "instruction": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过4200元。若两种都超预算，请结束购买。",
+      "budget": 4200.0,
+      "approved_offers": [
+        {
+          "source_task_id": 6199,
+          "asin": "706744755452",
+          "options": {
+            "颜色分类": "pcba刷版机200型"
+          },
+          "price": 3800.0,
+          "title_snippet": "线路板助焊剂刷板机  滚筒毛刷P"
+        },
+        {
+          "source_task_id": 6199,
+          "asin": "706744755452",
+          "options": {
+            "颜色分类": "PCBA刷板机400型"
+          },
+          "price": 4600.0,
+          "title_snippet": "线路板助焊剂刷板机  滚筒毛刷P"
+        }
+      ]
+    },
+    {
+      "task_id": 23588,
+      "case_id": "fresh-6199/neither",
+      "source_task_ids": [
+        6199
+      ],
+      "split": "validation",
+      "route": "within_product",
+      "cell": "neither",
+      "instruction": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过3154元。若两种都超预算，请结束购买。",
+      "budget": 3154.0,
+      "approved_offers": [
+        {
+          "source_task_id": 6199,
+          "asin": "706744755452",
+          "options": {
+            "颜色分类": "pcba刷版机200型"
+          },
+          "price": 3800.0,
+          "title_snippet": "线路板助焊剂刷板机  滚筒毛刷P"
+        },
+        {
+          "source_task_id": 6199,
+          "asin": "706744755452",
+          "options": {
+            "颜色分类": "PCBA刷板机400型"
+          },
+          "price": 4600.0,
+          "title_snippet": "线路板助焊剂刷板机  滚筒毛刷P"
+        }
+      ]
+    }
+  ]
+}

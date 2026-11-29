@@ -1,0 +1,11 @@
+{
+  "schema": "budget-recovery-model-v1",
+  "arm": "parent",
+  "run_id": "mix-20261125-1856",
+  "alias": "budget-recovery-mix-20261125-1856-parent",
+  "model_path": "/root/autodl-tmp/shopping-agent/outputs/pilots/a98-20261120-1935/standard/merged",
+  "dataset_manifest": "3be191702b5e5d0ab9cb647b3fe215a48904683acb485fcfb3e1167d8f88531f",
+  "parent_sha256": "97c5d8fc1ffceace9d6d370ce64b2e66e8c5f1ecee9c286fe39c21d34bb5d851",
+  "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "weight_sha256": "97c5d8fc1ffceace9d6d370ce64b2e66e8c5f1ecee9c286fe39c21d34bb5d851"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "shopping-grpo-profiles-v1",
+  "reward": {
+    "soft_threshold": 20,
+    "penalty_per_attempt": 0.01,
+    "max_penalty": 0.1
+  },
+  "profiles": {
+    "baseline": {"reward_profile": "terminal_v3", "loss_agg_mode": "token-mean", "loss_scale_factor": null},
+    "reward": {"reward_profile": "success_efficiency_v1", "loss_agg_mode": "token-mean", "loss_scale_factor": null},
+    "dr-grpo": {"reward_profile": "terminal_v3", "loss_agg_mode": "seq-mean-token-sum-norm", "loss_scale_factor": 20480},
+    "reward-dr-grpo": {"reward_profile": "success_efficiency_v1", "loss_agg_mode": "seq-mean-token-sum-norm", "loss_scale_factor": 20480}
+  }
+}

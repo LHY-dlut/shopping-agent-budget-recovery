@@ -1,0 +1,6 @@
+{
+  "status": "QUARANTINED",
+  "date": "2026-10-28",
+  "reason": "Broad shared catalog categories still paired different functional products, e.g. smart controller and ice maker. Use explicitly reviewed functional comparison groups instead.",
+  "replacement": "../prototype_v3"
+}

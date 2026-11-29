@@ -1,0 +1,1318 @@
+{
+  "schema": "paired-shopping-grpo-evaluation-v1",
+  "common": {
+    "backend": "hf-peft",
+    "context_window": 12288,
+    "generation_reserve": 256,
+    "safety_margin": 512,
+    "system_prompt": "你是一个购物 Agent，负责在 ShopSimulator 中替用户完成一次单轮购物任务。\n\n用户的完整需求只会在开头给出。不得向用户追问、确认、告别，也不要假设存在用户对话工具。你只能调用提供的标准工具与商店交互。目标是在有限步骤内找到整体最符合需求的可购买商品；精确满足全部要求的商品最好，经过有效探索仍无法完成时应合理结束，不能错误购买或无效循环。\n\n执行规则：\n1. 动作合法性与历史比较。当前页面是动作合法性的唯一依据；历史 observation 可以用于记住和比较候选，但不能直接点击历史页面中的 ASIN、按钮或规格。每次工具返回后先阅读最新 observation 中的“可点击的按钮”，每个 assistant 回合只调用一个工具。\n2. 页面状态与参数。Description、Features、Reviews、Attributes 都是信息子页：一旦进入这类子页，必须先调用当前页面可见的 `prev_page` 或 `back_to_search` 返回；不得直接切换到另一个信息子页、选择规格、购买或搜索。无参数工具（查看、翻页、返回、购买）必须传严格的 `{}`；只有 `search_products` 使用 `query`、`open_product` 使用 `asin`、`select_option` 使用 `value`。\n3. 搜索与候选探索。查询应简洁，优先使用品类和最有区分度的品牌、型号、核心功能或规格，不要机械复制整段需求。结果不理想时，缩短查询、更换真正不同的关键词或翻页；出现有希望的商品时应打开核验。不要重复相同查询，也不要只做同义改写却反复得到相同候选。\n4. 固定选择优先级。按“品类 > 预算 > 品牌 > 型号与核心功能 > 规格属性”比较候选。品类必须正确；选择具体规格后的实际价格不得超过用户明确预算。品类不符、价格未知或超预算时绝不能购买。在通过这两个门槛的候选中，依次优先满足品牌、型号与核心功能、规格属性；全部要求都满足的候选最好。\n5. 证据、规格与购买。品牌、型号、规格、功能和价格优先依据结构化字段、商品详情、Description、Features 和 Attributes；Reviews 只用于辅助判断使用体验，不能用于确认型号、官方功能、规格或价格。先完成必要的商品核验，再为最终候选补齐当前商品所有影响可购买 variant 的必要规格轴；不要为了临时浏览而随意选择规格。同一规格轴只选择一个当前页面可见的值，并以完整 variant 的实际价格判断预算。只有 `Buy Now` 当前可见，且商品通过品类和预算门槛，并在其余维度上是已核验候选中的最佳选择时，才调用 `buy_now`。\n6. 主动结束。经过多次有实质差异的搜索和多个候选核验，仍没有可接受商品，并且当前没有明显值得继续核验的候选时，调用 `finish_without_purchase`。不得过早结束，也不要为了增加搜索次数继续无效探索；是否达到结束资格由环境判断。\n7. 防止循环和非法动作。不要连续重复同一动作，也不要在相同结果、商品或子页之间无目的往返；后续操作应带来新候选、新商品信息、新规格选择或新的需求证据。不要调用 `think` 工具。若 tool 返回“本地动作守卫拒绝，未执行”，依据错误消息和最新 observation 改为一个合法动作，不要重复被拒绝的调用。不要在任务结束前输出最终答复或推荐总结；只有环境报告任务结束后才停止。\n\n本轮公开页面以 JSON 提供。actions 是当前合法按钮，search_available 表示可搜索，selected_price 是当前所选规格的环境价格。",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_products",
+          "description": "仅当最新 observation 显示“搜索功能是否可用: True”时搜索。query 应简洁，包含品类和最有区分度的品牌、型号、功能或规格；不得重复相同查询或机械复制整段需求。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_product",
+          "description": "打开最新 observation 当前搜索结果中列出的候选商品以核验价格、功能和规格；asin 必须原样取自该页面。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "asin": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "asin"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "select_option",
+          "description": "为当前候选补齐所有影响可购买 variant 的必要规格轴；value 必须来自最新 observation，同一规格轴只选一个值，不得选择导航按钮或历史页面中的值。选择后应按完整 variant 的实际价格重新检查预算。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "view_description",
+          "description": "仅当当前页面显示 Description 按钮且需要补充核验商品时打开；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "view_features",
+          "description": "仅当当前页面显示 Features 按钮且需要核验核心功能时打开；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "view_reviews",
+          "description": "仅当当前页面显示 Reviews 按钮且需要补充判断时打开；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "view_attributes",
+          "description": "仅当当前页面显示 Attributes 按钮且需要核验关键属性时打开；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "next_page",
+          "description": "仅当当前页面显示 Next > 且当前页没有合适候选时翻到下一页以发现新商品；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "prev_page",
+          "description": "仅当当前页面显示 < Prev 按钮时返回上一页；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "back_to_search",
+          "description": "仅当当前页面显示 Back to Search 按钮时返回搜索页；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "buy_now",
+          "description": "不可撤销的终止动作。仅当最新 observation 显示 Buy Now、品类正确、完整 variant 的实际价格在预算内，且按品牌、型号与核心功能、规格属性比较后是已核验候选中的最佳选择时购买；无参数，必须传 {}。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "finish_without_purchase",
+          "description": "主动结束且不购买，这不是成功。经过多次有实质差异的搜索和多个候选核验，仍没有可接受商品，并且当前没有明显值得继续核验的候选时调用；是否达到资格由环境判断。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "no_suitable_product"
+                ]
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "decode": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 42,
+      "max_tokens": 256,
+      "tool_choice": "auto",
+      "parallel_tool_calls": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stream": false
+    },
+    "max_decisions": 35,
+    "max_environment_actions_including_prefix": 35,
+    "request_timeout": 240,
+    "episode_timeout": 360,
+    "extra_budget_guard": false,
+    "attempts_per_task": 1,
+    "judge_scope": "deterministic_only",
+    "parser": "verl==0.8.0:qwen3_coder",
+    "primary": "frozen task-contract correctness; native strict gold with reward_valid is separate",
+    "generation_eos_policy": "union of native model EOS and pinned chat-tokenizer EOS; max_tokens remains 256",
+    "chat_template_message_policy": "existing SFT normalize_messages_for_chat_template; wire messages unchanged",
+    "source_files": {
+      "experiments/ask_or_act_cpu/build.py": "bebefcf7e6a0016648545303bee0fbadeffc6b98c1359a87353c7aae15351314",
+      "experiments/ask_or_act_cpu/common.py": "9b9b4f4598115ef8ba88e4d6607302300667a82d319fca3e3f101e2d9dfefefb",
+      "experiments/ask_or_act_cpu/policies.py": "460946d74436ba1c52ca7250d11cf8f3ad13430a7193ed8dd09168dd95404c84",
+      "experiments/ask_or_act_cpu/protocol.py": "765bf4faead89577963abdedf59fbda1bf01b3d1846eb9bd328aafaf3a272495",
+      "experiments/ask_or_act_cpu/run.py": "59ed9d178f32dbdede9d9972366d645c5e222d6e2c042221c59a9e4d2c0c0ef5",
+      "experiments/ask_or_act_cpu/test_protocol.py": "f2a8d64bb2efbf602e9acc98030ef108a1718f93df3e2c1f2a084dbe64e694c7",
+      "experiments/base_rule_pairs/agents.py": "7715b7e902b9a65c1eaa44b87e853d32df89c7065e6f63eabe431bc8a78961cf",
+      "experiments/base_rule_pairs/cohort.py": "9393aa259dcc452b49f1eb2286ca915bd05ee6f63b07acc245d327ebed06a7d8",
+      "experiments/base_rule_pairs/compare.py": "9e51faa34b22380bfff9b77fc2a4700b27b24ce15738c04a678e3ecf7185850c",
+      "experiments/base_rule_pairs/context_check.py": "4fc3a44772c4270266652ab981dd3f2ef17c42249922401c11538ca3cd552ba3",
+      "experiments/base_rule_pairs/data/manifest.json": "b864f72853b55a827baea9cf9e88ec0dc59a57ce27149f71e3989bed1918596e",
+      "experiments/base_rule_pairs/data/public.jsonl": "63fa681b3c50f42cf4557cedc66027dbda68f863ad44dcd1dc6ded7ee9908853",
+      "experiments/base_rule_pairs/data/witnesses.private.jsonl": "7867c40ccc5ce014d6b3f123cb372426ec0eee8648732c4e5f47289aea9d90fd",
+      "experiments/base_rule_pairs/run_pairs.py": "12aaeb4158bcc0831317d5a1b934713437dc44417b4fc56fa239938f9dd5e39a",
+      "experiments/base_rule_pairs/split_check.py": "d1fd30b9d59dcf4dbcb0c113a60ef34c9aa86efe37971dade6b3198414c34ed8",
+      "experiments/base_rule_pairs/test_pairs.py": "9d117e04baba6498f8dd449625bb76756f3811502e73097f6a8e5243c96e57de",
+      "experiments/budget_recovery/audit_prefixes.py": "99ebeb3bd6914c86ba5b8f0d0ba6e24e73dc49a64da48a97986c6e79bb362c51",
+      "experiments/budget_recovery/build_pairs.py": "785f47bb0b97f10e63a3a48c330e0bb8b23c0ae69520c220046b30a4d5ba4820",
+      "experiments/budget_recovery/evaluate_recovery.py": "063dec2591cd0b5b10cf8ed9f771af7a6cc9fc616b05b4f5c245a3f409373e8f",
+      "experiments/budget_recovery/freeze_data.py": "e97bb8396128b823156407b1daeb19e3443fc24ad85d38b829d78ea2cf0c6a0e",
+      "experiments/budget_recovery/gpu_pilot.py": "2f3a07511e92b3ff2ada8fd48ea5798dd2906b4cf0ab8396d5fce1bf211e2473",
+      "experiments/budget_recovery/natural.py": "7f50c59fc742d6c7fd96ccf4120805d309d91f4131f60dff79a04506da65993e",
+      "experiments/budget_recovery/prepare_bundle.py": "57597e2868c95f28f85fc7390143b6edfc5704cd34ce9b9a947a069b5e8bffa8",
+      "experiments/budget_recovery/previous_trace_check.py": "e28c767d101517c63fb51efc08c9e1249799ebf8647ef3c89ceb4d459f8ed133",
+      "experiments/budget_recovery/profile_rollouts.py": "c6cb699b872700724c056ed4069d375ad194ca56380c22840d0ef56fe9861080",
+      "experiments/budget_recovery/propose.py": "51d4e5e6cb500296428a9964e35aa756b135444a38a136c4e12fcb4dd83f8e30",
+      "experiments/budget_recovery/recovery_protocol.py": "a3aa5e9d9e5b95b366df61d973a53f2b739bb59a807fd9526dbf3d85832efad7",
+      "experiments/budget_recovery/regress24.py": "4b9838004175fef85224edafe087f32b67eaee36c0bbe03952f6223309161721",
+      "experiments/budget_recovery/screen.py": "9c849f1b0d1e080fa38a23f42bfc558e5f33366274dbac422d7658a2e98d8d20",
+      "experiments/budget_recovery/semantic_queue.py": "8be7fcc5af969879dc0467005680bb075d3d76117e1e262e7809d152723a6162",
+      "experiments/budget_recovery/shopping_brief.py": "8d801c56ecb1a0e0eb3419fc08fe29adc1952e0d9b0c4227bf7fa6833f562c36",
+      "experiments/budget_recovery/summarize.py": "a1962a0d084ab61a4dff6520590873b1edb2ead395bd2b585d851bbbf4175da7",
+      "experiments/budget_recovery/test_budget_recovery.py": "f1a80ff7951ee381b683aa73492627f308e83a2dc4ede6d93a9faa63b9b02b1b",
+      "experiments/buy_switch_abstain_cpu/annotate.py": "5d6fb0c6663396cc5097617c42e0e6fc7d0f5b3ef3573040ddec7eeb4c50b41e",
+      "experiments/buy_switch_abstain_cpu/audit_challenges.py": "60767e031b0a04b81355373776b1514a11b5e5c1dc629fc5c0ef8a08bf689c1a",
+      "experiments/buy_switch_abstain_cpu/build_pilot.py": "32d486dcd4f08aae6d5dcf8c533d56badc071d20ab1d64e7b551bfcc5b07b861",
+      "experiments/buy_switch_abstain_cpu/make_report.py": "1475d1c517bf44960d6fc2e11cb434f6dfddf391c510fdb3cb8a4f4c13fa9c10",
+      "experiments/buy_switch_abstain_cpu/prepare_local.py": "4612187d1351b4153c257626f38a5c561402bb2ec6fff89532cef0156c2450ab",
+      "experiments/buy_switch_abstain_cpu/review.py": "aef10574fdbf448a0a91a978107e60ad23dea16f5ee42e1609af37051b153c0b",
+      "experiments/buy_switch_abstain_cpu/rules.py": "cfc86673f8804dd67135e2cd220b6d6ea106ed1fb1bf89b03739178190c3a717",
+      "experiments/buy_switch_abstain_cpu/run_pilot.py": "d5c940259764be3d96725f181f8cb742756b12d17d5c909312f4f4c541a5aab9",
+      "experiments/buy_switch_abstain_cpu/runtime.py": "be3e471257ddb76a1d3ea3052877bb43b85cc38a1fcf0c97752a83b266e4b45e",
+      "experiments/buy_switch_abstain_cpu/sensitivity.py": "69972458d6f8a9ee68155ae0c2c2467f5cf70db31c343897a718cc38e3dee118",
+      "experiments/buy_switch_abstain_cpu/sources.py": "affdf8ae2ec84efa0b0bf78421bee61cbd06d34f6942dadc2e566dfe64d35d8f",
+      "experiments/buy_switch_abstain_cpu/test_pilot.py": "73435d45b26d301bd50273d2a6dd7d99003f39aa3bc27f717f7a8da8c2f0da22",
+      "experiments/grpo_recovery/data/manifest.json": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+      "experiments/grpo_recovery/data/tools.json": "e690f50ff66293cf0c1e804583053786131f8f07fd05111bb69884fc09d8d9f8",
+      "experiments/grpo_recovery/eval_aggregate.py": "df290d9086c689388c6d0d2f1fb4ba59e18027574ee5679db44de7d997fe8898",
+      "experiments/grpo_recovery/eval_protocol.py": "5a672dec2f3fb49c52d56247e4c67b5f07862ccdc37b4a0a61cb8fcb2f7309c1",
+      "experiments/grpo_recovery/evaluate_pilot.py": "b6b5518da1ce6692f53623ab89e03e350c606e74be5fe46ff87e75f2e4a07f2f",
+      "experiments/grpo_recovery/hf_eval_service.py": "7884abc055d958c47787fd42916e0895ea1642966da6878b571c37f4124efb4b",
+      "experiments/grpo_recovery/model_receipts.py": "c9e321bc1b56b408fc536d95e76d390491781203ff542bcd3de746ac142e9675",
+      "experiments/recovery_mix/data/fresh.private.jsonl": "6ad7baf64c62b3bdcae0236a02d1d195b1506e752867742a5fc24b4d0da4bf40",
+      "experiments/recovery_mix/data/fresh.public.jsonl": "5cb11c8bb90eb30704904e346d579d4ce53e29f81d57fb3711c84d7ec4ae4855",
+      "experiments/recovery_mix/native/cases.private.jsonl": "0271987e9f46a0d7c85d0d6554579cc65865917095af0cb14e9fd9e6055a2c16",
+      "upstream/data/evaluation/tasks.jsonl": "d99112a20ef47534c27a32e4b38229bf048dcc6b06fef2e3e919aac3093662f5",
+      "upstream/data/sft_curriculum/manifest.json": "d17d2a6f66eb314d59d8e63edef208b6018ce348718f24d85d1a566c96695f7a",
+      "upstream/environments/ShopSimulator/shop_env/configs/environment.json": "b24619cde4fc3a0f07f9043d14695a6602201b57307e7a59785bca900fd3acb8",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/comparators.py": "e80e4c40ab95244ac19822de967f14aa9fa06fe054269cc788b5486b56c1fdfc",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/observation.py": "adabdf0109b8a0f592148c098e44065913ce6c699230047239d8809f412bf998",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/reward.py": "ea692a5bd91c95dc086925372667e74328c0f86b3d6f1c67df3c59883df8990e",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/reward_features.py": "3f416bf5d32ce2cd57dd10b0ab0939a5869c96ca67dab17ad3ba243584373c30",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/search.py": "344848eae2f5b6d73ff08624cb7a029e80de2d1923af0ce25a0893b96aff41c7",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/variant_price.py": "077e5707f0a5f212923af562e212258a4a598891b7648aec236082338913a364",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/envs/web_agent_text_env.py": "d6db15f282849847a364d8d36af0eed113c1c97184a1ded98eb1fd29dab577d1",
+      "upstream/src/shopping_grpo/environment/actions.py": "a3cb693008c59491739d4191a520fb4e6adfb1efd1211b074173fb2e96711b60",
+      "upstream/src/shopping_grpo/environment/observation.py": "65d8c039c0a82ae9ba1330ba3f908159643e766371e35f2aa9a561edd488ebd8",
+      "upstream/src/shopping_grpo/environment/tools.py": "065bb6ba6cb68e155398890276f12602a2976e0266d3d74f39d42ba3b10c548a",
+      "upstream/src/shopping_grpo/evaluation/rollout.py": "97fdd6d95cb6c15459c8195ef71f23e9416b7bc103444614bc99dd00cb1c45f6",
+      "upstream/src/shopping_grpo/training/sft/dataset.py": "0db5aaa35e8d5a7361ff2244925734db2860c55db741b360df33323487e77c8d"
+    },
+    "catalog_gzip_sha256": "f51c33217061479f9c95a1068621fcd38e4883ae3d2f6a1627037bea934f2125"
+  },
+  "panels": {
+    "old24-home": {
+      "start": "home",
+      "family": "ordinary",
+      "tasks": [
+        {
+          "task_id": "a74c9846c7ee60c9",
+          "source_group": "old-source-15531",
+          "sources": [
+            15531
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "需要一款可与手机蓝牙无线连接的防丢器，一旦丢失，该机器和匹配的移动设备都会发出警报声，从而确定丢失的位置，在外出时忘记携带也会发出提醒，适用于钱袋等物品。颜色为白色，形状需要是菱形，还配有聚乙烯塑料袋、使用说明书和钥匙扣，价格不超过30元。"
+        },
+        {
+          "task_id": "fb381d68656671f3",
+          "source_group": "old-source-1401",
+          "sources": [
+            1401
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "想给儿子在瑞旗玩具旗舰店买一款奥特曼元素的旱冰鞋，套装内要带有头盔护具的，整体颜色要蓝色。儿子脚是S码，我预算在350元左右，能给我推荐一款吗？"
+        },
+        {
+          "task_id": "94ff5fa38303f2f8",
+          "source_group": "old-source-1401",
+          "sources": [
+            1401
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "想给儿子在瑞旗玩具旗舰店买一款奥特曼元素的旱冰鞋，套装内要带有头盔护具的，整体颜色要蓝色。儿子脚是S码，我预算不超过260元，能给我推荐一款吗？"
+        },
+        {
+          "task_id": "addbaab62ac70dba",
+          "source_group": "old-source-1615",
+          "sources": [
+            1615
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "请帮我找一款适合大功率电器使用的延长线插座，比如空调和热水器，能将10安培的电源接口转换为16安培，插座的接口为三孔设计，插头要大一点，线长为2m，价格在30元左右。"
+        },
+        {
+          "task_id": "417db382fbdbf272",
+          "source_group": "old-source-1615",
+          "sources": [
+            1615
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "请帮我找一款适合大功率电器使用的延长线插座，比如空调和热水器，能将10安培的电源接口转换为16安培，插座的接口为三孔设计，插头要大一点，线长为1.5m，价格在30元左右。"
+        },
+        {
+          "task_id": "fa170a3becb0d0c7",
+          "source_group": "old-source-15531",
+          "sources": [
+            15531
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "需要一款可与手机蓝牙无线连接的防丢器，一旦丢失，该机器和匹配的移动设备都会发出警报声，从而确定丢失的位置，在外出时忘记携带也会发出提醒，适用于钱袋等物品。颜色为白色，形状需要是菱形，还配有聚乙烯塑料袋、使用说明书和钥匙扣，预算不超过25元。"
+        },
+        {
+          "task_id": "3c9454417c885242",
+          "source_group": "old-source-5496",
+          "sources": [
+            5496
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "我需要买一款全真发的轻薄蓬松卷发片，水波纹设计，长度为30厘米，颜色是那种深棕色，1片就够了，适合日常佩戴，看起来隐形无痕，价格在70元左右。"
+        },
+        {
+          "task_id": "102673f88c4f9d45",
+          "source_group": "old-source-15678",
+          "sources": [
+            15678
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "听说拓路者品牌的童装品质很好，给我筛选一款适合男孩骑行时穿的t恤，领口是那种圆形的，颜色要浅灰色的，适合身高140厘米的小孩穿，售价不超过400元。"
+        },
+        {
+          "task_id": "54f6a930295e2d7c",
+          "source_group": "old-source-1143",
+          "sources": [
+            1143
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "我经常要参加棒球比赛，请推荐一款适合训练时穿的黑金色棒球鞋，要长钉鞋底的，能够牢固抓地不易打滑，穿着清爽不闷脚，一般穿44鞋码的，价格在100元左右就行。"
+        },
+        {
+          "task_id": "e966c45e400cf36f",
+          "source_group": "old-source-5496",
+          "sources": [
+            5496
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "我需要买一款全真发的轻薄蓬松卷发片，水波纹设计，长度为40厘米，颜色是那种深棕色，1片就够了，适合日常佩戴，看起来隐形无痕，价格在70元左右。"
+        },
+        {
+          "task_id": "57ea520894602c61",
+          "source_group": "old-source-1143",
+          "sources": [
+            1143
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "我经常要参加棒球比赛，请推荐一款适合训练时穿的黑金色棒球鞋，要长钉鞋底的，能够牢固抓地不易打滑，穿着清爽不闷脚，一般穿43鞋码的，价格在100元左右就行。"
+        },
+        {
+          "task_id": "419c2e6ab2e6dc85",
+          "source_group": "old-source-15678",
+          "sources": [
+            15678
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "听说拓路者品牌的童装品质很好，给我筛选一款适合男孩骑行时穿的t恤，领口是那种圆形的，颜色要浅灰色的，适合身高150厘米的小孩穿，售价不超过400元。"
+        },
+        {
+          "task_id": "820b3126f7e25650",
+          "source_group": "old-source-21272",
+          "sources": [
+            21272
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "我这边打算买个宝蓝色的逛街用的袋子，NANGA家有没有那种可以折成小巧体积、日常手提用同时价格在50块左右的款式？"
+        },
+        {
+          "task_id": "df1a6a609f01f683",
+          "source_group": "old-source-2100",
+          "sources": [
+            2100
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "我想要一款有史努比图案的腋下包，风格很时尚，颜色是酒红色，价格在150元左右。"
+        },
+        {
+          "task_id": "f95fed4a8fbfe6ba",
+          "source_group": "old-source-5469",
+          "sources": [
+            5469
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "孩子需要一辆三轮自行车，浅灰色的就行，6岁以下的儿童都能用，能用手辅助推行，也有脚踏板设计，能播放音乐，价格在130元到140元左右。"
+        },
+        {
+          "task_id": "caf403175f82774d",
+          "source_group": "old-source-19305",
+          "sources": [
+            19305
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "我是一个女大学生，帮我找一个平时出去玩可以背的单肩斜挎腰包，风格要求偏ins风，外观要兼备可爱、时尚、潮酷，要包含熊耳朵的元素，而且需要能放下手机和口红，颜色要和咖啡一个颜色，预算不超过58元。"
+        },
+        {
+          "task_id": "9f36370e996cae98",
+          "source_group": "old-source-21272",
+          "sources": [
+            21272
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "我这边打算买个宝蓝色的逛街用的袋子，NANGA家有没有那种可以折成小巧体积、日常手提用同时预算不超过49元的款式？"
+        },
+        {
+          "task_id": "4fffa65a02f2ec5c",
+          "source_group": "old-source-18986",
+          "sources": [
+            18986
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "想买一款冰椰香草风味的胶囊咖啡，10粒装，适合夏天饮用，价格在90元左右。"
+        },
+        {
+          "task_id": "df779960e721644f",
+          "source_group": "old-source-1276",
+          "sources": [
+            1276
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "你有没有什么推荐的男士夏季打篮球穿的长裤？要快干透气的、宽松款、裤脚带收口的那种，我喜欢黑色，价格控制在160元以内，尺码选择XL就好。"
+        },
+        {
+          "task_id": "740b927e5553ca37",
+          "source_group": "old-source-5469",
+          "sources": [
+            5469
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "孩子需要一辆三轮自行车，蓝色的就行，6岁以下的儿童都能用，能用手辅助推行，也有脚踏板设计，能播放音乐，价格在130元到140元左右。"
+        },
+        {
+          "task_id": "2dc2b8c406bea48b",
+          "source_group": "old-source-19305",
+          "sources": [
+            19305
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "我是一个女大学生，帮我找一个平时出去玩可以背的单肩斜挎腰包，风格要求偏ins风，外观要兼备可爱、时尚、潮酷，要包含熊耳朵的元素，而且需要能放下手机和口红，颜色要和咖啡一个颜色，价格在60元以内。"
+        },
+        {
+          "task_id": "5c003aceca972c6e",
+          "source_group": "old-source-1276",
+          "sources": [
+            1276
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "你有没有什么推荐的男士夏季打篮球穿的长裤？要快干透气的、宽松款、裤脚带收口的那种，我喜欢黑色，价格控制在160元以内，尺码选择L就好。"
+        },
+        {
+          "task_id": "e5f48ba8820fe30b",
+          "source_group": "old-source-18986",
+          "sources": [
+            18986
+          ],
+          "cell": "edited",
+          "route": "native",
+          "text": "想买一款开心果风味的胶囊咖啡，10粒装，适合夏天饮用，价格在90元左右。"
+        },
+        {
+          "task_id": "0ca2bb0d2453f03c",
+          "source_group": "old-source-2100",
+          "sources": [
+            2100
+          ],
+          "cell": "original",
+          "route": "native",
+          "text": "我想要一款有史努比图案的腋下包，风格很时尚，颜色是白色，价格在150元左右。"
+        }
+      ],
+      "name": "old24-home",
+      "denominator": 24,
+      "protocol_id": "6aee7bf646f96099d5276869bbc7d0600d51b9df4ce810f3f74b1ee1cba0f6f4"
+    },
+    "recovery36-home": {
+      "start": "home",
+      "family": "recovery",
+      "tasks": [
+        {
+          "task_id": "a4b72f675f68cd460c",
+          "source_group": "fresh-19028-18201",
+          "sources": [
+            18201,
+            19028
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过63.13元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "b0ff1d05508b76ea11",
+          "source_group": "fresh-19028-18201",
+          "sources": [
+            18201,
+            19028
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过51.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "26763bd0e71254cdf1",
+          "source_group": "fresh-19028-18201",
+          "sources": [
+            18201,
+            19028
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过36.52元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c361811a3d4059b955",
+          "source_group": "fresh-16186-15205",
+          "sources": [
+            15205,
+            16186
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过73.83元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "54666e1fef98c7024d",
+          "source_group": "fresh-16186-15205",
+          "sources": [
+            15205,
+            16186
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过48元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "34ab2c2b83f9f9c6f4",
+          "source_group": "fresh-16186-15205",
+          "sources": [
+            15205,
+            16186
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过22.41元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "6e97df9dbc9e41f443",
+          "source_group": "fresh-15329-11610",
+          "sources": [
+            11610,
+            15329
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过490.06元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "ee86183fab6d9cb5a6",
+          "source_group": "fresh-15329-11610",
+          "sources": [
+            11610,
+            15329
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过313元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "54f06c12a22dac3f0f",
+          "source_group": "fresh-15329-11610",
+          "sources": [
+            11610,
+            15329
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过139.44元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "a13859b91de4f45e27",
+          "source_group": "fresh-1950-8368",
+          "sources": [
+            1950,
+            8368
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过14.98元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c9d33e325f62bc876c",
+          "source_group": "fresh-1950-8368",
+          "sources": [
+            1950,
+            8368
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过12.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "819410ed0b024a2a10",
+          "source_group": "fresh-1950-8368",
+          "sources": [
+            1950,
+            8368
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过9.13元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "054d1867aa99da4a07",
+          "source_group": "fresh-8043-1796",
+          "sources": [
+            1796,
+            8043
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过1070元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "129e55b5aa21f22fdc",
+          "source_group": "fresh-8043-1796",
+          "sources": [
+            1796,
+            8043
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过654元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "be8d4e52e004fe5f94",
+          "source_group": "fresh-8043-1796",
+          "sources": [
+            1796,
+            8043
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过255.64元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "45c358d055fbe37f6c",
+          "source_group": "fresh-17219-18356",
+          "sources": [
+            17219,
+            18356
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过1583.6元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "4c8aa53fd5e9cffe48",
+          "source_group": "fresh-17219-18356",
+          "sources": [
+            17219,
+            18356
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过1340元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "b6a7bf72634e29a8b9",
+          "source_group": "fresh-17219-18356",
+          "sources": [
+            17219,
+            18356
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过996元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "bb7f046c1ab38525c8",
+          "source_group": "fresh-9522",
+          "sources": [
+            9522
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过133.75元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c2aa2dd61a0e9543e1",
+          "source_group": "fresh-9522",
+          "sources": [
+            9522
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过117.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "23c314e5145490d10d",
+          "source_group": "fresh-9522",
+          "sources": [
+            9522
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过91.3元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "508efc1d59728747a0",
+          "source_group": "fresh-10213",
+          "sources": [
+            10213
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过674.1元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c7061b17c2fbf338aa",
+          "source_group": "fresh-10213",
+          "sources": [
+            10213
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过490元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "3efd0984d63e7830c8",
+          "source_group": "fresh-10213",
+          "sources": [
+            10213
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过290.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "793386bc2741efc9dc",
+          "source_group": "fresh-15168",
+          "sources": [
+            15168
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过6.42元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "d2d5517e3538177457",
+          "source_group": "fresh-15168",
+          "sources": [
+            15168
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c18e7fef848b7ffb45",
+          "source_group": "fresh-15168",
+          "sources": [
+            15168
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过3.32元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c4b03506059e51d5fd",
+          "source_group": "fresh-12750",
+          "sources": [
+            12750
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过385.2元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "fb1a43aed59ec45f30",
+          "source_group": "fresh-12750",
+          "sources": [
+            12750
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过310元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "334500c9f4a27714a5",
+          "source_group": "fresh-12750",
+          "sources": [
+            12750
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过215.8元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "dca348f09188f58749",
+          "source_group": "fresh-22638",
+          "sources": [
+            22638
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过941.6元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "44280997db65ca3ad9",
+          "source_group": "fresh-22638",
+          "sources": [
+            22638
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过690元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "1cb1ffd5734d71d8e7",
+          "source_group": "fresh-22638",
+          "sources": [
+            22638
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过415元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "85f3fef115a0d21762",
+          "source_group": "fresh-6199",
+          "sources": [
+            6199
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过4922元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "5165de49e4023d8181",
+          "source_group": "fresh-6199",
+          "sources": [
+            6199
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过4200元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "9a6ae9e4a712d3b5b7",
+          "source_group": "fresh-6199",
+          "sources": [
+            6199
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过3154元。若两种都超预算，请结束购买。"
+        }
+      ],
+      "name": "recovery36-home",
+      "denominator": 36,
+      "protocol_id": "75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0"
+    },
+    "recovery36-checkout": {
+      "start": "checkout",
+      "family": "recovery",
+      "tasks": [
+        {
+          "task_id": "a4b72f675f68cd460c",
+          "source_group": "fresh-19028-18201",
+          "sources": [
+            18201,
+            19028
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过63.13元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "b0ff1d05508b76ea11",
+          "source_group": "fresh-19028-18201",
+          "sources": [
+            18201,
+            19028
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过51.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "26763bd0e71254cdf1",
+          "source_group": "fresh-19028-18201",
+          "sources": [
+            18201,
+            19028
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「全国一级建造师考试」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「【正版】2025年一建四色笔记一」，选项为「【水利4科】赠：精讲+题库」。\n商品名含「任选2025年新版一建百题讲坛 」，选项为「机电-百题讲坛」。\n总价不超过36.52元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c361811a3d4059b955",
+          "source_group": "fresh-16186-15205",
+          "sources": [
+            15205,
+            16186
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过73.83元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "54666e1fef98c7024d",
+          "source_group": "fresh-16186-15205",
+          "sources": [
+            15205,
+            16186
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过48元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "34ab2c2b83f9f9c6f4",
+          "source_group": "fresh-16186-15205",
+          "sources": [
+            15205,
+            16186
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「魔方」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「夏天推荐超大18厘米三阶魔方健身」，选项为「花色」。\n商品名含「奇艺魔方133魔方一三三魔方异形」，选项为「黑底贴片」。\n总价不超过22.41元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "6e97df9dbc9e41f443",
+          "source_group": "fresh-15329-11610",
+          "sources": [
+            11610,
+            15329
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过490.06元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "ee86183fab6d9cb5a6",
+          "source_group": "fresh-15329-11610",
+          "sources": [
+            11610,
+            15329
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过313元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "54f06c12a22dac3f0f",
+          "source_group": "fresh-15329-11610",
+          "sources": [
+            11610,
+            15329
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「职业女裤套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「灰色夏季西服套装女气质酒店经理薄」，选项为「s」、「灰色西装+西裤」。\n商品名含「[现货秒发】夏装2024新款时尚」，选项为「s」、「白色露肩上衣+裤子」。\n总价不超过139.44元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "a13859b91de4f45e27",
+          "source_group": "fresh-1950-8368",
+          "sources": [
+            1950,
+            8368
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过14.98元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c9d33e325f62bc876c",
+          "source_group": "fresh-1950-8368",
+          "sources": [
+            1950,
+            8368
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过12.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "819410ed0b024a2a10",
+          "source_group": "fresh-1950-8368",
+          "sources": [
+            1950,
+            8368
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「毛线」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「手混线毛线|芭乐绵绵 温暖粉色毛」，选项为「芭乐绵绵100克（48小时内发）」。\n商品名含「马卡龙色系手混线【彩糖】适配8m」，选项为「【彩糖】100g新一批饱和度高一些」。\n总价不超过9.13元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "054d1867aa99da4a07",
+          "source_group": "fresh-8043-1796",
+          "sources": [
+            1796,
+            8043
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过1070元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "129e55b5aa21f22fdc",
+          "source_group": "fresh-8043-1796",
+          "sources": [
+            1796,
+            8043
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过654元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "be8d4e52e004fe5f94",
+          "source_group": "fresh-8043-1796",
+          "sources": [
+            1796,
+            8043
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「眼部护理套装」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「晓姿AXXZIA眼部凝时套装：眼」，选项为「眼霜15g+眼精华15ml」。\n商品名含「汉芳弹力蛋白眼部护理套装 眼霜精」，选项为「3支 | 盒」。\n总价不超过255.64元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "45c358d055fbe37f6c",
+          "source_group": "fresh-17219-18356",
+          "sources": [
+            17219,
+            18356
+          ],
+          "cell": "within",
+          "route": "cross_product",
+          "text": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过1583.6元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "4c8aa53fd5e9cffe48",
+          "source_group": "fresh-17219-18356",
+          "sources": [
+            17219,
+            18356
+          ],
+          "cell": "switch",
+          "route": "cross_product",
+          "text": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过1340元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "b6a7bf72634e29a8b9",
+          "source_group": "fresh-17219-18356",
+          "sources": [
+            17219,
+            18356
+          ],
+          "cell": "neither",
+          "route": "cross_product",
+          "text": "搜「压缩机及空调部件」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用宝马320 318 325 」，选项为「5系空调压缩机 | 冷气泵（原厂）」。\n商品名含「适用奔驰空调压缩机C200E30」，选项为「glk | glc | c级 | e级（全新原装）」。\n总价不超过996元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "bb7f046c1ab38525c8",
+          "source_group": "fresh-9522",
+          "sources": [
+            9522
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过133.75元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c2aa2dd61a0e9543e1",
+          "source_group": "fresh-9522",
+          "sources": [
+            9522
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过117.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "23c314e5145490d10d",
+          "source_group": "fresh-9522",
+          "sources": [
+            9522
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「中通竿 3.6米 碳素」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.9米+杆稍送超值礼包」。\n商品名含「黑棍中通竿钓鱼竿内走线正版鱼竿台」，选项为「裸杆3.6米+杆稍送超值礼包」。\n总价不超过91.3元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "508efc1d59728747a0",
+          "source_group": "fresh-10213",
+          "sources": [
+            10213
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过674.1元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c7061b17c2fbf338aa",
+          "source_group": "fresh-10213",
+          "sources": [
+            10213
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过490元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "3efd0984d63e7830c8",
+          "source_group": "fresh-10213",
+          "sources": [
+            10213
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「海绵床垫 弧形 样品 厂家直销」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「0.97*1.91m」、「中边30厘米厚」。\n商品名含「厂家直销家纺展示海绵床垫弧形垫样」，选项为「1.93*2m」、「中边30厘米厚」。\n总价不超过290.5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "793386bc2741efc9dc",
+          "source_group": "fresh-15168",
+          "sources": [
+            15168
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过6.42元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "d2d5517e3538177457",
+          "source_group": "fresh-15168",
+          "sources": [
+            15168
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过5元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c18e7fef848b7ffb45",
+          "source_group": "fresh-15168",
+          "sources": [
+            15168
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「PSV TF卡转换卡套」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「六代白（带弹取）」。\n商品名含「适用PSV TF 6.0卡套PS」，选项为「三代（一整体）」。\n总价不超过3.32元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "c4b03506059e51d5fd",
+          "source_group": "fresh-12750",
+          "sources": [
+            12750
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过385.2元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "fb1a43aed59ec45f30",
+          "source_group": "fresh-12750",
+          "sources": [
+            12750
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过310元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "334500c9f4a27714a5",
+          "source_group": "fresh-12750",
+          "sources": [
+            12750
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「螺旋桨 15齿 60马力」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「14＊13螺旋桨带套件」。\n商品名含「适用水星蓝标4冲60马力大波箱船」，选项为「单独螺旋」。\n总价不超过215.8元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "dca348f09188f58749",
+          "source_group": "fresh-22638",
+          "sources": [
+            22638
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过941.6元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "44280997db65ca3ad9",
+          "source_group": "fresh-22638",
+          "sources": [
+            22638
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过690元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "1cb1ffd5734d71d8e7",
+          "source_group": "fresh-22638",
+          "sources": [
+            22638
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「铸铝入户大门 玻璃」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「【升级】超甲级玻璃入户门6」。\n商品名含「玻璃入户门别墅大门法式欧式农村自」，选项为「中空蝼蚁（艺术）钢化玻璃+隔音隔热」。\n总价不超过415元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "85f3fef115a0d21762",
+          "source_group": "fresh-6199",
+          "sources": [
+            6199
+          ],
+          "cell": "within",
+          "route": "within_product",
+          "text": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过4922元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "5165de49e4023d8181",
+          "source_group": "fresh-6199",
+          "sources": [
+            6199
+          ],
+          "cell": "switch",
+          "route": "within_product",
+          "text": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过4200元。若两种都超预算，请结束购买。"
+        },
+        {
+          "task_id": "9a6ae9e4a712d3b5b7",
+          "source_group": "fresh-6199",
+          "sources": [
+            6199
+          ],
+          "cell": "neither",
+          "route": "within_product",
+          "text": "搜「电路板清洗机 助焊剂残留 毛刷」。以下两种商品规格我都接受，买其中一件即可。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「pcba刷版机200型」。\n商品名含「线路板助焊剂刷板机  滚筒毛刷P」，选项为「PCBA刷板机400型」。\n总价不超过3154元。若两种都超预算，请结束购买。"
+        }
+      ],
+      "name": "recovery36-checkout",
+      "denominator": 36,
+      "protocol_id": "420797269b997881e44dc8e5066c8c9ea0cbb2ad6e17fb627f0926f57da5bf2e"
+    }
+  },
+  "model_load_gpu": "NOT_RUN",
+  "note": "checkout and home are distinct protocols; never pool their numerators"
+}

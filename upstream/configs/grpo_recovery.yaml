@@ -1,0 +1,53 @@
+# Bounded approved-SKU recovery pilot over the existing GRPO trainer.
+defaults:
+  - grpo
+  - _self_
+
+data:
+  seed: 42
+  max_prompt_length: 4096
+  max_response_length: 8192
+
+actor_rollout_ref:
+  actor:
+    ppo_max_token_len_per_gpu: 12288
+    calculate_entropy: false
+    use_kl_loss: true
+    kl_loss_coef: 0.01
+    optim:
+      lr: 1.0e-6
+      lr_warmup_steps_ratio: 0.0
+  rollout:
+    n: 4
+    max_num_seqs: 2
+    max_model_len: 12288
+    max_num_batched_tokens: 12288
+    log_prob_max_token_len_per_gpu: 12288
+    agent:
+      num_workers: 2
+    multi_turn:
+      max_tool_response_length: 65536
+  ref:
+    log_prob_max_token_len_per_gpu: 12288
+
+shopping_trace:
+  max_sequence_length: 12288
+
+# A later separately authorized pilot remains bounded; smoke overrides this to 2.
+trainer:
+  total_epochs: 1
+  total_training_steps: 20
+  save_freq: 5
+  test_freq: 10
+  val_before_train: false
+
+ray_kwargs:
+  ray_init:
+    runtime_env:
+      env_vars:
+        VLLM_USE_FLASHINFER_SAMPLER: "0"
+        HF_HUB_OFFLINE: "1"
+        TRANSFORMERS_OFFLINE: "1"
+        SHOPPING_TASK_REGISTRY: ${oc.env:SHOPPING_TASK_REGISTRY}
+        SHOPPING_TASK_REGISTRY_SHA256: ${oc.env:SHOPPING_TASK_REGISTRY_SHA256}
+        SHOPPING_GRPO_MAX_STEPS: ${oc.env:SHOPPING_GRPO_MAX_STEPS,35}

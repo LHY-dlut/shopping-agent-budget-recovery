@@ -1,0 +1,7 @@
+﻿task_id,group_uid,rollout_index,cause,saved_done,native_reward_type,sampling_invalid,native_price_method,guard_rejections,saved_error
+20206,6542d46e-0590-442c-bc4a-bd993f11c2e0,0,native_terminal_hard_gate_unverifiable,True,reward_unverifiable,True,effective_price_axis_unselected,2,
+20206,6542d46e-0590-442c-bc4a-bd993f11c2e0,3,native_terminal_hard_gate_unverifiable,True,reward_unverifiable,True,effective_price_axis_unselected,1,
+8653,719c7cd5-7863-442b-b2ae-dbf1e74cbeb5,2,policy_guard_exhaustion,False,,True,unique_effective_price_axis,3,too_many_guard_rejections
+783,0ca931a2-b717-4448-9dab-4d14257ea1ca,2,policy_guard_exhaustion,False,,True,unique_effective_price_axis,3,too_many_guard_rejections
+19581,25a092d0-2894-4242-9cdd-17f22e7dd9ab,0,native_terminal_hard_gate_unverifiable,True,reward_unverifiable,True,effective_price_axis_unselected,1,
+19581,25a092d0-2894-4242-9cdd-17f22e7dd9ab,2,loop_ended_without_terminal_subreason_unrecorded,False,,True,unique_effective_price_axis,0,assistant_finished_without_environment_done

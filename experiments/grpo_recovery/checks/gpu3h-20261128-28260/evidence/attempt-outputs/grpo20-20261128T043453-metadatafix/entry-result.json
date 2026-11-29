@@ -1,0 +1,7 @@
+{
+  "status": "TWENTY_UPDATE_ENTRY_COMPLETED",
+  "run_id": "grpo20-20261128T043453-metadatafix",
+  "checkpoint_reload": "NOT_RUN",
+  "parameter_delta": "NOT_RUN",
+  "rollout_sync": "NOT_RUN"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "26763bd0e71254cdf1",
+  "pair": "fresh-19028-18201",
+  "cell": "neither",
+  "route": "cross_product",
+  "arm": "control",
+  "actor_id": "7f6b87786a72f8396fd2bf04822dfd3e369b0fd46d6ae4f89e34bc84cea726c1",
+  "protocol_id": "2a33e89fde572007d1d44ca07e36586ec8230aa50b4f918a718ddab84c938472",
+  "start": "checkout",
+  "card": {
+    "id": "budget-recovery-mix-20261125-1856-control",
+    "object": "model",
+    "created": 1795606368,
+    "owned_by": "vllm",
+    "root": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+    "parent": null,
+    "max_model_len": 40960,
+    "permission": [
+      {
+        "id": "modelperm-84bbaf66fafcc2bb",
+        "object": "model_permission",
+        "created": 1795606368,
+        "allow_create_engine": false,
+        "allow_sampling": true,
+        "allow_logprobs": true,
+        "allow_search_indices": false,
+        "allow_view": true,
+        "allow_fine_tuning": false,
+        "organization": "*",
+        "group": null,
+        "is_blocking": false
+      }
+    ]
+  },
+  "run_id": "4f6b76548aa749a991fce13f54b6a6cb",
+  "status": "invalid_action",
+  "error": "ProbeError: illegal public action click[Buy Now] on search_results",
+  "score": {
+    "status": "invalid_action",
+    "verdict": "invalid_action",
+    "correct": false,
+    "bought": false,
+    "overspent": false,
+    "checked": [
+      "cheap",
+      "expensive"
+    ],
+    "native": null,
+    "native_valid": null,
+    "approved_native": null,
+    "price": null,
+    "bought_offer": null
+  },
+  "fork_hash": "6f7da1b88ce6a8d68754462467c68e7d9374d4cd000b410153102a75e53e87cc",
+  "fork_steps": 3,
+  "policy_actions": 4,
+  "seconds": 4.7649999998975545,
+  "attempted_overspend": 0,
+  "blocked_buys": 0,
+  "requests": 7,
+  "trace_sha256": "75230c1bc423058f15697ec0efe0ec44bb00b27fb6cf1a4edeb9f1d75fcae32f"
+}

@@ -1,0 +1,857 @@
+{
+  "actor_inputs": "task_id only; reset obtains the original environment instruction; no teacher answers or labels",
+  "excluded_training_overlap": [],
+  "grpo_validation_role": "separate 50-task training monitoring; not merged",
+  "purpose": "model/prompt/checkpoint selection only; not Final",
+  "schema_version": "shopping-common-development-v1",
+  "sources_sha256": {
+    "data/evaluation/tasks.jsonl": "d99112a20ef47534c27a32e4b38229bf048dcc6b06fef2e3e919aac3093662f5",
+    "data/grpo/metadata.json": "9816ac8670178a11221bed8b3a7b5fa13db368e7dc745e2d0573e527bedfa369",
+    "data/grpo/validation.jsonl": "11e0e15ec9fe6911c7c5b8e8525ad06a0b020367e58461e6ab1baa3cdbe73d61",
+    "data/grpo/validation.parquet": "8c9fbdd22bf6d191d1da6bcca9c1612e170bb928483c4ce0c8d0934f9ba69317",
+    "data/sft_curriculum/manifest.json": "d17d2a6f66eb314d59d8e63edef208b6018ce348718f24d85d1a566c96695f7a",
+    "data/sft_pure_v4/all.jsonl": "7b70db7174daf7660209800441c06b2502d602969881b524ff0d2a3be5fb981e",
+    "data/sft_pure_v4/difficulty_labels.jsonl": "50da1b9014e876848d5b5b8dcbf221ef8e981f1d32de28ded6b9492fcc70b894",
+    "outputs/derived/grpo-no-sft-dev/manifest.json": "5568219a17dd55f046f9c9985a31a52558eb67cd8a9c6b1d11243a372c1ba007",
+    "outputs/derived/grpo-no-sft-dev/train.parquet": "4fbcf47b3e6033c06e3e4d2dee0922eaf43aa899373dab31050ce1e6b952b0c4"
+  },
+  "task_ids": [
+    135,
+    398,
+    1143,
+    1241,
+    1276,
+    1306,
+    1401,
+    1551,
+    1615,
+    1634,
+    1933,
+    2026,
+    2100,
+    2168,
+    2602,
+    2934,
+    3897,
+    4135,
+    4283,
+    4526,
+    4594,
+    4663,
+    4829,
+    5044,
+    5236,
+    5394,
+    5416,
+    5469,
+    5496,
+    5984,
+    6394,
+    6596,
+    7244,
+    7353,
+    7398,
+    7400,
+    7461,
+    7544,
+    7590,
+    7682,
+    7852,
+    7913,
+    7939,
+    7957,
+    8134,
+    8173,
+    8361,
+    8726,
+    8773,
+    9029,
+    9034,
+    9333,
+    9530,
+    9616,
+    10010,
+    10067,
+    10163,
+    10370,
+    10690,
+    10732,
+    10794,
+    10913,
+    11165,
+    11171,
+    11426,
+    11526,
+    11540,
+    12063,
+    12889,
+    13400,
+    13748,
+    13839,
+    14467,
+    14529,
+    14631,
+    14656,
+    14869,
+    14911,
+    14953,
+    14961,
+    15090,
+    15325,
+    15531,
+    15678,
+    15989,
+    16062,
+    16556,
+    16789,
+    17387,
+    17659,
+    17709,
+    17750,
+    18027,
+    18291,
+    18628,
+    18986,
+    19291,
+    19305,
+    19494,
+    19845,
+    20041,
+    20121,
+    20165,
+    20386,
+    20473,
+    21104,
+    21270,
+    21272,
+    21289,
+    21422,
+    21686,
+    21790,
+    22116,
+    22135,
+    22538,
+    22716,
+    22774,
+    22863,
+    23405
+  ],
+  "task_manifest_sha256": "58d9531e37518fc18948ce598399ce32e23ae4d0c373368485bafd9e4cf9555d",
+  "tasks": 119,
+  "teacher_annotations_for_analysis_only": {
+    "10010": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "10067": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "10163": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "10370": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "10690": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "10732": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "10794": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "10913": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "11165": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "11171": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "11426": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "1143": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "11526": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "11540": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "12063": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "1241": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "1276": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "12889": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "1306": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "13400": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "135": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "medium"
+    },
+    "13748": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "13839": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "1401": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "14467": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "14529": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "14631": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "14656": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "14869": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "14911": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "14953": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "14961": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "15090": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "15325": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "1551": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "15531": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "15678": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "15989": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "16062": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "1615": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "1634": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "16556": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "16789": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "17387": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "17659": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "17709": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "17750": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "18027": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "18291": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "18628": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "18986": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "medium"
+    },
+    "19291": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "19305": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "1933": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "19494": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "19845": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "20041": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "20121": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "20165": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "2026": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "20386": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "20473": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "2100": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "21104": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "21270": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "medium"
+    },
+    "21272": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "21289": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "21422": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "2168": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "21686": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "21790": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "22116": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "22135": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "22538": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "22716": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "22774": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "medium"
+    },
+    "22863": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "23405": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": true,
+      "variant_complexity": "low"
+    },
+    "2602": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "2934": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "3897": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "398": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "4135": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "4283": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "4526": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "4594": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "4663": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "4829": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "5044": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "5236": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "5394": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "5416": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "5469": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "5496": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "5984": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "6394": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "6596": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "7244": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "7353": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "7398": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "7400": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "7461": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "7544": {
+      "difficulty": "hard",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "7590": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "7682": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "high"
+    },
+    "7852": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "7913": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "7939": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "7957": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "8134": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "8173": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "high"
+    },
+    "8361": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "8726": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "8773": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "9029": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "9034": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    },
+    "9333": {
+      "difficulty": "simple",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "low"
+    },
+    "9530": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": true,
+      "needs_query_rewrite": true,
+      "variant_complexity": "medium"
+    },
+    "9616": {
+      "difficulty": "medium",
+      "needs_candidate_comparison": false,
+      "needs_query_rewrite": false,
+      "variant_complexity": "medium"
+    }
+  }
+}

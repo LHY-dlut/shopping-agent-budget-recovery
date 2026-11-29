@@ -1,0 +1,88 @@
+{
+  "schema": "signal-admission-correction-proposal-v1",
+  "status": "CPU_TESTED_CANDIDATE_NOT_SDK_INTEGRATED",
+  "recommendation": "family-preferred nonblocking admission + continued balanced proposals",
+  "parent_plan_sha256": "6af0267a5864bfce23f7e5709b65cb63aff5293304a8efd6e35846348e60a1aa",
+  "change_scope": "one proposal/admission sampling intervention; not a new reward or demonstrated RL gain",
+  "proposal": {
+    "family_balance": "one ordinary and one recovery candidate per batch",
+    "stop_filled_family_generation": false,
+    "pool_changed": false,
+    "seed": 42
+  },
+  "admission": {
+    "eligible": "unchanged finite valid nonconstant complete n=4 groups",
+    "group_count_per_update": 2,
+    "family_diversity": "prefer when available; do not require",
+    "ordinary_hard_minimum": 0,
+    "pending": "at most two groups, same committed policy only; never duplicate UID",
+    "on_optimizer_update": "clear pending before update and forbid reuse at the new policy version"
+  },
+  "budget_unchanged": {
+    "smoke_updates": 2,
+    "smoke_candidate_batches": 12,
+    "pilot_updates": 20,
+    "pilot_candidate_batches": 120,
+    "max_prompts_per_candidate_batch": 2,
+    "rollouts_per_prompt": 4,
+    "smoke_rollout_upper_bound": 96,
+    "pilot_rollout_upper_bound": 960,
+    "window_batches": 3,
+    "max_consecutive_skips": 10,
+    "session_minutes": 45,
+    "trainer_minutes": 25,
+    "outer_minutes": 30,
+    "note": "same upper bounds, not a claim of same/lower actual cost than V8 observed52 rollouts"
+  },
+  "frozen": {
+    "model": {
+      "run_id": "mix-20261125-1856",
+      "arm": "control",
+      "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+      "adapter_sha256": "e2981a112bebe214e00331bdf65f91eb00267ff3770c24a35271452fade4bb97",
+      "model_path": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged"
+    },
+    "train_manifest_sha256": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+    "train_sha256": "e930fc3317cd56528b282dcb21bdd1378af1a3f13901d8c543f5c8b4d54f5835",
+    "registry_sha256": "7fd97e09f2271965e2bb55fbe3090dd2aa6e0a25b78782858ce3394556a95c38",
+    "evaluation_protocol_sha256": "1e43f3f7fd759c586aa636f777c8e8f9fc5571c3b6dabb51d8803727064b8e19",
+    "learning_config_sha256": {
+      "configs/grpo.yaml": "ee78d2f3f9534da14b598860e2772471bcfc9899026973be914291e408215200",
+      "configs/grpo_recovery.yaml": "080c1de7d61ece3baa873131b2123f5997409a8fe063eb73ddb3499872546767",
+      "configs/grpo_recovery_smoke.yaml": "2a1655945e6bb8a3d6bedcb35c178fb2722d6845b52401f8b6197c551a498832",
+      "configs/agent_loop_recovery.yaml": "65d038e0203e2759142ccaa6802671b701f3a18a713598eabd2a0b210b0a3b3d",
+      "configs/grpo_recovery_pilot.yaml": "f08b1e9c2e1c54f7768b2792fa5e46ef90ba4d7d2bbcf3f00178e814d8e3266d"
+    },
+    "reward_sources_sha256": {
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/reward.py": "ea692a5bd91c95dc086925372667e74328c0f86b3d6f1c67df3c59883df8990e",
+      "upstream/environments/ShopSimulator/shop_env/web_agent_site/engine/reward_features.py": "3f416bf5d32ce2cd57dd10b0ab0939a5869c96ca67dab17ad3ba243584373c30"
+    }
+  },
+  "frozen_protocol_path": "ready-wait-v8\\eval_workspace\\experiments\\grpo_recovery\\evaluation\\protocol.json",
+  "generic_staging_protocol_is_not_the_baseline": true,
+  "task_19581": {
+    "status": "ANNOTATION_REVIEW_CANDIDATE_NOT_APPLIED",
+    "annotation": "常用12色60ml【绘画入门+收纳盒】",
+    "stock_value": "常用12色60ml【绘画入门+收纳盒】;",
+    "stock_price": 29,
+    "frozen_native_outcome": "partial_alternative_purchase",
+    "action": "retain original data/reward; independently review a versioned training annotation patch",
+    "global_semicolon_normalization": false
+  },
+  "before_future_gpu": [
+    "integrate and test real SDK tensor/pending/update paths without reward changes",
+    "add bounded diagnostic termination provenance without changing reward or feeding private evidence to actor",
+    "freeze separate candidate config/manifest; do not reuse V8 success criteria for a changed sampler",
+    "recheck deployment/archive identity and unchanged hardware/storage/time gates"
+  ],
+  "cannot_claim": [
+    "two updates from saved V8 stream",
+    "counterfactual recovery outputs or future optimizer success",
+    "ordinary ability protected by a quota or KL alone",
+    "new GPU performance or saved cost"
+  ],
+  "gpu_training": "NOT_RUN",
+  "server_connection": "NOT_RUN",
+  "ready_to_open_gpu": false
+}

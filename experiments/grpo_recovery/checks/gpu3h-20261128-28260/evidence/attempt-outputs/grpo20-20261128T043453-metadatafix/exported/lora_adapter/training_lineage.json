@@ -1,0 +1,10 @@
+{
+  "source_sft_weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+  "optimizer_updates": 20,
+  "earlier_failed_attempt_updates": 3,
+  "failed_attempt_updates_included_in_this_model": false,
+  "data_manifest_sha256": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+  "training_plan_sha256": "c522a9123319026b760dcd56d5dfc3a5ab7b68c20569e5f238180809d2820ce6",
+  "eval_protocol_sha256": "1e43f3f7fd759c586aa636f777c8e8f9fc5571c3b6dabb51d8803727064b8e19",
+  "native_diagnostics_sha256": "b8fee3a535a642853b3575c67bf1bb1d26bf1635e40525eaaf57a5425101ff54"
+}

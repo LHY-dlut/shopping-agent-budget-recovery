@@ -1,0 +1,9 @@
+{
+  "upstream_url": "https://github.com/YYHDBL/shopping-grpo-longhorizon",
+  "initial_baseline": "449bba2686a6ff07327cb3ea77e5f0f91ebb4239",
+  "local_parent_head": "700fb7d0ec76dc25034b6481c81d31ae8576592e",
+  "source_snapshot_includes_uncommitted_local_work": true,
+  "history": "This publication is a source snapshot, not a claim to authorship of upstream commits.",
+  "original_worktree": "retained unchanged; original origin still points to upstream",
+  "permission": "user states original author is a friend and permitted derivative use; no new upstream license granted"
+}

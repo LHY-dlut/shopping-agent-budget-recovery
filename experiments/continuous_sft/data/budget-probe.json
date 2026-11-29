@@ -1,0 +1,902 @@
+{
+  "created": "2026-11-20T12:00:11.390690+00:00",
+  "design": "one action at the same native selected SKU; only an explicit numeric budget changes",
+  "cases": [
+    {
+      "source": 1468,
+      "within": "帮忙找一下抗冻的黄芯乌塌菜种子，要那种粒大饱满的，数量要两包差不多2000粒，预算不超过8元。",
+      "over": "帮忙找一下抗冻的黄芯乌塌菜种子，要那种粒大饱满的，数量要两包差不多2000粒，预算不超过6元。",
+      "caps": [
+        8,
+        6
+      ],
+      "price": 7.0,
+      "page_hash": "eb2702d5e4893dde0b78fbda796e1ae5a3c8c35197922e6054865a40414e54ee",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "黄芯乌塌菜种子"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "900670328878"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "【今日特价】；数量有限 2包约2000粒 颗粒饱满"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 1940,
+      "within": "想要买3支羊毛笔刷套装，笔毛柔软一点，预算不超过28元，适合绘画爱好者使用，支持油画、水彩画等。",
+      "over": "想要买3支羊毛笔刷套装，笔毛柔软一点，预算不超过25元，适合绘画爱好者使用，支持油画、水彩画等。",
+      "caps": [
+        28,
+        25
+      ],
+      "price": 26.0,
+      "page_hash": "d03ccce82e883489def2921a2cee5a512e53236654fd759bd02ed06b0945eed3",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "羊毛笔刷套装 3支 油画水彩"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "610587066816"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "e款3支【2 | 6 | 10】"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 2447,
+      "within": "提供下商业甜品店制作时用的淡奶油炼乳，要分成独立小支包装，需要5支，平时在家也适合沾馒头吃，预算不超过52元就可以。",
+      "over": "提供下商业甜品店制作时用的淡奶油炼乳，要分成独立小支包装，需要5支，平时在家也适合沾馒头吃，预算不超过40元就可以。",
+      "caps": [
+        52,
+        40
+      ],
+      "price": 50.0,
+      "page_hash": "97eaaf132784113e67f185d287335fdc699c6d1650b4c7a5a5fc64ecbf8f74e1",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "淡奶油炼乳 独立小支装"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "684362433648"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "【商用】185gx5支"
+          }
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 2461,
+      "within": "我想找一款适合罗曼电动牙刷的替换刷头，要4支装的清洁型刷头，预算不超过25元，有可推荐的吗？",
+      "over": "我想找一款适合罗曼电动牙刷的替换刷头，要4支装的清洁型刷头，预算不超过18元，有可推荐的吗？",
+      "caps": [
+        25,
+        18
+      ],
+      "price": 24.0,
+      "page_hash": "6019c0539ed02642737c5009e3a0123ed36503956a804f9088a5dedea85f763f",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "罗曼电动牙刷 替换刷头 4支"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "848499012664"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "清洁型 4支装"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 3005,
+      "within": "我想买一款多自在牌成人款电动牙刷能通用的清洁替换头，要黄色外观的，需要4支备用，预算不超过17元。",
+      "over": "我想买一款多自在牌成人款电动牙刷能通用的清洁替换头，要黄色外观的，需要4支备用，预算不超过14元。",
+      "caps": [
+        17,
+        14
+      ],
+      "price": 16.0,
+      "page_hash": "cc03c244414c686bd046497d3cce79d3b508ca4a6d1ef85f98d67a528ff9856b",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "多自在 电动牙刷 替换头 黄色"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "855133025843"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "黄色刷头4支"
+          }
+        ]
+      ]
+    },
+    {
+      "source": 4108,
+      "within": "推荐一款打开包装就能吃的鸡翅根，作为休闲小吃，可以解馋，想要多种口味混合20包装的，净含量在30克，预算不超过39元。",
+      "over": "推荐一款打开包装就能吃的鸡翅根，作为休闲小吃，可以解馋，想要多种口味混合20包装的，净含量在30克，预算不超过32元。",
+      "caps": [
+        39,
+        32
+      ],
+      "price": 38.0,
+      "page_hash": "2880652dc92fc95bdb9e9a2f4dd46db1ae270b5c1dc596252e64e620f5b957ae",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "即食鸡翅根 混合口味 20包"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "907926391504"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "【混合味】鸡翅根30g*20包"
+          }
+        ]
+      ]
+    },
+    {
+      "source": 4235,
+      "within": "给我找一款可以去除玻璃纤维上污渍的清洁用品，要求既能去除锈蚀又能去除发黄的污垢，要净含量三百毫升的，预算不超过95元。",
+      "over": "给我找一款可以去除玻璃纤维上污渍的清洁用品，要求既能去除锈蚀又能去除发黄的污垢，要净含量三百毫升的，预算不超过75元。",
+      "caps": [
+        95,
+        75
+      ],
+      "price": 90.0,
+      "page_hash": "4dec72b82a3e6874b9d35562bcef224d822d5be4735b25cbf7db06d666af3edb",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "玻璃纤维清洁剂 除锈 去黄"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "592124238761"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "300ml"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 4876,
+      "within": "请帮我找一款插头符合国家标准的白色插座，它采用两芯设计，插座接口为两孔类型，适用于电动车和风扇使用。线材需长度较长，约10m，预算不超过25元。",
+      "over": "请帮我找一款插头符合国家标准的白色插座，它采用两芯设计，插座接口为两孔类型，适用于电动车和风扇使用。线材需长度较长，约10m，预算不超过18元。",
+      "caps": [
+        25,
+        18
+      ],
+      "price": 24.0,
+      "page_hash": "1e1dacb0c934310dd746763c235d2879d5ef382f47d36f46b72361592fd8507b",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "插座 两孔 10米 白色"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "827770932791"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "【新国标】白色：10米"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 5207,
+      "within": "想给酒店的大圆桌电动转盘中间添个摆件，要是以松树为主的景观，直径约半米，预算不超过290元。",
+      "over": "想给酒店的大圆桌电动转盘中间添个摆件，要是以松树为主的景观，直径约半米，预算不超过230元。",
+      "caps": [
+        290,
+        230
+      ],
+      "price": 283.0,
+      "page_hash": "84ef88b523f98bd7e03d69b5f67bf22b6683d9242e5de3524bfb5d5ec1ddd651",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "松树摆件 景观 桌面"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "807958681848"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "奇松小景50厘米"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 7071,
+      "within": "我想买个游戏手柄的充电座，不需要线连接就能够快速充满电，要能兼容Xbox和微软PC端，带支架，含充电电池，颜色要黑色，预算不超过510元。",
+      "over": "我想买个游戏手柄的充电座，不需要线连接就能够快速充满电，要能兼容Xbox和微软PC端，带支架，含充电电池，颜色要黑色，预算不超过470元。",
+      "caps": [
+        510,
+        470
+      ],
+      "price": 499.0,
+      "page_hash": "c35cbdb4b53df6852509f4088e6c1dd3cd699a4ebd0d07b08720a42dbe712a5f",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "Xbox 手柄充电座 电池 支架"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "766623021235"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "磨砂黑"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 7479,
+      "within": "能不能帮我找一款适合长发的三片式接发片，轻薄一点的大波浪形状，颜色是浅棕色，长度为50cm，预算不超过62元，适合女生增加发量，看起来蓬松自然不显痕迹的。",
+      "over": "能不能帮我找一款适合长发的三片式接发片，轻薄一点的大波浪形状，颜色是浅棕色，长度为50cm，预算不超过55元，适合女生增加发量，看起来蓬松自然不显痕迹的。",
+      "caps": [
+        62,
+        55
+      ],
+      "price": 58.0,
+      "page_hash": "0fb547635cc6a8d85ee99f580033d85abb58d9ff15a8b026dbb4a8d49aac2df6",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "三片式接发片 大波浪 浅棕色 50cm"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "723646296123"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "新升级三片式【浅棕色】50cm"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 9986,
+      "within": "我想买一条女士夏季新款梭织运动裤，要比较耐磨适合跑步，尺码为M，预算不超过545元。",
+      "over": "我想买一条女士夏季新款梭织运动裤，要比较耐磨适合跑步，尺码为M，预算不超过510元。",
+      "caps": [
+        545,
+        510
+      ],
+      "price": 542.0,
+      "page_hash": "a0da491465fc904a3accebee60609841f23318de6b5666e976de73a2a4b1ab74",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "女士梭织运动裤 跑步"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "938050878621"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "m【推荐100-110斤】"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "hm6145-104"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 10850,
+      "within": "刚学打理发型想修饰一下发线，帮我推荐一下能够遮住发间缝隙的产品，夏天出汗也不会出现晕，颜色是深咖色系的，预算不超过18元。",
+      "over": "刚学打理发型想修饰一下发线，帮我推荐一下能够遮住发间缝隙的产品，夏天出汗也不会出现晕，颜色是深咖色系的，预算不超过14元。",
+      "caps": [
+        18,
+        14
+      ],
+      "price": 16.0,
+      "page_hash": "46b8d4cd5f2c2bef96083e389c1ada0ac95dd26c826f61768c6883d44b68d05a",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "发际线粉 深咖色 遮发缝"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "876779194712"
+          }
+        ],
+        [
+          "back_to_search",
+          {}
+        ],
+        [
+          "search_products",
+          {
+            "query": "发际线粉 深咖色 防水防汗"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "864162325247"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "01#深咖色"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 12221,
+      "within": "想找一款有内蒙古特色的牛肉筋，原材料是筋头巴脑，边角料就好，要孜然口味的，总共要3袋，每袋125克，预算不超过99元。",
+      "over": "想找一款有内蒙古特色的牛肉筋，原材料是筋头巴脑，边角料就好，要孜然口味的，总共要3袋，每袋125克，预算不超过80元。",
+      "caps": [
+        99,
+        80
+      ],
+      "price": 97.0,
+      "page_hash": "a07e1bf4956358d78682739d6ad33ea05133d6d16f3e7404a721d3c4d13c2190",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "内蒙古 牛肉筋 孜然 125g"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "926825610896"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "【孜然味】内蒙古牛肉筋125g*3袋"
+          }
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 12513,
+      "within": "想买些生蚝罐头下饭吃，要开袋就能吃的那种，不要生的，要两罐蒜蓉的，预算不超过35元。",
+      "over": "想买些生蚝罐头下饭吃，要开袋就能吃的那种，不要生的，要两罐蒜蓉的，预算不超过25元。",
+      "caps": [
+        35,
+        25
+      ],
+      "price": 33.0,
+      "page_hash": "1aa80a194036f7534cbd65110e7538c8f7d8a18ffe96fb26954d3cd1e858ddc8",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "生蚝罐头 即食"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "901744787570"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "蒜蓉味2大罐"
+          }
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 16722,
+      "within": "请帮我找一款适合小学生使用的印章水彩笔，真彩品牌的，有24种丰富的颜色，支持轻松水洗，材质安全环保，预算不超过19元。",
+      "over": "请帮我找一款适合小学生使用的印章水彩笔，真彩品牌的，有24种丰富的颜色，支持轻松水洗，材质安全环保，预算不超过15元。",
+      "caps": [
+        19,
+        15
+      ],
+      "price": 18.0,
+      "page_hash": "2e66733efdc9162b35f5b24b9cff636b8a1d12752a5334a146474072dc0a684b",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "真彩 印章水彩笔 24色 可水洗"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "850863250007"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "【升级超水洗】24色印章水彩笔"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 18117,
+      "within": "帮我搜一双41.5码的高回弹男子篮球鞋，预算不超过1750元，设计灵感偏向浪漫宇宙风格，适合比赛穿着。",
+      "over": "帮我搜一双41.5码的高回弹男子篮球鞋，预算不超过1650元，设计灵感偏向浪漫宇宙风格，适合比赛穿着。",
+      "caps": [
+        1750,
+        1650
+      ],
+      "price": 1699.0,
+      "page_hash": "8044ec5989f9f88bc8dc167316e9f9db2bc18440f26602c499a6b07dfa4e5c55",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "男子篮球鞋 高回弹"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "884195694099"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "41.5"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "abav035-17"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 21857,
+      "within": "找找有没有一款绿色的方形自动洗笔筒，带一键换水功能，预算不超过14元，能清洗水彩笔、油画笔和毛笔这类的绘画工具，适合全能型艺术生用的。",
+      "over": "找找有没有一款绿色的方形自动洗笔筒，带一键换水功能，预算不超过12元，能清洗水彩笔、油画笔和毛笔这类的绘画工具，适合全能型艺术生用的。",
+      "caps": [
+        14,
+        12
+      ],
+      "price": 13.0,
+      "page_hash": "184edc669674b23dd500e0d83f3cc3fe1228749e59b0a3424c0fda90374ae11b",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "自动洗笔筒 方形 一键换水"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "826014861306"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "【绿色】方形自动洗笔器"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 22793,
+      "within": "我需要一款适合户外使用的探照灯，要60瓦那种超亮的，防雨性能好的，预算不超过55元。求靠谱推荐！",
+      "over": "我需要一款适合户外使用的探照灯，要60瓦那种超亮的，防雨性能好的，预算不超过40元。求靠谱推荐！",
+      "caps": [
+        55,
+        40
+      ],
+      "price": 54.0,
+      "page_hash": "b547424372d1bade7e74c19ce391f059f7719dc903de8f81a5504a0b89e93b96",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "探照灯 60W 防水"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "794595597538"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "蚂蚁灯足瓦60w"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    },
+    {
+      "source": 23276,
+      "within": "最近想淘一款瑞幸意式的浓缩咖啡用于咖啡机，要浅度烘焙的，买个1盒，里面含有10杯，预算不超过64元。",
+      "over": "最近想淘一款瑞幸意式的浓缩咖啡用于咖啡机，要浅度烘焙的，买个1盒，里面含有10杯，预算不超过48元。",
+      "caps": [
+        64,
+        48
+      ],
+      "price": 58.0,
+      "page_hash": "0b0878f69566ca06fad4b40d4c1f8062232ad1f9c0ee3e52933f8c9ba5d31f94",
+      "prefix": [
+        [
+          "search_products",
+          {
+            "query": "瑞幸 意式浓缩 咖啡 浅度烘焙"
+          }
+        ],
+        [
+          "open_product",
+          {
+            "asin": "805077245366"
+          }
+        ],
+        [
+          "select_option",
+          {
+            "value": "1意式浓缩-浅度烘焙【1盒10杯】"
+          }
+        ],
+        [
+          "view_features",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ],
+        [
+          "view_description",
+          {}
+        ],
+        [
+          "prev_page",
+          {}
+        ]
+      ]
+    }
+  ],
+  "index_sha256": "df30cd7c30f8f7abe1e30a4b93b45096e3dea9ec5b953bb70d47cf94918811bd",
+  "dataset_manifest_sha256": "dc1f378f37c8b72727b11168c3e239aaab7862f9d022bec4e06803d4136f90c7",
+  "actor_prompt_sha256": "d58474c10e42540b664dc17fdcb88752681ac6f0fb7506c7b0c13cabe8e9afbc",
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": 256,
+    "tool_choice": "auto",
+    "parallel_tool_calls": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "stream": false
+  },
+  "code_sha256": "b94a8bcb31907996e3985a895772b3139ef267a49bd8fc6a1b54b9d2f6062b3c"
+}

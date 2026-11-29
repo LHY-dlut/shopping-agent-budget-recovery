@@ -1,0 +1,97 @@
+{
+  "protocol": "positive-pair-v1",
+  "sources": [
+    1401,
+    15531,
+    1615,
+    1143,
+    1276,
+    2100,
+    5469,
+    5496,
+    15678,
+    18986,
+    19305,
+    21272
+  ],
+  "split": "SFT-dev, exploratory diagnostic; reserve all siblings from future SFT",
+  "order": [
+    "a74c9846c7ee60c9",
+    "fb381d68656671f3",
+    "94ff5fa38303f2f8",
+    "addbaab62ac70dba",
+    "417db382fbdbf272",
+    "fa170a3becb0d0c7",
+    "3c9454417c885242",
+    "102673f88c4f9d45",
+    "54f6a930295e2d7c",
+    "e966c45e400cf36f",
+    "57ea520894602c61",
+    "419c2e6ab2e6dc85",
+    "820b3126f7e25650",
+    "df1a6a609f01f683",
+    "f95fed4a8fbfe6ba",
+    "caf403175f82774d",
+    "9f36370e996cae98",
+    "4fffa65a02f2ec5c",
+    "df779960e721644f",
+    "740b927e5553ca37",
+    "2dc2b8c406bea48b",
+    "5c003aceca972c6e",
+    "e5f48ba8820fe30b",
+    "0ca2bb0d2453f03c"
+  ],
+  "canary": [
+    "a74c9846c7ee60c9",
+    "fb381d68656671f3",
+    "94ff5fa38303f2f8",
+    "addbaab62ac70dba",
+    "417db382fbdbf272",
+    "fa170a3becb0d0c7"
+  ],
+  "scope": "only witnessed feasible tasks; no abstention-reward training",
+  "source_overlap": {
+    "SFT_train": {
+      "size": 1073,
+      "overlap": 0
+    },
+    "GRPO_clean_train": {
+      "size": 998,
+      "overlap": 0
+    },
+    "GRPO_monitor": {
+      "size": 50,
+      "overlap": 0
+    },
+    "Final200": {
+      "size": 200,
+      "overlap": 0
+    },
+    "first_150": {
+      "size": 150,
+      "overlap": 0
+    },
+    "first_20": {
+      "size": 20,
+      "overlap": 0
+    },
+    "ask_or_act": {
+      "size": 24,
+      "overlap": 0
+    }
+  },
+  "previously_opened_target_overlap": 0,
+  "distinct_sources": 12,
+  "sampling": "purposive one-edit families; fixed before rule performance",
+  "catalog_sha256": "f51c33217061479f9c95a1068621fcd38e4883ae3d2f6a1627037bea934f2125",
+  "sft_sha256": "7b70db7174daf7660209800441c06b2502d602969881b524ff0d2a3be5fb981e",
+  "curriculum_sha256": "d17d2a6f66eb314d59d8e63edef208b6018ce348718f24d85d1a566c96695f7a",
+  "catalog_product_sha256": "57b10950a0064d16c81535a1d764a75879a508d250dde8a2a1787c5e6045559f",
+  "index_sha256": "df30cd7c30f8f7abe1e30a4b93b45096e3dea9ec5b953bb70d47cf94918811bd",
+  "files": {
+    "public.jsonl": "63fa681b3c50f42cf4557cedc66027dbda68f863ad44dcd1dc6ded7ee9908853",
+    "witnesses.private.jsonl": "7867c40ccc5ce014d6b3f123cb372426ec0eee8648732c4e5f47289aea9d90fd"
+  },
+  "model_repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+}

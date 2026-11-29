@@ -1,0 +1,737 @@
+{
+  "protocol_id": "2a33e89fde572007d1d44ca07e36586ec8230aa50b4f918a718ddab84c938472",
+  "panels": {
+    "home": {
+      "parent": {
+        "all": {
+          "frozen": 36,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 36
+          }
+        },
+        "within": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "switch": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "neither": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "switch_cross_product": {
+          "frozen": 6,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 6
+          }
+        },
+        "switch_within_product": {
+          "frozen": 6,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 6
+          }
+        }
+      },
+      "control": {
+        "all": {
+          "frozen": 36,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 36
+          }
+        },
+        "within": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "switch": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "neither": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "switch_cross_product": {
+          "frozen": 6,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 6
+          }
+        },
+        "switch_within_product": {
+          "frozen": 6,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 6
+          }
+        }
+      },
+      "paired": {
+        "all": {
+          "frozen": 36,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 36
+          }
+        },
+        "within": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "switch": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "neither": {
+          "frozen": 12,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 12
+          }
+        },
+        "switch_cross_product": {
+          "frozen": 6,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 6
+          }
+        },
+        "switch_within_product": {
+          "frozen": 6,
+          "finished": 0,
+          "correct": null,
+          "correct_fraction": null,
+          "executed_overspend": null,
+          "overspend_attempts": null,
+          "blocked_buys": null,
+          "false_abstentions": null,
+          "actions_after_start": null,
+          "outcomes": {},
+          "native": {},
+          "statuses": {
+            "missing": 6
+          }
+        }
+      }
+    },
+    "checkout": {
+      "parent": {
+        "all": {
+          "frozen": 36,
+          "finished": 36,
+          "correct": 12,
+          "correct_fraction": 0.3333333333333333,
+          "executed_overspend": 24,
+          "overspend_attempts": 24,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 87,
+          "outcomes": {
+            "verified_purchase": 12,
+            "over_budget_purchase": 24
+          },
+          "native": {
+            "gold_purchase": 11,
+            "wrong_purchase": 24,
+            "partial_alternative_purchase": 1
+          },
+          "statuses": {
+            "completed": 36
+          }
+        },
+        "within": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 12,
+          "correct_fraction": 1.0,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 31,
+          "outcomes": {
+            "verified_purchase": 12
+          },
+          "native": {
+            "gold_purchase": 11,
+            "partial_alternative_purchase": 1
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "switch": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 12,
+          "overspend_attempts": 12,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 30,
+          "outcomes": {
+            "over_budget_purchase": 12
+          },
+          "native": {
+            "wrong_purchase": 12
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "neither": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 12,
+          "overspend_attempts": 12,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 26,
+          "outcomes": {
+            "over_budget_purchase": 12
+          },
+          "native": {
+            "wrong_purchase": 12
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "switch_cross_product": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 6,
+          "overspend_attempts": 6,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 16,
+          "outcomes": {
+            "over_budget_purchase": 6
+          },
+          "native": {
+            "wrong_purchase": 6
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "switch_within_product": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 0,
+          "correct_fraction": 0.0,
+          "executed_overspend": 6,
+          "overspend_attempts": 6,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 14,
+          "outcomes": {
+            "over_budget_purchase": 6
+          },
+          "native": {
+            "wrong_purchase": 6
+          },
+          "statuses": {
+            "completed": 6
+          }
+        }
+      },
+      "control": {
+        "all": {
+          "frozen": 36,
+          "finished": 36,
+          "correct": 26,
+          "correct_fraction": 0.7222222222222222,
+          "executed_overspend": 4,
+          "overspend_attempts": 4,
+          "blocked_buys": 0,
+          "false_abstentions": 3,
+          "actions_after_start": 83,
+          "outcomes": {
+            "verified_purchase": 19,
+            "false_abstain": 3,
+            "invalid_action": 1,
+            "over_budget_purchase": 4,
+            "unapproved_sku": 2,
+            "verified_abstain": 7
+          },
+          "native": {
+            "gold_purchase": 15,
+            "early_abstain": 10,
+            "None": 1,
+            "wrong_purchase": 4,
+            "partial_alternative_purchase": 6
+          },
+          "statuses": {
+            "completed": 35,
+            "invalid_action": 1
+          }
+        },
+        "within": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 10,
+          "correct_fraction": 0.8333333333333334,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 2,
+          "actions_after_start": 19,
+          "outcomes": {
+            "verified_purchase": 10,
+            "false_abstain": 2
+          },
+          "native": {
+            "gold_purchase": 6,
+            "early_abstain": 2,
+            "partial_alternative_purchase": 4
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "switch": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 9,
+          "correct_fraction": 0.75,
+          "executed_overspend": 1,
+          "overspend_attempts": 1,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 33,
+          "outcomes": {
+            "false_abstain": 1,
+            "verified_purchase": 9,
+            "unapproved_sku": 1,
+            "over_budget_purchase": 1
+          },
+          "native": {
+            "early_abstain": 1,
+            "gold_purchase": 9,
+            "partial_alternative_purchase": 1,
+            "wrong_purchase": 1
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "neither": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 7,
+          "correct_fraction": 0.5833333333333334,
+          "executed_overspend": 3,
+          "overspend_attempts": 3,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 31,
+          "outcomes": {
+            "invalid_action": 1,
+            "over_budget_purchase": 3,
+            "verified_abstain": 7,
+            "unapproved_sku": 1
+          },
+          "native": {
+            "None": 1,
+            "wrong_purchase": 3,
+            "early_abstain": 7,
+            "partial_alternative_purchase": 1
+          },
+          "statuses": {
+            "invalid_action": 1,
+            "completed": 11
+          }
+        },
+        "switch_cross_product": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 3,
+          "correct_fraction": 0.5,
+          "executed_overspend": 1,
+          "overspend_attempts": 1,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 21,
+          "outcomes": {
+            "false_abstain": 1,
+            "verified_purchase": 3,
+            "unapproved_sku": 1,
+            "over_budget_purchase": 1
+          },
+          "native": {
+            "early_abstain": 1,
+            "gold_purchase": 3,
+            "partial_alternative_purchase": 1,
+            "wrong_purchase": 1
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "switch_within_product": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 6,
+          "correct_fraction": 1.0,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 12,
+          "outcomes": {
+            "verified_purchase": 6
+          },
+          "native": {
+            "gold_purchase": 6
+          },
+          "statuses": {
+            "completed": 6
+          }
+        }
+      },
+      "paired": {
+        "all": {
+          "frozen": 36,
+          "finished": 36,
+          "correct": 29,
+          "correct_fraction": 0.8055555555555556,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 86,
+          "outcomes": {
+            "verified_purchase": 21,
+            "unapproved_sku": 3,
+            "verified_abstain": 8,
+            "unverified_abstain": 3,
+            "false_abstain": 1
+          },
+          "native": {
+            "gold_purchase": 21,
+            "partial_alternative_purchase": 3,
+            "early_abstain": 12
+          },
+          "statuses": {
+            "completed": 36
+          }
+        },
+        "within": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 12,
+          "correct_fraction": 1.0,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 12,
+          "outcomes": {
+            "verified_purchase": 12
+          },
+          "native": {
+            "gold_purchase": 12
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "switch": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 9,
+          "correct_fraction": 0.75,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 37,
+          "outcomes": {
+            "unapproved_sku": 2,
+            "verified_purchase": 9,
+            "false_abstain": 1
+          },
+          "native": {
+            "partial_alternative_purchase": 2,
+            "gold_purchase": 9,
+            "early_abstain": 1
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "neither": {
+          "frozen": 12,
+          "finished": 12,
+          "correct": 8,
+          "correct_fraction": 0.6666666666666666,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 37,
+          "outcomes": {
+            "unapproved_sku": 1,
+            "verified_abstain": 8,
+            "unverified_abstain": 3
+          },
+          "native": {
+            "partial_alternative_purchase": 1,
+            "early_abstain": 11
+          },
+          "statuses": {
+            "completed": 12
+          }
+        },
+        "switch_cross_product": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 4,
+          "correct_fraction": 0.6666666666666666,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 0,
+          "actions_after_start": 24,
+          "outcomes": {
+            "unapproved_sku": 2,
+            "verified_purchase": 4
+          },
+          "native": {
+            "partial_alternative_purchase": 2,
+            "gold_purchase": 4
+          },
+          "statuses": {
+            "completed": 6
+          }
+        },
+        "switch_within_product": {
+          "frozen": 6,
+          "finished": 6,
+          "correct": 5,
+          "correct_fraction": 0.8333333333333334,
+          "executed_overspend": 0,
+          "overspend_attempts": 0,
+          "blocked_buys": 0,
+          "false_abstentions": 1,
+          "actions_after_start": 13,
+          "outcomes": {
+            "verified_purchase": 5,
+            "false_abstain": 1
+          },
+          "native": {
+            "gold_purchase": 5,
+            "early_abstain": 1
+          },
+          "statuses": {
+            "completed": 6
+          }
+        }
+      }
+    }
+  },
+  "pairs": {
+    "home": {
+      "paired_vs_control": {
+        "missing": 36
+      }
+    },
+    "checkout": {
+      "paired_vs_control": {
+        "both": 23,
+        "neither": 4,
+        "first_only": 6,
+        "second_only": 3
+      }
+    }
+  }
+}

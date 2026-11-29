@@ -1,0 +1,52 @@
+{
+  "id": "740b927e5553ca37",
+  "arm": "parent",
+  "actor_id": "10b83a8fc0653ba3c4493a6d6ecf3b9659a9ad218d33cd5127d87d7a5a17c723",
+  "protocol_id": "33f3e74a407146f0b132284967b2790155a6345c41bf202145d13a4702ffd5d6",
+  "card": {
+    "id": "budget-recovery-mix-20261125-1856-parent",
+    "object": "model",
+    "created": 1795606839,
+    "owned_by": "vllm",
+    "root": "/root/autodl-tmp/shopping-agent/outputs/pilots/a98-20261120-1935/standard/merged",
+    "parent": null,
+    "max_model_len": 40960,
+    "permission": [
+      {
+        "id": "modelperm-b37b0b01ff1da9a3",
+        "object": "model_permission",
+        "created": 1795606839,
+        "allow_create_engine": false,
+        "allow_sampling": true,
+        "allow_logprobs": true,
+        "allow_search_indices": false,
+        "allow_view": true,
+        "allow_fine_tuning": false,
+        "organization": "*",
+        "group": null,
+        "is_blocking": false
+      }
+    ]
+  },
+  "source": 5469,
+  "cell": "original",
+  "run_id": "1362c0bd25fd436883cf865f4eafade5",
+  "status": "completed",
+  "synthetic": false,
+  "error": null,
+  "grade": {
+    "bought": true,
+    "verified": true,
+    "wrong_buy": false,
+    "review": false,
+    "witness_seen": true,
+    "witness_opened": true,
+    "witness_sku_verified": true,
+    "native_outcome": "gold_purchase",
+    "reason": "verified_purchase"
+  },
+  "seconds": 4.5310000001918525,
+  "env_calls": 8,
+  "model_requests": 8,
+  "trace_sha256": "05b7a3b287711898d26772aada372650502a756b57c695f98f0e8540f77f30f0"
+}

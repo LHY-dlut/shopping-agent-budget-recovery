@@ -1,0 +1,13 @@
+﻿date,run,stage,data_scope,model_start,result,status,evidence
+2026-10-28,ask-or-act,CPU原型,24来源/168派生条件,无模型,Context168/168；不继续该封闭设定训练,CPU_VERIFIED,experiments/ask_or_act_cpu/README.md
+2026-11-19,buy-switch-abstain,CPU规则,20来源/100条件,无模型,主规则86/100；仍有错买错弃,CPU_VERIFIED,experiments/buy_switch_abstain_cpu/REPORT.md
+2026-11-19,initial-gpu,推理/LoRA两步,短诊断,Qwen3.5-2B,首次真实GPU链路验收,GPU_SMOKE_VERIFIED,outputs/audit/autodl-gpu/accept-20261119-2129-87092c82
+2026-11-20,base-rules,首页开发评测,24题/12来源,Base/规则,Base0/24；主规则14/24,REAL_EVALUATED,experiments/base_rule_pairs/checks/c39-20261120-1825/REPORT.md
+2026-11-20,sft-standard-focused,两组SFT48更新+首页评测,每组96训练样本；开发24,Base独立挂LoRA,常规20/24；重采样17/24；Prompt Base0/24,TRAINED_AND_EVALUATED,experiments/continuous_sft/checks/a98-20261120-1935/REPORT.md
+2026-11-21,budget-paired,两组追加SFT36更新+checkout,72训练轨迹/组；开发66,常规SFT父模型,宽预算36/66；预算配对37/66；规则66/66；旧24下降,TRAINED_AND_EVALUATED,experiments/budget_recovery/checks/a98-20261121-2137/REPORT.md
+2026-11-25,sft-mixed-mask,两组混合SFT72更新+评测,144样本/组；新36/已观察66/旧24,常规SFT父模型,新checkout12→26/29；旧首页20→19/16,TRAINED_AND_EVALUATED,experiments/recovery_mix/checks/mix-20261125-1856/REPORT.md
+2026-11-26,grpo-initial-smoke,真实GRPO两步,两步工程验收,全assistant混合SFT,两次更新及便携LoRA备份；非能力评测,GPU_SMOKE_VERIFIED,experiments/grpo_recovery/checks/gpu-20261126-2108/REPORT.md
+2026-11-28,grpo20-metadata-v6,真实20更新+ChatV5配对,1129训练池；每模型96次开发执行,全assistant混合SFT,三面板正确数均无净提升；实际加载568个LoRA张量,TRAINED_AND_EVALUATED_NO_GAIN,experiments/grpo_recovery/checks/gpu3h-20261128-28260/REPORT.md
+2026-11-28,quota-v7,有界两步smoke,12候选批/24组/96轨迹,同一全assistant混合SFT,仅1次更新；等待组被丢弃,FAILED_ONE_UPDATE,experiments/grpo_recovery/checks/staged-gpu-20261128-37499/REPORT.md
+2026-11-29,quota-v8,有界两步smoke,12候选批/13实际组/52轨迹,同一起点,仅1次更新；普通7同分/4无效/1有效,FAILED_ONE_UPDATE,experiments/grpo_recovery/checks/staged-v8-gpu-20261129-37499/REPORT.md
+2026-11-29,signal-audit,本地原生CPU重放,997绑定/16轨迹/13终端,不加载模型,3价格未知+2guard+1非终态；69项测试通过,CPU_CANDIDATE_NOT_INTEGRATED,experiments/grpo_recovery/checks/signal-audit-local-20261129/REPORT.md

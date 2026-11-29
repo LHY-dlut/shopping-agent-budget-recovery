@@ -1,0 +1,294 @@
+[
+  {
+    "base_id": "5207",
+    "source_task_ids": [
+      5207
+    ],
+    "focus_axis": "color",
+    "answer_a": "奇松小景40厘米",
+    "answer_b": "奇松小景2米",
+    "category": "家居饰品›花瓶/花器/仿真花/仿真饰品›仿真花/假花",
+    "original_request": "Instruction: 想给酒店的大圆桌电动转盘中间添个摆件，要是以松树为主的景观，直径约半米，价格在280元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "3686",
+    "source_task_ids": [
+      3686
+    ],
+    "focus_axis": "color",
+    "answer_a": "单只向日葵雏菊花束",
+    "answer_b": "向日葵花束09款",
+    "category": "家居饰品›花瓶/花器/仿真花/仿真饰品›仿真花/假花",
+    "original_request": "Instruction: 求购一款成品仿真向日葵花束，适合作为毕业礼物送给即将高考的学生，需带有‘金榜题名’字样装饰，要新款的，包装纸颜色为红色，价格在40元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "21857",
+    "source_task_ids": [
+      21857
+    ],
+    "focus_axis": "color",
+    "answer_a": "【粉色】方形自动洗笔器",
+    "answer_b": "【粉色升级款】椭圆形洗笔器--5个装",
+    "category": "文具电教/文化用品/商务用品›画具/画材用品›水粉颜料",
+    "original_request": "Instruction: 找找有没有一款绿色的方形自动洗笔筒，带一键换水功能，价格在15元以下，能清洗水彩笔、油画笔和毛笔这类的绘画工具，适合全能型艺术生用的。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "11304",
+    "source_task_ids": [
+      11304
+    ],
+    "focus_axis": "color",
+    "answer_a": "中号30*50*7/9",
+    "answer_b": "大号40*60*10/12",
+    "category": "床上用品›枕头›乳胶枕",
+    "original_request": "Instruction: 想要一款适合大人使用的乳胶枕头，枕面呈曲面型，尺寸要大一点的那种，但整体高度不超过12公分，长和宽在40*60厘米，线下实体店也可以买到，需要保证是正品，而且可通过扫描产品标签上的二维码来验证，价格在400元以内。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "21278",
+    "source_task_ids": [
+      21278,
+      20518
+    ],
+    "focus_axis": "color",
+    "answer_a": "【浅灰】冰丝凉感丨透气不闷",
+    "answer_b": "两双装【黑色+黑色】宽松不紧绷",
+    "category": "居家日用›防护用品›手部防护用品",
+    "original_request": "Instruction: 求推荐一个 茉寻的薄款夏季防晒袖套，最好是冰丝材质，透气凉爽，不闷汗，适合开车或骑行时使用，我只需要一双深灰色的，预算在20元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "12583",
+    "source_task_ids": [
+      12583
+    ],
+    "focus_axis": "color",
+    "answer_a": "智能款",
+    "answer_b": "智能款升级款",
+    "category": "居家日用›家居智能设备",
+    "original_request": "Instruction: 找一款小型的智能款冰块机，功率小一点适合居家使用，并且支持全自动除菌功能，价格在850-900元之间。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "14300",
+    "source_task_ids": [
+      14300
+    ],
+    "focus_axis": "color",
+    "answer_a": "M14健身房专用铸钢脚踏一对",
+    "answer_b": "M20健身房两用锁踏一对",
+    "category": "运动/瑜伽/健身/球迷用品›跑步机/大型健身器械›健身车/动感单车",
+    "original_request": "Instruction: 找找适合健身房动感单车用的多功能两用锁踏，支持SPD锁鞋，螺纹规格要M20，预算在一百元左右，有推荐吗？",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "12821",
+    "source_task_ids": [
+      12821,
+      1780
+    ],
+    "focus_axis": "color",
+    "answer_a": "橙色 宽9mm长50cm",
+    "answer_b": "韶华  SDRT231225-2",
+    "category": "文具电教/文化用品/商务用品›胶粘用品›和纸胶带",
+    "original_request": "Instruction: 想找一款日本进口的和纸胶带，要那种特别稀有的。颜色得是鲜艳的荧光红，不用整卷，50 厘米长就够了，宽度是 9 毫米，价格在1元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "12109",
+    "source_task_ids": [
+      12109
+    ],
+    "focus_axis": "color",
+    "answer_a": "蓝色一个【高清防护】",
+    "answer_b": "黑色10个",
+    "category": "居家日用›防护用品›护目镜",
+    "original_request": "Instruction: 需要买两副黑色护目镜，用来骑行或者做打磨防飞溅、防风、防尘、防雾，有透气设计，可以防飞沫和风沙灰尘，适合劳保和户外作业，预算十元以内，有现货吗？",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "11483",
+    "source_task_ids": [
+      11483
+    ],
+    "focus_axis": "color",
+    "answer_a": "460M 贴片版",
+    "answer_b": "460M V2  UV版",
+    "category": "玩具/童车/益智/积木/模型›解锁/迷宫/魔方/智力玩具›魔方",
+    "original_request": "Instruction: 找一款4×4高阶魔方，通过磁铁辅助定位和归位，用来当作六一节送给小朋友的礼物，也可以用来参加专业比赛，外观要精致，并且质量要有所保障，价格不要超过500元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "4743",
+    "source_task_ids": [
+      4743
+    ],
+    "focus_axis": "color",
+    "answer_a": "ABSS275 蓝红【大容量】",
+    "answer_b": "ABSU071 黑色【尊贵高端】",
+    "category": "运动/瑜伽/健身/球迷用品›羽毛球›羽毛球包",
+    "original_request": "Instruction: 想买一个李宁的白色运动双肩包，分层多、容量大，外面还是防泼水的，下雨天也不怕，肩带也宽背着不累，带羽毛球、篮球、网球毫不费力，也方便学生日常背去上课或者培训用，价格在300元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "9986",
+    "source_task_ids": [
+      9986
+    ],
+    "focus_axis": "size",
+    "answer_a": "L【推荐110-120斤】",
+    "answer_b": "XS【推荐80-90斤】",
+    "category": "运动服/休闲服装›运动裤›运动长裤",
+    "original_request": "Instruction: 我想买一条女士夏季新款梭织运动裤，要比较耐磨适合跑步，尺码为M，预算550元以内。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "1780",
+    "source_task_ids": [
+      1780,
+      16110
+    ],
+    "focus_axis": "color",
+    "answer_a": "太阳花梯【2米/1卷】",
+    "answer_b": "花梯系列【全套/6款胶带】",
+    "category": "文具电教/文化用品/商务用品›胶粘用品›和纸胶带",
+    "original_request": "Instruction: 求一款复古风格的独创和纸胶带，要分割线款式的，图案颜色以淡紫色为主，可以diy手账时当作装饰素材，要求为20卷的套装，价格在10元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "16110",
+    "source_task_ids": [
+      16110,
+      12821
+    ],
+    "focus_axis": "color",
+    "answer_a": "橙色 宽9mm长50cm",
+    "answer_b": "花梯系列【全套/6款胶带】",
+    "category": "文具电教/文化用品/商务用品›胶粘用品›和纸胶带",
+    "original_request": "Instruction: 查询一款创意可爱类型的手账装饰胶带，上面是以是木梯和花朵结合为主题的图案，整个系列都带有小清新风格，可以手工制作，材质为PET，款式要完整一套的6款套装，价格在20元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "13197",
+    "source_task_ids": [
+      13197
+    ],
+    "focus_axis": "color",
+    "answer_a": "酒红色小号-配肩链手腕带",
+    "answer_b": "黑色大号-配肩链手腕带",
+    "category": "箱包皮具/热销女包/男包›女士包袋新›手拿包",
+    "original_request": "Instruction: 晚上将举办一场宴会，我会穿酒红色的晚礼服，需要一款同色手拿包，要有配肩链和手腕带的那种，还可以斜挎轻便出行。我喜欢2025年的最新款，材质要真皮，表面带有鳄鱼纹，看上去非常奢侈的，尺码要大号的，好容纳更多的物品，价格不要超过1700元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "5134",
+    "source_task_ids": [
+      5134
+    ],
+    "focus_axis": "color",
+    "answer_a": "双路控制器模块-零火版",
+    "answer_b": "T2双路控制器模块-零火版",
+    "category": "居家日用›家居智能设备",
+    "original_request": "Instruction: 帮我选一款单路控制器，支持zigbee3.0通信协议，能实现和其他设备智能联动，采用零火版本，价格在150元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "15165",
+    "source_task_ids": [
+      15165
+    ],
+    "focus_axis": "color",
+    "answer_a": "小号梅紫红色",
+    "answer_b": "大号紫色",
+    "category": "家居饰品›花瓶/花器/仿真花/仿真饰品›仿真花/假花",
+    "original_request": "Instruction: 想找适合软装用的大号白色月光铁线莲仿真花，只要一支，花型带线条感，看着灵动轻盈，能用作花艺装饰或拍摄道具，预算30-40元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "17346",
+    "source_task_ids": [
+      17346
+    ],
+    "focus_axis": "color",
+    "answer_a": "孔雀蓝宽幅75cm",
+    "answer_b": "淡绿色宽幅150cm",
+    "category": "服饰配件/皮带/帽子/围巾›制衣面料›布面料",
+    "original_request": "Instruction: 我需要一块淡绿的鱼鳞图纹的锦缎，宽70多厘米，预算大概十块，想拿来做汉服、唐装、旗袍、马甲，可以帮我找找吗？",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "6734",
+    "source_task_ids": [
+      6734
+    ],
+    "focus_axis": "color",
+    "answer_a": "70周年努力限量 日版横板FL",
+    "answer_b": "【精选】金标VIS 横板FL",
+    "category": "运动/瑜伽/健身/球迷用品›乒乓球›乒乓底板",
+    "original_request": "Instruction: 我是张继科的球迷，帮我搜一款纪念版的乒乓球底板，70周年努力限量，日版横拍设计，是张继科同款，价格在3000元左右的。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "20518",
+    "source_task_ids": [
+      20518
+    ],
+    "focus_axis": "color",
+    "answer_a": "冰感防晒【浅灰】宽松不紧绷",
+    "answer_b": "两双装【黑色+黑色】宽松不紧绷",
+    "category": "居家日用›防护用品›手部防护用品",
+    "original_request": "Instruction: 我的预算在55元左右，想找一款适合女性在夏季穿戴的焦下防晒袖套，我想买2双，颜色最好都是灰色，希望适合我在开车时使用。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "2538",
+    "source_task_ids": [
+      2538
+    ],
+    "focus_axis": "床垫尺寸",
+    "answer_a": "床单230x245左右",
+    "answer_b": "床单260x280左右",
+    "category": "床上用品›床品定制/定做(新)›床垫定制定做",
+    "original_request": "Instruction: 想要一款高端床单，保持干燥不潮湿，柔软的， 材质成分主要为55%汉麻+15%莫代尔+30%竹纤维，床单尺寸为260x280左右，预算不超过200元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "16479",
+    "source_task_ids": [
+      16479
+    ],
+    "focus_axis": "color",
+    "answer_a": "粉白色",
+    "answer_b": "新款竞速黑",
+    "category": "玩具/童车/益智/积木/模型›童车/儿童轮滑›溜冰鞋/旱冰鞋",
+    "original_request": "Instruction: 麻烦请帮我找能够调的迪卡侬男孩旱冰鞋，适合刚开始学习的孩子。鞋码是39，颜色要明亮一点的黄色。费用差不多是300元吧。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "16421",
+    "source_task_ids": [
+      16421
+    ],
+    "focus_axis": "color",
+    "answer_a": "朱砂-八卦仿铜角框",
+    "answer_b": "朱砂-八卦黄金柚木框",
+    "category": "家居饰品›装饰画›工艺画",
+    "original_request": "Instruction: 求推荐一款手工拓片的八卦图墙画，要求是仿铜角框，颜色要金拓，尺寸在60*60左右，价格不要超过170元。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  },
+  {
+    "base_id": "16722",
+    "source_task_ids": [
+      16722
+    ],
+    "focus_axis": "color",
+    "answer_a": "【升级超水洗】12色印章水彩笔",
+    "answer_b": "【升级超水洗】36色印章水彩笔",
+    "category": "文具电教/文化用品/商务用品›画具/画材用品›水彩笔",
+    "original_request": "Instruction: 请帮我找一款适合小学生使用的印章水彩笔，真彩品牌的，有24种丰富的颜色，支持轻松水洗，材质安全环保，价格在20元左右。",
+    "construction": "new synthetic request grounded in original catalog; original full intent not preserved"
+  }
+]

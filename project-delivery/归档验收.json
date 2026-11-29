@@ -1,0 +1,435 @@
+{
+  "date": "2026-11-29",
+  "status": "LOCAL_DELIVERY_BUILT_FROM_RECORDED_EVIDENCE",
+  "remote_connection": "NOT_RUN",
+  "model_or_training": "NOT_RUN",
+  "original_evidence": "RETAINED_IN_PLACE_INPUT_SHA_RECHECKED",
+  "inputs": {
+    "experiments/recovery_mix/outputs/mix-20261125-1856/fresh/summary.json": {
+      "sha256": "e1b59cebe82e4f7b3550d3b4a629e338729ec266aaf2bb74f61188a450c5a55d",
+      "bytes": 20625
+    },
+    "experiments/recovery_mix/outputs/mix-20261125-1856/observed66/summary.json": {
+      "sha256": "99a6909e5569087bbf70d4580845d17a65f968d6b2d40b110c91905798bf62d3",
+      "bytes": 20674
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/summary.json": {
+      "sha256": "3b06d444aed595a8ad9a5029d77e07ed68f11b8ff1c3d937615d3a6f36c0f57a",
+      "bytes": 36771
+    },
+    "experiments/grpo_recovery/checks/signal-audit-local-20261129/native-certified/audit.json": {
+      "sha256": "a7d24df661cbcd85ce3cc892036aa82c3ac83fd6baf17265d80e3e8b22b3fae1",
+      "bytes": 232967
+    },
+    "experiments/grpo_recovery/checks/signal-audit-local-20261129/recorded-policy-capacity.json": {
+      "sha256": "d40017a2de6d49a5f5c042a9f80d691438ce7a1158b2131fcb596cd1eb3f9a6f",
+      "bytes": 5567
+    },
+    "experiments/grpo_recovery/checks/signal-audit-local-20261129/correction-proposal.json": {
+      "sha256": "a825df666c5f1f116d6639cc314e3d8009a634062837de494f53566bfc6fa3d3",
+      "bytes": 4744
+    },
+    "experiments/grpo_recovery/checks/signal-audit-local-20261129/ACCEPTANCE.json": {
+      "sha256": "09b419a70958617b06488a7a14b6b90544926cc7f6d0332247fb77c3875d0aea",
+      "bytes": 3266
+    },
+    "experiments/grpo_recovery/data/manifest.json": {
+      "sha256": "fb9873e9d326af589e5fe604d204f8a405b659e82f155c77ca8a22d4c6b521ea",
+      "bytes": 27232
+    },
+    "experiments/recovery_mix/data/manifest.json": {
+      "sha256": "3be191702b5e5d0ab9cb647b3fe215a48904683acb485fcfb3e1167d8f88531f",
+      "bytes": 19496
+    },
+    "experiments/grpo_recovery/evaluation/protocol-v5.json": {
+      "sha256": "1e43f3f7fd759c586aa636f777c8e8f9fc5571c3b6dabb51d8803727064b8e19",
+      "bytes": 79184
+    },
+    "experiments/grpo_recovery/checks/signal-audit-local-20261129/signal-summary.csv": {
+      "sha256": "d47b8b87f49db742d13a6b772edd3ce67403ed892e8aabdc5d9da998c4fb3de6",
+      "bytes": 324
+    },
+    "experiments/grpo_recovery/checks/signal-audit-local-20261129/unverifiable-rollouts.csv": {
+      "sha256": "4d77748fa66bcab40bed9cac8cad9a7691a43efaaab2bbf1a1f731833f6ddc2e",
+      "bytes": 1042
+    },
+    "upstream/environments/ShopSimulator/shop_env/data/fine_items_eval_train_all.json.gz": {
+      "sha256": "f51c33217061479f9c95a1068621fcd38e4883ae3d2f6a1627037bea934f2125",
+      "bytes": 19923433
+    },
+    "experiments/grpo_recovery/data/train.parquet": {
+      "sha256": "e930fc3317cd56528b282dcb21bdd1378af1a3f13901d8c543f5c8b4d54f5835",
+      "bytes": 185409
+    },
+    "experiments/grpo_recovery/data/validation.parquet": {
+      "sha256": "f207b660290c507f9ce77028888e8d5f6307c704d866e04b45520a73a1a3f975",
+      "bytes": 19545
+    },
+    "upstream/data/evaluation/tasks.jsonl": {
+      "sha256": "d99112a20ef47534c27a32e4b38229bf048dcc6b06fef2e3e919aac3093662f5",
+      "bytes": 3499
+    },
+    "项目完整背景与最新进展_含评论区与作者复盘_给Claude_2026-11-16.md": {
+      "sha256": "5be2ad0f22564abacc745515d9074f53c95975479ef195b8bc6177fa40a1536f",
+      "bytes": 103503
+    },
+    "outputs/audit/autodl-gpu/accept-20261119-2129-87092c82/verified-adapter.tar.gz": {
+      "sha256": "0ac60b0c3dc30485e3d6d7930675f255ad95798251de171a7fc9716543c62479",
+      "bytes": 59817866
+    },
+    "experiments/continuous_sft/checks/a98-20261120-1935/standard/standard.adapter.tar.gz": {
+      "sha256": "aeb3f049be186549b3b8b9eb4f99e68c160ce7f18de42924e4c198f167c1c7f6",
+      "bytes": 62471813
+    },
+    "experiments/continuous_sft/checks/a98-20261120-1935/focused/focused.adapter.tar.gz": {
+      "sha256": "2351251cb90b9122c40a797ee12cdb1dab5fef03c5a0f2c0b2dc85c54236dd27",
+      "bytes": 62470564
+    },
+    "experiments/budget_recovery/checks/a98-20261121-2137/control/control.adapter.tar.gz": {
+      "sha256": "06ae2902c08d44275343d1b7ad55743694fb7800496023af01b378b41d957f4f",
+      "bytes": 62426383
+    },
+    "experiments/budget_recovery/checks/a98-20261121-2137/paired/paired.adapter.tar.gz": {
+      "sha256": "c0d5695c7450a863d2e7c9f1798523e9d2c0eca353c4f7271a0046c8eea75c08",
+      "bytes": 62427012
+    },
+    "experiments/recovery_mix/checks/mix-20261125-1856/control/control.adapter.tar.gz": {
+      "sha256": "c8b98f7b9d559193de56b4e39a790311a021ccb8407e64cc79592f2b2ce5ffce",
+      "bytes": 62473792
+    },
+    "experiments/recovery_mix/checks/mix-20261125-1856/paired/paired.adapter.tar.gz": {
+      "sha256": "790ba579e6c63de2811a6355b2bdf27ee09561bc73348d0dad6c686d2c93172f",
+      "bytes": 62471671
+    },
+    "experiments/grpo_recovery/checks/gpu-20261126-2108/grpo-smoke-two-updates.adapter.tar.gz": {
+      "sha256": "35cd0525afdfe08bf6605caa78d5ad28ecf458e041b91588679f1ad24134dc10",
+      "bytes": 29726336
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/grpo20.adapter.tar.gz": {
+      "sha256": "3081a5e924248cea5690f47feb939dcdeddc7844c35371410477609067595a97",
+      "bytes": 31041261
+    },
+    "experiments/recovery_mix/data/fresh.public.jsonl": {
+      "sha256": "5cb11c8bb90eb30704904e346d579d4ce53e29f81d57fb3711c84d7ec4ae4855",
+      "bytes": 15306
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/054d1867aa99da4a07.json": {
+      "sha256": "eee1a4158eee27c06a1c6a1c208b37b311ce3041f83e15f4511acf806c595042",
+      "bytes": 1910
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/054d1867aa99da4a07.trace.json.gz": {
+      "sha256": "e6a65e2be6aab18a338d5078995cdc9799c6f4261801c2563ea76db58fc2aae1",
+      "bytes": 2918
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/129e55b5aa21f22fdc.json": {
+      "sha256": "be04ae5552c257ba9afa2e13a76daa4a36ab560508faf340a3166b2514a869fb",
+      "bytes": 1919
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/129e55b5aa21f22fdc.trace.json.gz": {
+      "sha256": "53478d630c34406565f768493eb6f10d28257650ed01090558a541f83ebfbcbf",
+      "bytes": 3272
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/1cb1ffd5734d71d8e7.json": {
+      "sha256": "d33bd51a23b2412fb513aac82df4df2357f5322f212beb437c39930cf6490ba4",
+      "bytes": 1903
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/1cb1ffd5734d71d8e7.trace.json.gz": {
+      "sha256": "d8cad98915b4a49c009725395c378a287f9b13b63fd54d3c78d620c11d221e2d",
+      "bytes": 3167
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/23c314e5145490d10d.json": {
+      "sha256": "4c447652e758df6ff7d377dea97fd00c8c5abd8e5558f85bda7adfd997048478",
+      "bytes": 1914
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/23c314e5145490d10d.trace.json.gz": {
+      "sha256": "6d63c0cdb2a2eb20b5405d0a76a564e0fa679cc91a4eb0c15f7b0f5364f95da2",
+      "bytes": 3097
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/45c358d055fbe37f6c.json": {
+      "sha256": "e910e4b6100e4ba10819706b96cc88454253114746b478f543094b5b57c4d29e",
+      "bytes": 1883
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/45c358d055fbe37f6c.trace.json.gz": {
+      "sha256": "7fb1e9d46bcc56f369157e8cb1696765e2258f0d060276401b018f3a4259520e",
+      "bytes": 2989
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/819410ed0b024a2a10.json": {
+      "sha256": "4b2997bb7dfcf3e0150067a20db79e20824504e3b8588c797f7335600b95342b",
+      "bytes": 1980
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/evaluation-chat-v5/recovery36-home/sft/819410ed0b024a2a10.trace.json.gz": {
+      "sha256": "be1158bffc9cc9018f66f739cf4b3b892f401c135e398d43189cb666398e1a87",
+      "bytes": 3733
+    },
+    "experiments/recovery_mix/outputs/mix-20261125-1856/regression24/parent-summary.json": {
+      "sha256": "d4f88f2f07263be8ff6e89f96b0ded2a0c64caccf7159d08d95641ee0abb20b3",
+      "bytes": 504
+    },
+    "experiments/recovery_mix/outputs/mix-20261125-1856/regression24/control-summary.json": {
+      "sha256": "f0f149c3426e8084da58e0af3881fa3b3da7d77d46839ed52251fdb6b2c601d6",
+      "bytes": 526
+    },
+    "experiments/recovery_mix/outputs/mix-20261125-1856/regression24/paired-summary.json": {
+      "sha256": "3bf350b78d10f36248e68b98f1a8af2fabfc1e1911a161930286b6f4a976404b",
+      "bytes": 609
+    },
+    "experiments/recovery_mix/checks/mix-20261125-1856/control/train_summary.json": {
+      "sha256": "ed4ed5111ca64794d406d7fc015427a51b5c5e165d4745ed27bdf9d19cd819ab",
+      "bytes": 16027
+    },
+    "experiments/recovery_mix/checks/mix-20261125-1856/paired/train_summary.json": {
+      "sha256": "5d11ee1f77be4c34b2e506e953897aa3612d76ecee3f75f6126dbf2de0f449e0",
+      "bytes": 15986
+    },
+    "experiments/grpo_recovery/checks/gpu3h-20261128-28260/evidence/session/retry-metadata-v6/device.jsonl": {
+      "sha256": "57c6105ba8e47307ab9174e3362e189cc4cb0d9c90a4e53868b22f71e024ca7d",
+      "bytes": 66186
+    },
+    "experiments/grpo_recovery/checks/staged-v8-gpu-20261129-37499/evidence/session/smoke/device.jsonl": {
+      "sha256": "bf2ac3421278a456fd1d33c02b64e8cab3f6ccb42f45b847e3d380f1a467800b",
+      "bytes": 10731
+    }
+  },
+  "artifacts": {
+    "00_项目总览与接手说明.md": {
+      "bytes": 3859,
+      "sha256": "e2b4dd59568a03b41207a0816f4e4b632c5273ee218a9e7a1da439776890d3f7"
+    },
+    "01_全流程与阶段结果.md": {
+      "bytes": 3908,
+      "sha256": "1450d6b48a4623d24cf88f50d3f39864b5feeaf511b7767f6a62d7830c4ab9f7"
+    },
+    "02_实验台账.csv": {
+      "bytes": 2660,
+      "sha256": "f14b9702906477c47dcfd5390098e0904a3c497ecc890be56853e9ebc5accfea"
+    },
+    "03_数据清单.csv": {
+      "bytes": 2004,
+      "sha256": "eb87a419991c1c363ea7f21d87a23567a8f579806e2ede9e5d667a4d142ab1c6"
+    },
+    "03_模型与备份清单.csv": {
+      "bytes": 3988,
+      "sha256": "778ad2a7506872ddeae15de6969e760b9244d3506b584232866a21c8d8f3baf4"
+    },
+    "07_剩余工作与最终验收.md": {
+      "bytes": 2409,
+      "sha256": "dd74ae9181a3817b7028a8baeb5f37887fc28bead5fe6eea223c1f49916e6456"
+    },
+    "08_贡献与简历面试.md": {
+      "bytes": 3448,
+      "sha256": "7594bcb0465e73f109ddc9a23f37a1e0e16a18a4034a6d7c7be01f2343ae85a1"
+    },
+    "README.md": {
+      "bytes": 571,
+      "sha256": "2fad63aa344b3d073b000e34d425e295073f7281e885095a2102741862a82587"
+    },
+    "图片来源说明.md": {
+      "bytes": 638,
+      "sha256": "471a93ffa04c0d90e8dceec79e39a0f09a3984f00b7218dd3a62d9f2e4a13b45"
+    },
+    "本地文件索引.csv": {
+      "bytes": 4640937,
+      "sha256": "1106147313a876b3809cb55fbce56f67d9376ebf6be21082badfcdb272cd5fbd"
+    },
+    "04_核心结果表/gpu-device-samples.csv": {
+      "bytes": 44004,
+      "sha256": "b904f5a6a2785bc1296efac6aac471a2c35f370a1b85052fa0e30c38448b9d44"
+    },
+    "04_核心结果表/grpo20-paired.csv": {
+      "bytes": 1464,
+      "sha256": "d52de540e0dd08122b6d185b4144102cc3745cc9e817df7a95198f3da14f8b45"
+    },
+    "04_核心结果表/README.md": {
+      "bytes": 802,
+      "sha256": "d424cb0860282923e90bac71db39af89a21c655adb39ded62e610583c6568066"
+    },
+    "04_核心结果表/sft-mix-by-cell.csv": {
+      "bytes": 4644,
+      "sha256": "cceb53c8102b4e6425b87ba58b03ddab06e3e8fb587390372ba7d541be3ce48a"
+    },
+    "04_核心结果表/signal-summary.csv": {
+      "bytes": 324,
+      "sha256": "d47b8b87f49db742d13a6b772edd3ce67403ed892e8aabdc5d9da998c4fb3de6"
+    },
+    "04_核心结果表/unverifiable-rollouts.csv": {
+      "bytes": 1042,
+      "sha256": "4d77748fa66bcab40bed9cac8cad9a7691a43efaaab2bbf1a1f731833f6ddc2e"
+    },
+    "05_图表/01_SFT恢复与旧能力取舍.png": {
+      "bytes": 68859,
+      "sha256": "24c996a50e9b0c7e4c5e2f17a8d26014e0c34ef6a0c20fc22a56dca1a1c45d59"
+    },
+    "05_图表/01_SFT恢复与旧能力取舍.svg": {
+      "bytes": 70742,
+      "sha256": "1a54690442cd14bc774455e3bf897dab00920957bd418f66f9b5f3191bf0a017"
+    },
+    "05_图表/02_GRPO20固定协议配对.png": {
+      "bytes": 47221,
+      "sha256": "c2570cdd498c3c010bf4af0dd9f77bd5e9715c4e9aa49833d11a2c3eb2a79b9b"
+    },
+    "05_图表/02_GRPO20固定协议配对.svg": {
+      "bytes": 45708,
+      "sha256": "5a11d7fc87e46cf6a32b60612df0ce5d7cca1e960614be552b521b9f547dfb93"
+    },
+    "05_图表/03_训练有效信号构成.png": {
+      "bytes": 76129,
+      "sha256": "21dedcb8a5305517cad90044d0e3e698944cdb7d6ba2dbeac526839d0d05116d"
+    },
+    "05_图表/03_训练有效信号构成.svg": {
+      "bytes": 89260,
+      "sha256": "d9064bc58b1f0ee7f74ad761f6fb42804dc006c957726a349d4afa85b866981f"
+    },
+    "05_图表/04_买换弃分层.png": {
+      "bytes": 52170,
+      "sha256": "1c91b15f8ad1bed3b01d8754f6ea749c87f9f707820a9cb5def701f807db3c0e"
+    },
+    "05_图表/04_买换弃分层.svg": {
+      "bytes": 55971,
+      "sha256": "fe6fbe41754eef430b7986b6cdd8a3a55594e9196a6b2b2ddd6cf60550ff70d2"
+    },
+    "05_图表/05_SFT梯度记录.png": {
+      "bytes": 127007,
+      "sha256": "0f83038d5ed213a8f4918355b43c5c1b77936905278033e26a0fd2a8a5de1dca"
+    },
+    "05_图表/05_SFT梯度记录.svg": {
+      "bytes": 52638,
+      "sha256": "4fbca06f176d9c999b19839ff3cbf6e892a1b1ba207c46cd948084bc57cbe737"
+    },
+    "05_图表/06_GPU设备采样.png": {
+      "bytes": 153413,
+      "sha256": "100c5cb98252b80629b62236455aa7618291f6d08cffcc8e939ca82fd996fc7b"
+    },
+    "05_图表/06_GPU设备采样.svg": {
+      "bytes": 62117,
+      "sha256": "ba29fd2ef835a392a31cc833a84155dabc7723bcdb632ec923f06dd5e8d321b6"
+    },
+    "05_图表/README.md": {
+      "bytes": 793,
+      "sha256": "cc20ba8100528aba917a7b09642feee9bc0053f593da4672ff8a23f8705d070e"
+    },
+    "06_典型轨迹/01_预算内购买.json": {
+      "bytes": 4076,
+      "sha256": "1c7d5328298f1f4fab17a64075278fa89c4d7c0ec47ce3925bdcd37a10d3222d"
+    },
+    "06_典型轨迹/01_预算内购买.md": {
+      "bytes": 2607,
+      "sha256": "5f698bf2230462118c77209f5a613baa9607e9bc3281c4b5e26c9c1fcae929fa"
+    },
+    "06_典型轨迹/02_跨商品换购.json": {
+      "bytes": 5874,
+      "sha256": "18d0df950c5d7b223d1cabb5ca1771873b9e7eb00887a740c78a65d7083017c5"
+    },
+    "06_典型轨迹/02_跨商品换购.md": {
+      "bytes": 3537,
+      "sha256": "9e1bd29963db8292acab1161c999f9bfcdbfdb26078d756151abf73b1c3a776f"
+    },
+    "06_典型轨迹/03_核价后弃购.json": {
+      "bytes": 6227,
+      "sha256": "dac53bb4e47f4031601cd88fc4ae1aaede5ea175455f363bf78cddd2a41ec163"
+    },
+    "06_典型轨迹/03_核价后弃购.md": {
+      "bytes": 4232,
+      "sha256": "5dc046a38af248519bb5a0253215e7a72b3414cd74776fa4d53231f241547584"
+    },
+    "06_典型轨迹/04_超预算错误购买.json": {
+      "bytes": 6973,
+      "sha256": "e559f52134e542cafb3484bf251e33de6451535ef61cbeb074ea43d53ed5025f"
+    },
+    "06_典型轨迹/04_超预算错误购买.md": {
+      "bytes": 4753,
+      "sha256": "0885181328eeb318050f437c5319478d6a61e23d76ba9686a31e6cba23e025e8"
+    },
+    "06_典型轨迹/05_价格未知仍购买.json": {
+      "bytes": 3477,
+      "sha256": "0761cd1567b0baf52b726234f13dc9bbbc6d4778fcb2e80187ab95d3b370137a"
+    },
+    "06_典型轨迹/05_价格未知仍购买.md": {
+      "bytes": 2325,
+      "sha256": "1cfa6ffd85cee0f20585a5df873bfeba21062a66b1e7bcf34b3c44cf53db5d7c"
+    },
+    "06_典型轨迹/06_上下文上限.json": {
+      "bytes": 6536,
+      "sha256": "cdb0557fdc422686f29c15ea7624c6abed1a645a0d392e74e5a3694f95afb61b"
+    },
+    "06_典型轨迹/06_上下文上限.md": {
+      "bytes": 4140,
+      "sha256": "85fa48d7c99eecebe0fae232d7b9cfe46fcf1b5f75ab54d4723c815c52cd0ce0"
+    },
+    "06_典型轨迹/index.csv": {
+      "bytes": 1071,
+      "sha256": "4ad83fcedee48e45a0f79967c1d2d3c379e0a6ebb248b36470a12319c69b31d6"
+    },
+    "06_典型轨迹/README.md": {
+      "bytes": 577,
+      "sha256": "7dc90695105741f0d0bb0249fe689146ba89a4ab56c3f233b5b96e70948e8a6b"
+    },
+    "04_核心结果表/evidence/chatv5-paired.json": {
+      "bytes": 38053,
+      "sha256": "3f7876b8126fc2eb87e9b98f3060808b325766e90bca12c0dc1215fa36d6d4c9"
+    },
+    "04_核心结果表/evidence/chatv5-protocol.json": {
+      "bytes": 79186,
+      "sha256": "d9d0b05c18a299f8fcf7e8b1bbbc5e8487db1375b5692ac4c83714440b7ccc71"
+    },
+    "04_核心结果表/evidence/grpo-data-manifest.json": {
+      "bytes": 28839,
+      "sha256": "9e119f6b2917d984f5592bda3ac0c1ce26b45bb6ee6c80d7e88b8cb3c824a529"
+    },
+    "04_核心结果表/evidence/sft-data-manifest.json": {
+      "bytes": 20433,
+      "sha256": "8052cab84b038f7e8821647bf92d1ae5f59d34030c521b3078a21b553c850672"
+    },
+    "04_核心结果表/evidence/sft-fresh-checkout.json": {
+      "bytes": 20625,
+      "sha256": "e1b59cebe82e4f7b3550d3b4a629e338729ec266aaf2bb74f61188a450c5a55d"
+    },
+    "04_核心结果表/evidence/sft-observed66-checkout.json": {
+      "bytes": 20674,
+      "sha256": "99a6909e5569087bbf70d4580845d17a65f968d6b2d40b110c91905798bf62d3"
+    },
+    "04_核心结果表/evidence/signal-audit.json": {
+      "bytes": 232967,
+      "sha256": "a7d24df661cbcd85ce3cc892036aa82c3ac83fd6baf17265d80e3e8b22b3fae1"
+    },
+    "04_核心结果表/evidence/signal-candidate.json": {
+      "bytes": 4744,
+      "sha256": "a825df666c5f1f116d6639cc314e3d8009a634062837de494f53566bfc6fa3d3"
+    },
+    "04_核心结果表/evidence/signal-capacity.json": {
+      "bytes": 5567,
+      "sha256": "d40017a2de6d49a5f5c042a9f80d691438ce7a1158b2131fcb596cd1eb3f9a6f"
+    },
+    "04_核心结果表/evidence/signal-test-acceptance.json": {
+      "bytes": 3266,
+      "sha256": "09b419a70958617b06488a7a14b6b90544926cc7f6d0332247fb77c3875d0aea"
+    },
+    "交付验收测试.log": {
+      "bytes": 1256,
+      "sha256": "bcfecf02d67a72cc881035649bc7f6d67e9cd57734330681049fc506f2479ad3"
+    },
+    "公开包CPU回归.log": {
+      "bytes": 182,
+      "sha256": "8a929faad9cf62919ba633612a3ff380af88809df5e82de24c78ca3b6fe6a889"
+    },
+    "公开包CPU回归.xml": {
+      "bytes": 10343,
+      "sha256": "ad50b5ef52d163ba0d43b3cbb74b3d2a534a5cfb3620cae2408c9888db58f053"
+    }
+  },
+  "scope": "graphs/tables/trace excerpts derived from recorded evidence, not new experimental results",
+  "source_head": "700fb7d0ec76dc25034b6481c81d31ae8576592e",
+  "source_dirty": true,
+  "delivery_validation": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0
+  },
+  "publication_source_cpu_validation": {
+    "tests": 75,
+    "subtests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "model_training": "NOT_RUN"
+  }
+}
