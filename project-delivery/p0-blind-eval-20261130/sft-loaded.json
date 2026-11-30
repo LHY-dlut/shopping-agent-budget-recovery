@@ -1,0 +1,16 @@
+{
+  "id": "p0-sft-frozen",
+  "root": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+  "backend": "hf-peft",
+  "receipt_sha256": "5509919e33fb2ab1df7fd8b9cf96293bc2d7ce47ab567da0e6c6ac90b3c8a9fa",
+  "max_model_len": 12288,
+  "base_weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+  "adapter_weight_sha256": null,
+  "service_source_sha256": "7884abc055d958c47787fd42916e0895ea1642966da6878b571c37f4124efb4b",
+  "adapter_applied": false,
+  "verified_adapter_tensors": 0,
+  "generation_eos_token_ids": [
+    248044,
+    248046
+  ]
+}

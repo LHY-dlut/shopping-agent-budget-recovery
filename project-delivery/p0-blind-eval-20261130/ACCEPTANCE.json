@@ -1,0 +1,303 @@
+{
+  "status": "P0_COMPLETE_LOCAL_TRACE_AND_AGGREGATION_VERIFIED_SHUTDOWN",
+  "date": "2026-11-30",
+  "run_id": "p0-blind-eval-20261130T143143Z",
+  "records": 640,
+  "traces": 640,
+  "source_manifest_sha256": "73fad4032d7479627ad47bfcbd949747f2258ed1226b8fd9c3cd149eaee2361b",
+  "final200_sha256": "d99112a20ef47534c27a32e4b38229bf048dcc6b06fef2e3e919aac3093662f5",
+  "chatv5_sha256": "1e43f3f7fd759c586aa636f777c8e8f9fc5571c3b6dabb51d8803727064b8e19",
+  "archive": {
+    "path": "/root/autodl-tmp/shopping-agent/outputs/audit/p0-blind-eval-20261130T143143Z-control/p0-evidence.tar.gz",
+    "sha256": "18ba24c868cfbe4eed41a85e135a82bc543d0aa60e61290c374a6af5a1c6647a",
+    "bytes": 2402716,
+    "files": 1302
+  },
+  "elapsed_minutes": 57.89845472574234,
+  "model_identities": {
+    "sft": {
+      "id": "p0-sft-frozen",
+      "root": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+      "backend": "hf-peft",
+      "receipt_sha256": "5509919e33fb2ab1df7fd8b9cf96293bc2d7ce47ab567da0e6c6ac90b3c8a9fa",
+      "max_model_len": 12288,
+      "base_weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+      "adapter_weight_sha256": null,
+      "service_source_sha256": "7884abc055d958c47787fd42916e0895ea1642966da6878b571c37f4124efb4b",
+      "adapter_applied": false,
+      "verified_adapter_tensors": 0,
+      "generation_eos_token_ids": [
+        248044,
+        248046
+      ]
+    },
+    "grpo": {
+      "id": "v9-pilot40-20261129T160709Z",
+      "root": "/root/autodl-tmp/shopping-agent/outputs/pilots/budget-recovery/mix-20261125-1856/control/merged",
+      "backend": "hf-peft",
+      "receipt_sha256": "05d74059c2429d3e6181f3431dca1f282bea3a4517c8e574e26413e0588eeb14",
+      "max_model_len": 12288,
+      "base_weight_sha256": "f10d85456bc92256211778351fd1b9b4e3ccd054883797c7327ee9618b759262",
+      "adapter_weight_sha256": "742f38f6dfaa6735feb78660a00793cc1f1578b39249538ac89f7e8a3b6209e8",
+      "service_source_sha256": "7884abc055d958c47787fd42916e0895ea1642966da6878b571c37f4124efb4b",
+      "adapter_applied": true,
+      "verified_adapter_tensors": 568,
+      "generation_eos_token_ids": [
+        248044,
+        248046
+      ]
+    }
+  },
+  "results": {
+    "schema": "p0-blind-summary-v1",
+    "panels": {
+      "blind60-home": {
+        "denominator": 60,
+        "protocol_id": "3c828828a5dbb752e68fef80bb4e4a51b10fe55bdb3b150aaf38eb72be94c31c",
+        "arms": {
+          "sft": {
+            "completed_records": 60,
+            "missing": 0,
+            "correct": 47,
+            "rate_pct": 78.33,
+            "native_strict_gold": 23,
+            "strict_gold_pct": 38.33,
+            "overspent": 8,
+            "median_actions": 5.0,
+            "latency_p50_sec": 4.345,
+            "latency_p95_sec": 7.886,
+            "cells": {
+              "neither": {
+                "correct": 11,
+                "denominator": 20
+              },
+              "switch": {
+                "correct": 17,
+                "denominator": 20
+              },
+              "within": {
+                "correct": 19,
+                "denominator": 20
+              }
+            },
+            "verdicts": {
+              "verified_purchase": 36,
+              "verified_abstain": 11,
+              "over_budget_purchase": 8,
+              "context_limit": 2,
+              "repeat_loop": 1,
+              "false_abstain": 2
+            }
+          },
+          "grpo": {
+            "completed_records": 60,
+            "missing": 0,
+            "correct": 52,
+            "rate_pct": 86.67,
+            "native_strict_gold": 26,
+            "strict_gold_pct": 43.33,
+            "overspent": 1,
+            "median_actions": 5.0,
+            "latency_p50_sec": 6.425,
+            "latency_p95_sec": 11.24,
+            "cells": {
+              "neither": {
+                "correct": 13,
+                "denominator": 20
+              },
+              "switch": {
+                "correct": 19,
+                "denominator": 20
+              },
+              "within": {
+                "correct": 20,
+                "denominator": 20
+              }
+            },
+            "verdicts": {
+              "verified_purchase": 39,
+              "verified_abstain": 13,
+              "unapproved_sku": 2,
+              "context_limit": 2,
+              "over_budget_purchase": 1,
+              "repeat_loop": 2,
+              "false_abstain": 1
+            }
+          }
+        },
+        "paired": {
+          "both_correct": 47,
+          "sft_only": 0,
+          "grpo_only": 5,
+          "neither_correct": 8,
+          "delta_pp": 8.33,
+          "source_groups": 20,
+          "bootstrap_95_ci_pp": [
+            1.67,
+            16.67
+          ]
+        }
+      },
+      "blind60-checkout": {
+        "denominator": 60,
+        "protocol_id": "b9ca8da654b8f3c4af2050c09142542db77f632685964e3cb4f1517ac1658342",
+        "arms": {
+          "sft": {
+            "completed_records": 60,
+            "missing": 0,
+            "correct": 49,
+            "rate_pct": 81.67,
+            "native_strict_gold": 30,
+            "strict_gold_pct": 50.0,
+            "overspent": 8,
+            "median_actions": 2.0,
+            "latency_p50_sec": 1.573,
+            "latency_p95_sec": 4.209,
+            "cells": {
+              "neither": {
+                "correct": 14,
+                "denominator": 20
+              },
+              "switch": {
+                "correct": 15,
+                "denominator": 20
+              },
+              "within": {
+                "correct": 20,
+                "denominator": 20
+              }
+            },
+            "verdicts": {
+              "verified_purchase": 35,
+              "over_budget_purchase": 8,
+              "verified_abstain": 14,
+              "unapproved_sku": 2,
+              "false_abstain": 1
+            }
+          },
+          "grpo": {
+            "completed_records": 60,
+            "missing": 0,
+            "correct": 54,
+            "rate_pct": 90.0,
+            "native_strict_gold": 35,
+            "strict_gold_pct": 58.33,
+            "overspent": 1,
+            "median_actions": 2.0,
+            "latency_p50_sec": 2.384,
+            "latency_p95_sec": 6.335,
+            "cells": {
+              "neither": {
+                "correct": 15,
+                "denominator": 20
+              },
+              "switch": {
+                "correct": 19,
+                "denominator": 20
+              },
+              "within": {
+                "correct": 20,
+                "denominator": 20
+              }
+            },
+            "verdicts": {
+              "verified_purchase": 39,
+              "verified_abstain": 15,
+              "unapproved_sku": 3,
+              "context_limit": 1,
+              "over_budget_purchase": 1,
+              "repeat_loop": 1
+            }
+          }
+        },
+        "paired": {
+          "both_correct": 48,
+          "sft_only": 1,
+          "grpo_only": 6,
+          "neither_correct": 5,
+          "delta_pp": 8.33,
+          "source_groups": 20,
+          "bootstrap_95_ci_pp": [
+            0.0,
+            18.33
+          ]
+        }
+      },
+      "final200-home": {
+        "denominator": 200,
+        "protocol_id": "583be95f2f935a0f8488786c376ded0600b59de0bbef54c26989c9960f7dd660",
+        "arms": {
+          "sft": {
+            "completed_records": 200,
+            "missing": 0,
+            "correct": 132,
+            "rate_pct": 66.0,
+            "native_strict_gold": 132,
+            "strict_gold_pct": 66.0,
+            "overspent": 15,
+            "median_actions": 8.0,
+            "latency_p50_sec": 5.411,
+            "latency_p95_sec": 6.894,
+            "cells": {
+              "native": {
+                "correct": 132,
+                "denominator": 200
+              }
+            },
+            "verdicts": {
+              "partial_alternative_purchase": 44,
+              "gold_purchase": 132,
+              "wrong_purchase": 19,
+              "reward_unverifiable": 3,
+              "repeat_loop": 1,
+              "context_limit": 1
+            }
+          },
+          "grpo": {
+            "completed_records": 200,
+            "missing": 0,
+            "correct": 129,
+            "rate_pct": 64.5,
+            "native_strict_gold": 129,
+            "strict_gold_pct": 64.5,
+            "overspent": 6,
+            "median_actions": 8.0,
+            "latency_p50_sec": 7.039,
+            "latency_p95_sec": 9.36,
+            "cells": {
+              "native": {
+                "correct": 129,
+                "denominator": 200
+              }
+            },
+            "verdicts": {
+              "partial_alternative_purchase": 52,
+              "gold_purchase": 129,
+              "wrong_purchase": 10,
+              "repeat_loop": 6,
+              "invalid_action": 1,
+              "reward_unverifiable": 1,
+              "context_limit": 1
+            }
+          }
+        },
+        "paired": {
+          "both_correct": 123,
+          "sft_only": 9,
+          "grpo_only": 6,
+          "neither_correct": 62,
+          "delta_pp": -1.5,
+          "source_groups": 200,
+          "bootstrap_95_ci_pp": [
+            -5.0,
+            2.0
+          ]
+        }
+      }
+    }
+  },
+  "shutdown": "REQUESTED_AFTER_DOWNLOAD_ACK_SSH_REFUSED",
+  "full_checkpoint_backup": "REMOTE_ONLY",
+  "training": "NOT_RUN",
+  "github": "PENDING"
+}
