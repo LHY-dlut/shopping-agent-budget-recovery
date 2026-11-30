@@ -1,0 +1,39 @@
+{
+  "status": "LOCAL_FROZEN_AGGREGATION_RECHECK_PASSED",
+  "panels": {
+    "old24-home": {
+      "sft_correct": 19,
+      "v9_correct": 19,
+      "denominator": 24,
+      "pair_counts": {
+        "both_success": 19,
+        "missing_on_either": 0,
+        "neither_success": 5
+      }
+    },
+    "recovery36-home": {
+      "sft_correct": 26,
+      "v9_correct": 31,
+      "denominator": 36,
+      "pair_counts": {
+        "both_success": 25,
+        "missing_on_either": 0,
+        "sft_only": 1,
+        "neither_success": 4,
+        "grpo_only": 6
+      }
+    },
+    "recovery36-checkout": {
+      "sft_correct": 27,
+      "v9_correct": 32,
+      "denominator": 36,
+      "pair_counts": {
+        "both_success": 27,
+        "missing_on_either": 0,
+        "neither_success": 4,
+        "grpo_only": 5
+      }
+    }
+  },
+  "compressed_traces": 192
+}
