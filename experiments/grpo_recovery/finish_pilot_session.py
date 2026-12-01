@@ -40,9 +40,13 @@ def verified_training(value, steps=20):
 
 def verify_pilot40(bundle, output, session, proof_path):
     from run_pilot_session import verify_updates
-    from v9_ablation import verify_nonblocking_updates
+    from v9_ablation import ARM_PRESETS, verify_nonblocking_updates
     proof = read(proof_path)
     plan = read(bundle / 'plan.json')
+    arm_preset = proof.get('arm_preset', 'v9')
+    if arm_preset not in ARM_PRESETS:
+        raise ValueError(f'unknown V9 arm_preset: {arm_preset!r}')
+    expect_quota_metrics = ARM_PRESETS[arm_preset]['expect_quota_metrics']
     if (proof.get('synthetic') is not False or proof.get('mode') != 'pilot'
             or proof.get('status') != 'REAL_V9_PILOT40_UPDATES_VERIFIED'
             or proof.get('required_updates') != 40 or plan['pilot']['required_optimizer_updates'] != 40
@@ -51,7 +55,9 @@ def verify_pilot40(bundle, output, session, proof_path):
         raise ValueError('wrong V9 pilot proof, model, plan or run')
     updates = verify_updates(output, session / 'optimizer-probe', required_updates=40)
     verified_training(updates, 40)
-    if proof.get('updates') != updates or proof.get('quota') != verify_nonblocking_updates(output, 40):
+    if proof.get('updates') != updates or proof.get('quota') != verify_nonblocking_updates(
+        output, 40, expect_quota_metrics=expect_quota_metrics
+    ):
         raise ValueError('V9 pilot proof differs from native updates or optimized groups')
 
 

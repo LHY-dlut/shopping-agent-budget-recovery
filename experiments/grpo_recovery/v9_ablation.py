@@ -22,10 +22,43 @@ import time
 from launch import read, save, sha, verify_payload
 from run_pilot_session import add_measurement, verify_updates
 
+# P1/P2 实验预设：全部基于冻结 ready-v9 包增量覆写，不修改历史 V9 包或评测协议。
+ARM_PRESETS = {
+    'v9': {
+        'description': 'Frozen V9 baseline: nonblocking admission + native policy failure as 0.0 + lr=1e-5 + 40 steps + seed=42',
+        'overrides': (),
+        'expect_quota_metrics': True,
+    },
+    'p1_lr40_fifo': {
+        'description': 'P1 primary causal ablation: same lr=1e-5, warmup=0, 40 steps, concurrency=4, seed=42, but disable effective_quota (random FIFO) and native policy failure as 0.0',
+        'overrides': (
+            'shopping_dynamic_sampling.effective_quota.enable=false',
+            'ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_NATIVE_POLICY_FAILURE_AS_ZERO="false"',
+        ),
+        'expect_quota_metrics': False,
+    },
+    'p1_no_policy_zero': {
+        'description': 'P1 secondary ablation: keep V9 nonblocking admission + lr=1e-5 + 40 steps + seed=42, only disable native policy failure as 0.0',
+        'overrides': (
+            'ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_NATIVE_POLICY_FAILURE_AS_ZERO="false"',
+        ),
+        'expect_quota_metrics': True,
+    },
+    'p2_seed43': {
+        'description': 'P2 second-seed stability replication: identical V9 40-step recipe with data.seed=43',
+        'overrides': (
+            'data.seed=43',
+        ),
+        'expect_quota_metrics': True,
+    },
+}
 
-def cli(project, bundle, plan, run_id, timeout, mode, port=5700):
+
+def cli(project, bundle, plan, run_id, timeout, mode, port=5700, arm_preset='v9'):
     if mode not in {'smoke', 'pilot'}:
         raise ValueError('only separate smoke/pilot stages are supported')
+    if arm_preset not in ARM_PRESETS:
+        raise ValueError(f'unknown arm_preset: {arm_preset!r}')
     count = 2 if mode == 'smoke' else int(plan['pilot']['required_optimizer_updates'])
     config = bundle / 'configs' / ('v9_smoke.yaml' if mode == 'smoke' else 'v9_pilot.yaml')
     command = [
@@ -44,13 +77,19 @@ def cli(project, bundle, plan, run_id, timeout, mode, port=5700):
         '--output', str(project / 'outputs/pilots/grpo-recovery' / run_id),
         '--env-url', f'http://127.0.0.1:{port}',
     ]
+    overrides = []
     if mode == 'pilot':
         # 同一覆写进入配置检查与实际训练，原 V9 包仍可用于验证 smoke 凭据。
-        command.extend(['--', 'actor_rollout_ref.actor.optim.lr_warmup_steps_ratio=0.0'])
+        overrides.append('actor_rollout_ref.actor.optim.lr_warmup_steps_ratio=0.0')
+    overrides.extend(ARM_PRESETS[arm_preset]['overrides'])
+    if overrides:
+        command.extend(['--', *overrides])
     return command
 
 
-def verify_nonblocking_updates(output, required_updates, *, target_groups=2, rollout_n=4):
+def verify_nonblocking_updates(
+    output, required_updates, *, target_groups=2, rollout_n=4, expect_quota_metrics=True
+):
     events = [
         json.loads(s)
         for s in (output / 'training_diagnostics.jsonl').read_text(encoding='utf-8').splitlines()
@@ -84,13 +123,16 @@ def verify_nonblocking_updates(output, required_updates, *, target_groups=2, rol
         if sum(kinds.values()) != target_groups:
             raise ValueError('an actual optimizer step did not receive the exact target group total')
         metrics = event.get('metrics') or {}
-        if (
-            metrics.get('quota/trained_ordinary', 0) != kinds['ordinary']
-            or metrics.get('quota/trained_recovery', 0) != kinds['recovery']
-        ):
-            raise ValueError('native nonblocking quota metrics missing or inconsistent')
+        if expect_quota_metrics:
+            if (
+                metrics.get('quota/trained_ordinary', 0) != kinds['ordinary']
+                or metrics.get('quota/trained_recovery', 0) != kinds['recovery']
+            ):
+                raise ValueError('native nonblocking quota metrics missing or inconsistent')
+        elif 'quota/trained_ordinary' in metrics or 'quota/trained_recovery' in metrics:
+            raise ValueError('unexpected quota metrics present in FIFO ablation run')
     return {
-        'status': 'ACTUAL_NONBLOCKING_UPDATES_VERIFIED',
+        'status': 'ACTUAL_NONBLOCKING_UPDATES_VERIFIED' if expect_quota_metrics else 'ACTUAL_FIFO_UPDATES_VERIFIED',
         'optimizer_updates': required_updates,
         'optimized_groups': {'ordinary': totals['ordinary'], 'recovery': totals['recovery']},
         'unique_optimized_task_ids': {k: sorted(v) for k, v in unique.items()},
@@ -166,14 +208,23 @@ def execute(args, plan):
         OMP_NUM_THREADS='4',
     )
 
+    arm_preset = getattr(args, 'arm_preset', 'v9')
+    preset = ARM_PRESETS[arm_preset]
+
     def measured(project, folder, plan, run_id, timeout, port, mode='pilot'):
-        return add_measurement(cli(project, folder, plan, run_id, timeout, args.mode, port), session, os.environ['PYTHONPATH'])
+        return add_measurement(
+            cli(project, folder, plan, run_id, timeout, args.mode, port, arm_preset=arm_preset),
+            session,
+            os.environ['PYTHONPATH'],
+        )
 
     launch.training_arguments = measured
     required = 2 if args.mode == 'smoke' else int(plan['pilot']['required_optimizer_updates'])
     record = {
         'schema': 'grpo-v9-run-v1', 'status': 'RUNNING', 'synthetic': False,
-        'mode': args.mode, 'run_id': args.run_id, 'required_updates': required,
+        'mode': args.mode, 'arm_preset': arm_preset,
+        'arm_overrides': list(preset['overrides']),
+        'run_id': args.run_id, 'required_updates': required,
         'plan_sha256': sha(bundle / 'plan.json'),
         'model_sha256': plan['model']['weight_sha256'],
         'pilot_started_automatically': False,
@@ -187,7 +238,9 @@ def execute(args, plan):
         launch.smoke(project, bundle, plan, args.run_id, args.timeout_seconds, args.port, mode='pilot')
         output = project / 'outputs/pilots/grpo-recovery' / args.run_id
         record['updates'] = verify_updates(output, session / 'optimizer-probe', required_updates=required)
-        record['quota'] = verify_nonblocking_updates(output, required)
+        record['quota'] = verify_nonblocking_updates(
+            output, required, expect_quota_metrics=preset['expect_quota_metrics']
+        )
         record['status'] = 'REAL_V9_SMOKE_VERIFIED' if args.mode == 'smoke' else f'REAL_V9_PILOT{required}_UPDATES_VERIFIED'
         record['export'] = record['evaluation'] = record['full_state_resume'] = 'NOT_RUN'
         save(session / 'v9-run.json', record)
@@ -215,6 +268,7 @@ def main():
     p.add_argument('--project', type=Path, required=True)
     p.add_argument('--bundle', type=Path, required=True)
     p.add_argument('--mode', choices=('smoke', 'pilot'), default='smoke')
+    p.add_argument('--arm-preset', choices=tuple(ARM_PRESETS), default='v9')
     p.add_argument('--run-id', default='v9-smoke-unique-id')
     p.add_argument('--session', type=Path)
     p.add_argument('--smoke-proof', type=Path)
@@ -226,13 +280,13 @@ def main():
     args = p.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_-]+', args.run_id):
         p.error('run_id must be a simple unique name')
-    max_timeout = 1800 if args.mode == 'smoke' else 5400
+    max_timeout = 1800 if args.mode == 'smoke' else 7200
     if not 0 < args.timeout_seconds <= max_timeout:
         p.error('stage timeout is out of bounds')
     project, bundle = args.project.resolve(), args.bundle.resolve()
     plan = read(bundle / 'plan.json')
     verify_payload(bundle, plan)
-    command = cli(project, bundle, plan, args.run_id, args.timeout_seconds, args.mode, args.port)
+    command = cli(project, bundle, plan, args.run_id, args.timeout_seconds, args.mode, args.port, arm_preset=args.arm_preset)
     if args.action == 'check-config':
         trainer = __import__('launch').module(project, 'train_grpo')
         native, environment, _ = trainer.plan_command(trainer.parse_args(command))
@@ -242,9 +296,11 @@ def main():
         )
         raise SystemExit(result.returncode)
     if args.action == 'plan' or not args.execute:
+        preset = ARM_PRESETS[args.arm_preset]
         print(json.dumps({
-            'status': 'PLANNED', 'mode': args.mode, 'argv': command,
-            'model': plan['model'], 'v9_intervention': plan['sampling_ablation'],
+            'status': 'PLANNED', 'mode': args.mode, 'arm_preset': args.arm_preset,
+            'arm_description': preset['description'], 'arm_overrides': list(preset['overrides']),
+            'argv': command, 'model': plan['model'], 'v9_intervention': plan['sampling_ablation'],
             'execution': 'NOT_RUN',
         }, ensure_ascii=False, indent=2))
         return

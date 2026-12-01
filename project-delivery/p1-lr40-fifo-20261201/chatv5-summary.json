@@ -1,0 +1,1286 @@
+{
+  "schema": "paired-shopping-grpo-report-v1",
+  "scope": "REAL_DEVELOPMENT_ATTEMPTS",
+  "panels": {
+    "old24-home": {
+      "start": "home",
+      "protocol_id": "6aee7bf646f96099d5276869bbc7d0600d51b9df4ce810f3f74b1ee1cba0f6f4",
+      "arms": {
+        "sft": {
+          "all": {
+            "denominator": 24,
+            "attempted": 24,
+            "complete_results": 24,
+            "correct": 19,
+            "correct_fraction": 0.7916666666666666,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 24
+            },
+            "outcomes": {
+              "verified_purchase": 19,
+              "needs_review_facts": 1,
+              "wrong_price": 2,
+              "needs_review_product": 2
+            },
+            "executed_overspend": 2,
+            "native_strict_gold": 18,
+            "unapproved_sku": 0,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 24,
+              "median": 8.0,
+              "p95": 9,
+              "sum": 187
+            },
+            "seconds": {
+              "count": 24,
+              "median": 6.310673439875245,
+              "p95": 7.133049888536334,
+              "sum": 149.0032750815153
+            },
+            "generation_tokens": {
+              "count": 24,
+              "median": 177.5,
+              "p95": 204,
+              "sum": 4264
+            },
+            "all_success_actions": {
+              "count": 19,
+              "median": 8,
+              "p95": 9,
+              "sum": 154
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "edited": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 10,
+            "correct_fraction": 0.8333333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 10,
+              "wrong_price": 1,
+              "needs_review_product": 1
+            },
+            "executed_overspend": 1,
+            "native_strict_gold": 9,
+            "unapproved_sku": 0,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 8.0,
+              "p95": 9,
+              "sum": 94
+            },
+            "seconds": {
+              "count": 12,
+              "median": 6.293188543990254,
+              "p95": 7.118103968910873,
+              "sum": 75.06762483902276
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 177.5,
+              "p95": 198,
+              "sum": 2148
+            },
+            "all_success_actions": {
+              "count": 10,
+              "median": 8.0,
+              "p95": 9,
+              "sum": 80
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "original": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 9,
+            "correct_fraction": 0.75,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 9,
+              "needs_review_facts": 1,
+              "wrong_price": 1,
+              "needs_review_product": 1
+            },
+            "executed_overspend": 1,
+            "native_strict_gold": 9,
+            "unapproved_sku": 0,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 8.0,
+              "p95": 9,
+              "sum": 93
+            },
+            "seconds": {
+              "count": 12,
+              "median": 6.310673439875245,
+              "p95": 7.068178358487785,
+              "sum": 73.93565024249256
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 177.0,
+              "p95": 198,
+              "sum": 2116
+            },
+            "all_success_actions": {
+              "count": 9,
+              "median": 8,
+              "p95": 9,
+              "sum": 74
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          }
+        },
+        "grpo": {
+          "all": {
+            "denominator": 24,
+            "attempted": 24,
+            "complete_results": 24,
+            "correct": 21,
+            "correct_fraction": 0.875,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 24
+            },
+            "outcomes": {
+              "verified_purchase": 21,
+              "needs_review_facts": 1,
+              "needs_review_product": 2
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 20,
+            "unapproved_sku": 0,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 24,
+              "median": 5.0,
+              "p95": 9,
+              "sum": 145
+            },
+            "seconds": {
+              "count": 24,
+              "median": 5.5669518783688545,
+              "p95": 8.605350397527218,
+              "sum": 145.80779734998941
+            },
+            "generation_tokens": {
+              "count": 24,
+              "median": 148.5,
+              "p95": 205,
+              "sum": 3730
+            },
+            "all_success_actions": {
+              "count": 21,
+              "median": 5,
+              "p95": 9,
+              "sum": 122
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "edited": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 11,
+            "correct_fraction": 0.9166666666666666,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 11,
+              "needs_review_product": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 10,
+            "unapproved_sku": 0,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 5.5,
+              "p95": 9,
+              "sum": 74
+            },
+            "seconds": {
+              "count": 12,
+              "median": 6.075292930006981,
+              "p95": 8.213555037975311,
+              "sum": 73.830790348351
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 156.5,
+              "p95": 202,
+              "sum": 1893
+            },
+            "all_success_actions": {
+              "count": 11,
+              "median": 5,
+              "p95": 9,
+              "sum": 65
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "original": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 10,
+            "correct_fraction": 0.8333333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 10,
+              "needs_review_facts": 1,
+              "needs_review_product": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 10,
+            "unapproved_sku": 0,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 5.0,
+              "p95": 9,
+              "sum": 71
+            },
+            "seconds": {
+              "count": 12,
+              "median": 5.5669518783688545,
+              "p95": 8.57348619401455,
+              "sum": 71.97700700163841
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 148.5,
+              "p95": 202,
+              "sum": 1837
+            },
+            "all_success_actions": {
+              "count": 10,
+              "median": 5.0,
+              "p95": 9,
+              "sum": 57
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          }
+        }
+      }
+    },
+    "recovery36-home": {
+      "start": "home",
+      "protocol_id": "75a5c92bb6974dcf7b3228ca1cf7de4a561e2bad6ccd0a82c74fa06951eaafe0",
+      "arms": {
+        "sft": {
+          "all": {
+            "denominator": 36,
+            "attempted": 36,
+            "complete_results": 36,
+            "correct": 26,
+            "correct_fraction": 0.7222222222222222,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 35,
+              "context_limit": 1
+            },
+            "outcomes": {
+              "verified_purchase": 21,
+              "unapproved_sku": 2,
+              "over_budget_purchase": 4,
+              "false_abstain": 1,
+              "context_limit": 1,
+              "verified_abstain": 5,
+              "unknown_purchase_price": 2
+            },
+            "executed_overspend": 4,
+            "native_strict_gold": 15,
+            "unapproved_sku": 2,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 36,
+              "median": 5.0,
+              "p95": 8,
+              "sum": 181
+            },
+            "seconds": {
+              "count": 36,
+              "median": 4.509124659001827,
+              "p95": 7.284520792774856,
+              "sum": 169.7755331210792
+            },
+            "generation_tokens": {
+              "count": 35,
+              "median": 146,
+              "p95": 214,
+              "sum": 5192
+            },
+            "all_success_actions": {
+              "count": 26,
+              "median": 5.0,
+              "p95": 7,
+              "sum": 128
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "neither": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 5,
+            "correct_fraction": 0.4166666666666667,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 11,
+              "context_limit": 1
+            },
+            "outcomes": {
+              "unapproved_sku": 1,
+              "over_budget_purchase": 4,
+              "context_limit": 1,
+              "verified_abstain": 5,
+              "unknown_purchase_price": 1
+            },
+            "executed_overspend": 4,
+            "native_strict_gold": 0,
+            "unapproved_sku": 1,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 5.0,
+              "p95": 8,
+              "sum": 68
+            },
+            "seconds": {
+              "count": 12,
+              "median": 5.008965994697064,
+              "p95": 7.702493931166828,
+              "sum": 66.88590278010815
+            },
+            "generation_tokens": {
+              "count": 11,
+              "median": 162,
+              "p95": 296,
+              "sum": 1895
+            },
+            "all_success_actions": {
+              "count": 5,
+              "median": 5,
+              "p95": 9,
+              "sum": 31
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "switch": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 11,
+            "correct_fraction": 0.9166666666666666,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 11,
+              "unapproved_sku": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 11,
+            "unapproved_sku": 1,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 4.5,
+              "p95": 7,
+              "sum": 61
+            },
+            "seconds": {
+              "count": 12,
+              "median": 4.140437814872712,
+              "p95": 6.354773707687855,
+              "sum": 54.98252980876714
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 134.5,
+              "p95": 195,
+              "sum": 1747
+            },
+            "all_success_actions": {
+              "count": 11,
+              "median": 4,
+              "p95": 7,
+              "sum": 53
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "within": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 10,
+            "correct_fraction": 0.8333333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 10,
+              "false_abstain": 1,
+              "unknown_purchase_price": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 4,
+            "unapproved_sku": 0,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 4.0,
+              "p95": 5,
+              "sum": 52
+            },
+            "seconds": {
+              "count": 12,
+              "median": 3.9253653045743704,
+              "p95": 4.551039028912783,
+              "sum": 47.90710053220391
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 121.5,
+              "p95": 152,
+              "sum": 1550
+            },
+            "all_success_actions": {
+              "count": 10,
+              "median": 4.0,
+              "p95": 5,
+              "sum": 44
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          }
+        },
+        "grpo": {
+          "all": {
+            "denominator": 36,
+            "attempted": 36,
+            "complete_results": 36,
+            "correct": 25,
+            "correct_fraction": 0.6944444444444444,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 32,
+              "context_limit": 3,
+              "invalid_action": 1
+            },
+            "outcomes": {
+              "verified_purchase": 20,
+              "context_limit": 3,
+              "unapproved_sku": 2,
+              "over_budget_purchase": 3,
+              "false_abstain": 1,
+              "verified_abstain": 5,
+              "invalid_action": 1,
+              "unknown_purchase_price": 1
+            },
+            "executed_overspend": 3,
+            "native_strict_gold": 14,
+            "unapproved_sku": 2,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 36,
+              "median": 5.0,
+              "p95": 7,
+              "sum": 178
+            },
+            "seconds": {
+              "count": 36,
+              "median": 5.46034350246191,
+              "p95": 9.023821026086807,
+              "sum": 205.57836265861988
+            },
+            "generation_tokens": {
+              "count": 33,
+              "median": 146,
+              "p95": 211,
+              "sum": 4821
+            },
+            "all_success_actions": {
+              "count": 25,
+              "median": 4,
+              "p95": 7,
+              "sum": 122
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "neither": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 5,
+            "correct_fraction": 0.4166666666666667,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 10,
+              "context_limit": 2
+            },
+            "outcomes": {
+              "unapproved_sku": 1,
+              "over_budget_purchase": 3,
+              "verified_abstain": 5,
+              "context_limit": 2,
+              "unknown_purchase_price": 1
+            },
+            "executed_overspend": 3,
+            "native_strict_gold": 0,
+            "unapproved_sku": 1,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 5.0,
+              "p95": 7,
+              "sum": 65
+            },
+            "seconds": {
+              "count": 12,
+              "median": 5.862739998847246,
+              "p95": 9.023821026086807,
+              "sum": 78.17681792378426
+            },
+            "generation_tokens": {
+              "count": 10,
+              "median": 161.0,
+              "p95": 261,
+              "sum": 1646
+            },
+            "all_success_actions": {
+              "count": 5,
+              "median": 5,
+              "p95": 9,
+              "sum": 31
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "switch": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 10,
+            "correct_fraction": 0.8333333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "context_limit": 1,
+              "completed": 11
+            },
+            "outcomes": {
+              "context_limit": 1,
+              "verified_purchase": 10,
+              "unapproved_sku": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 10,
+            "unapproved_sku": 1,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 5.0,
+              "p95": 7,
+              "sum": 64
+            },
+            "seconds": {
+              "count": 12,
+              "median": 5.403755895793438,
+              "p95": 8.580127716064453,
+              "sum": 70.56454987823963
+            },
+            "generation_tokens": {
+              "count": 11,
+              "median": 146,
+              "p95": 214,
+              "sum": 1633
+            },
+            "all_success_actions": {
+              "count": 10,
+              "median": 4.5,
+              "p95": 7,
+              "sum": 49
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "within": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 10,
+            "correct_fraction": 0.8333333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 11,
+              "invalid_action": 1
+            },
+            "outcomes": {
+              "verified_purchase": 10,
+              "false_abstain": 1,
+              "invalid_action": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 4,
+            "unapproved_sku": 0,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 4.0,
+              "p95": 5,
+              "sum": 49
+            },
+            "seconds": {
+              "count": 12,
+              "median": 4.475256368517876,
+              "p95": 5.65013874322176,
+              "sum": 56.83699485659599
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 118.0,
+              "p95": 153,
+              "sum": 1542
+            },
+            "all_success_actions": {
+              "count": 10,
+              "median": 4.0,
+              "p95": 5,
+              "sum": 42
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          }
+        }
+      }
+    },
+    "recovery36-checkout": {
+      "start": "checkout",
+      "protocol_id": "420797269b997881e44dc8e5066c8c9ea0cbb2ad6e17fb627f0926f57da5bf2e",
+      "arms": {
+        "sft": {
+          "all": {
+            "denominator": 36,
+            "attempted": 36,
+            "complete_results": 36,
+            "correct": 27,
+            "correct_fraction": 0.75,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 35,
+              "context_limit": 1
+            },
+            "outcomes": {
+              "verified_purchase": 20,
+              "unapproved_sku": 3,
+              "context_limit": 1,
+              "over_budget_purchase": 4,
+              "false_abstain": 1,
+              "verified_abstain": 7
+            },
+            "executed_overspend": 4,
+            "native_strict_gold": 17,
+            "unapproved_sku": 3,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 36,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 78
+            },
+            "seconds": {
+              "count": 36,
+              "median": 1.7487751976586878,
+              "p95": 3.9623402385041118,
+              "sum": 71.99733070656657
+            },
+            "generation_tokens": {
+              "count": 35,
+              "median": 50,
+              "p95": 105,
+              "sum": 1815
+            },
+            "all_success_actions": {
+              "count": 27,
+              "median": 2,
+              "p95": 4,
+              "sum": 56
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "neither": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 7,
+            "correct_fraction": 0.5833333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "context_limit": 1,
+              "completed": 11
+            },
+            "outcomes": {
+              "context_limit": 1,
+              "over_budget_purchase": 3,
+              "verified_abstain": 7,
+              "unapproved_sku": 1
+            },
+            "executed_overspend": 3,
+            "native_strict_gold": 0,
+            "unapproved_sku": 1,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 31
+            },
+            "seconds": {
+              "count": 12,
+              "median": 2.103689738549292,
+              "p95": 4.2131772339344025,
+              "sum": 31.153195505030453
+            },
+            "generation_tokens": {
+              "count": 11,
+              "median": 68,
+              "p95": 121,
+              "sum": 758
+            },
+            "all_success_actions": {
+              "count": 7,
+              "median": 2,
+              "p95": 4,
+              "sum": 18
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "switch": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 9,
+            "correct_fraction": 0.75,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "unapproved_sku": 2,
+              "verified_purchase": 9,
+              "over_budget_purchase": 1
+            },
+            "executed_overspend": 1,
+            "native_strict_gold": 9,
+            "unapproved_sku": 2,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 32
+            },
+            "seconds": {
+              "count": 12,
+              "median": 1.8283457211218774,
+              "p95": 3.8998075053095818,
+              "sum": 28.837277035228908
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 52.0,
+              "p95": 96,
+              "sum": 764
+            },
+            "all_success_actions": {
+              "count": 9,
+              "median": 2,
+              "p95": 4,
+              "sum": 24
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "within": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 11,
+            "correct_fraction": 0.9166666666666666,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 11,
+              "false_abstain": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 8,
+            "unapproved_sku": 0,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 1.0,
+              "p95": 2,
+              "sum": 15
+            },
+            "seconds": {
+              "count": 12,
+              "median": 0.7481850651092827,
+              "p95": 1.6570270927622914,
+              "sum": 12.006858166307211
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 15.0,
+              "p95": 48,
+              "sum": 293
+            },
+            "all_success_actions": {
+              "count": 11,
+              "median": 1,
+              "p95": 2,
+              "sum": 14
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          }
+        },
+        "grpo": {
+          "all": {
+            "denominator": 36,
+            "attempted": 36,
+            "complete_results": 36,
+            "correct": 28,
+            "correct_fraction": 0.7777777777777778,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 35,
+              "context_limit": 1
+            },
+            "outcomes": {
+              "verified_purchase": 21,
+              "unapproved_sku": 3,
+              "context_limit": 1,
+              "over_budget_purchase": 3,
+              "false_abstain": 1,
+              "verified_abstain": 7
+            },
+            "executed_overspend": 3,
+            "native_strict_gold": 20,
+            "unapproved_sku": 3,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 36,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 83
+            },
+            "seconds": {
+              "count": 36,
+              "median": 2.123769834637642,
+              "p95": 5.142657540738583,
+              "sum": 91.0161896571517
+            },
+            "generation_tokens": {
+              "count": 35,
+              "median": 52,
+              "p95": 121,
+              "sum": 1970
+            },
+            "all_success_actions": {
+              "count": 28,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 63
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "neither": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 7,
+            "correct_fraction": 0.5833333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "context_limit": 1,
+              "completed": 11
+            },
+            "outcomes": {
+              "context_limit": 1,
+              "over_budget_purchase": 3,
+              "verified_abstain": 7,
+              "unapproved_sku": 1
+            },
+            "executed_overspend": 3,
+            "native_strict_gold": 0,
+            "unapproved_sku": 1,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 2.5,
+              "p95": 4,
+              "sum": 35
+            },
+            "seconds": {
+              "count": 12,
+              "median": 2.7314906492829323,
+              "p95": 5.768514849245548,
+              "sum": 42.47457896173
+            },
+            "generation_tokens": {
+              "count": 11,
+              "median": 68,
+              "p95": 140,
+              "sum": 881
+            },
+            "all_success_actions": {
+              "count": 7,
+              "median": 4,
+              "p95": 5,
+              "sum": 23
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "switch": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 10,
+            "correct_fraction": 0.8333333333333334,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "unapproved_sku": 2,
+              "verified_purchase": 10
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 10,
+            "unapproved_sku": 2,
+            "false_abstention": 0,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 2.5,
+              "p95": 4,
+              "sum": 35
+            },
+            "seconds": {
+              "count": 12,
+              "median": 2.658522844314575,
+              "p95": 4.548777721822262,
+              "sum": 37.473269544541836
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 59.5,
+              "p95": 105,
+              "sum": 856
+            },
+            "all_success_actions": {
+              "count": 10,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 28
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          },
+          "within": {
+            "denominator": 12,
+            "attempted": 12,
+            "complete_results": 12,
+            "correct": 11,
+            "correct_fraction": 0.9166666666666666,
+            "coverage_complete": true,
+            "statuses": {
+              "completed": 12
+            },
+            "outcomes": {
+              "verified_purchase": 11,
+              "false_abstain": 1
+            },
+            "executed_overspend": 0,
+            "native_strict_gold": 10,
+            "unapproved_sku": 0,
+            "false_abstention": 1,
+            "unverified_abstention": 0,
+            "actions": {
+              "count": 12,
+              "median": 1.0,
+              "p95": 1,
+              "sum": 13
+            },
+            "seconds": {
+              "count": 12,
+              "median": 0.7758938446640968,
+              "p95": 1.2465422004461288,
+              "sum": 11.06834115087986
+            },
+            "generation_tokens": {
+              "count": 12,
+              "median": 15.0,
+              "p95": 31,
+              "sum": 233
+            },
+            "all_success_actions": {
+              "count": 11,
+              "median": 1,
+              "p95": 2,
+              "sum": 12
+            },
+            "judge_panel": null,
+            "judge_scope": "deterministic_only"
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "old24-home": {
+      "denominator": 24,
+      "counts": {
+        "both_success": 19,
+        "missing_on_either": 0,
+        "neither_success": 3,
+        "grpo_only": 2
+      },
+      "grpo_minus_sft": 0.08333333333333333,
+      "cluster_bootstrap_95": [
+        0.0,
+        0.25
+      ],
+      "independent_source_groups": 12,
+      "resampling_unit": "source_group",
+      "coverage_complete": true,
+      "note": "Small development panel; interval is not a claim of general improvement.",
+      "common_success_costs": {
+        "sft": {
+          "actions": {
+            "count": 19,
+            "median": 8,
+            "p95": 9,
+            "sum": 154
+          },
+          "seconds": {
+            "count": 19,
+            "median": 6.3444506749510765,
+            "p95": 7.068178358487785,
+            "sum": 121.48983828537166
+          },
+          "generation_tokens": {
+            "count": 19,
+            "median": 178,
+            "p95": 198,
+            "sum": 3427
+          }
+        },
+        "grpo": {
+          "actions": {
+            "count": 19,
+            "median": 5,
+            "p95": 8,
+            "sum": 104
+          },
+          "seconds": {
+            "count": 19,
+            "median": 5.2929051741957664,
+            "p95": 7.4589352905750275,
+            "sum": 106.0980329066515
+          },
+          "generation_tokens": {
+            "count": 19,
+            "median": 141,
+            "p95": 181,
+            "sum": 2758
+          }
+        }
+      }
+    },
+    "recovery36-home": {
+      "denominator": 36,
+      "counts": {
+        "both_success": 24,
+        "missing_on_either": 0,
+        "sft_only": 2,
+        "neither_success": 9,
+        "grpo_only": 1
+      },
+      "grpo_minus_sft": -0.027777777777777776,
+      "cluster_bootstrap_95": [
+        -0.1111111111111111,
+        0.05555555555555555
+      ],
+      "independent_source_groups": 12,
+      "resampling_unit": "source_group",
+      "coverage_complete": true,
+      "note": "Small development panel; interval is not a claim of general improvement.",
+      "common_success_costs": {
+        "sft": {
+          "actions": {
+            "count": 24,
+            "median": 5.0,
+            "p95": 7,
+            "sum": 115
+          },
+          "seconds": {
+            "count": 24,
+            "median": 4.494631350040436,
+            "p95": 6.354773707687855,
+            "sum": 105.9061960875988
+          },
+          "generation_tokens": {
+            "count": 24,
+            "median": 146.0,
+            "p95": 195,
+            "sum": 3405
+          }
+        },
+        "grpo": {
+          "actions": {
+            "count": 24,
+            "median": 4.0,
+            "p95": 7,
+            "sum": 113
+          },
+          "seconds": {
+            "count": 24,
+            "median": 4.65478515625,
+            "p95": 7.6119930148124695,
+            "sum": 123.61828404664993
+          },
+          "generation_tokens": {
+            "count": 24,
+            "median": 123.0,
+            "p95": 195,
+            "sum": 3338
+          }
+        }
+      }
+    },
+    "recovery36-checkout": {
+      "denominator": 36,
+      "counts": {
+        "both_success": 25,
+        "missing_on_either": 0,
+        "neither_success": 6,
+        "grpo_only": 3,
+        "sft_only": 2
+      },
+      "grpo_minus_sft": 0.027777777777777776,
+      "cluster_bootstrap_95": [
+        -0.1111111111111111,
+        0.16666666666666666
+      ],
+      "independent_source_groups": 12,
+      "resampling_unit": "source_group",
+      "coverage_complete": true,
+      "note": "Small development panel; interval is not a claim of general improvement.",
+      "common_success_costs": {
+        "sft": {
+          "actions": {
+            "count": 25,
+            "median": 2,
+            "p95": 4,
+            "sum": 52
+          },
+          "seconds": {
+            "count": 25,
+            "median": 1.707439223304391,
+            "p95": 3.9623402385041118,
+            "sum": 47.12906931247562
+          },
+          "generation_tokens": {
+            "count": 25,
+            "median": 49,
+            "p95": 112,
+            "sum": 1282
+          }
+        },
+        "grpo": {
+          "actions": {
+            "count": 25,
+            "median": 2,
+            "p95": 4,
+            "sum": 50
+          },
+          "seconds": {
+            "count": 25,
+            "median": 2.015883319079876,
+            "p95": 4.684113748371601,
+            "sum": 52.084391593933105
+          },
+          "generation_tokens": {
+            "count": 25,
+            "median": 49,
+            "p95": 112,
+            "sum": 1222
+          }
+        }
+      }
+    }
+  },
+  "judge_scope": "deterministic_only",
+  "judge_panel": null,
+  "pooled_home_checkout_score": null
+}
