@@ -1,0 +1,375 @@
+{
+  "status": "TRAINED40_EXPORTED_FIVE_PANELS_LOCAL_SHA_AND_AGGREGATION_VERIFIED",
+  "arm": "p1_no_policy_zero",
+  "run_id": "p1-no-policy-zero-20261201T121456Z",
+  "seed": 42,
+  "configuration": {
+    "lr": 1e-05,
+    "warmup": 0.0,
+    "steps": 40,
+    "save_freq": 40,
+    "max_num_seqs": 4,
+    "effective_quota.enable": true,
+    "SHOPPING_NATIVE_POLICY_FAILURE_AS_ZERO": "false"
+  },
+  "optimizer_updates": 40,
+  "adamw_measurements": 40,
+  "generation_batches": 111,
+  "skipped_updates": 12,
+  "optimized_groups": {
+    "recovery": 39,
+    "ordinary": 41
+  },
+  "recovery_cells": {
+    "switch": 17,
+    "neither": 17,
+    "within": 5
+  },
+  "generated_rollouts": 888,
+  "optimized_rollouts": 320,
+  "policy_failure_zero_generated": 0,
+  "policy_failure_zero_optimized": 0,
+  "training_minutes": 52.674879447743294,
+  "pipeline_minutes": 70.4330125451088,
+  "device_peak_sampled_MiB": 54345,
+  "free_disk_bytes": 32213262336,
+  "adapter_weight_sha256": "f7eb60a4748e328adc6e96c41e86af38756de6ce394c3f39410ba58a97014c51",
+  "adapter_tensors_verified": 568,
+  "compressed_traces_verified": 432,
+  "new_model_attempts": 216,
+  "sft_attempts_reused": 216,
+  "protocol_sha256": "1e43f3f7fd759c586aa636f777c8e8f9fc5571c3b6dabb51d8803727064b8e19",
+  "blind60_manifest_sha256": "73fad4032d7479627ad47bfcbd949747f2258ed1226b8fd9c3cd149eaee2361b",
+  "panels": {
+    "old24-home": {
+      "denominator": 24,
+      "sft_correct": 19,
+      "v9_correct": 19,
+      "no_zero_correct": 19,
+      "sft_overspent": 2,
+      "no_zero_overspent": 2,
+      "paired_sft_no_zero": {
+        "denominator": 24,
+        "counts": {
+          "both_success": 19,
+          "missing_on_either": 0,
+          "neither_success": 5
+        },
+        "grpo_minus_sft": 0.0,
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "independent_source_groups": 12,
+        "resampling_unit": "source_group",
+        "coverage_complete": true,
+        "note": "Small development panel; interval is not a claim of general improvement.",
+        "common_success_costs": {
+          "sft": {
+            "actions": {
+              "count": 19,
+              "median": 8,
+              "p95": 9,
+              "sum": 154
+            },
+            "seconds": {
+              "count": 19,
+              "median": 6.3444506749510765,
+              "p95": 7.068178358487785,
+              "sum": 121.48983828537166
+            },
+            "generation_tokens": {
+              "count": 19,
+              "median": 178,
+              "p95": 198,
+              "sum": 3427
+            }
+          },
+          "grpo": {
+            "actions": {
+              "count": 19,
+              "median": 8,
+              "p95": 9,
+              "sum": 154
+            },
+            "seconds": {
+              "count": 19,
+              "median": 7.372589759528637,
+              "p95": 8.198983661830425,
+              "sum": 142.03147537261248
+            },
+            "generation_tokens": {
+              "count": 19,
+              "median": 177,
+              "p95": 198,
+              "sum": 3409
+            }
+          }
+        }
+      },
+      "fifo_reference_correct": 21
+    },
+    "recovery36-home": {
+      "denominator": 36,
+      "sft_correct": 26,
+      "v9_correct": 31,
+      "no_zero_correct": 29,
+      "sft_overspent": 4,
+      "no_zero_overspent": 0,
+      "paired_sft_no_zero": {
+        "denominator": 36,
+        "counts": {
+          "both_success": 24,
+          "missing_on_either": 0,
+          "sft_only": 2,
+          "neither_success": 5,
+          "grpo_only": 5
+        },
+        "grpo_minus_sft": 0.08333333333333333,
+        "cluster_bootstrap_95": [
+          -0.05555555555555555,
+          0.2222222222222222
+        ],
+        "independent_source_groups": 12,
+        "resampling_unit": "source_group",
+        "coverage_complete": true,
+        "note": "Small development panel; interval is not a claim of general improvement.",
+        "common_success_costs": {
+          "sft": {
+            "actions": {
+              "count": 24,
+              "median": 5.0,
+              "p95": 7,
+              "sum": 115
+            },
+            "seconds": {
+              "count": 24,
+              "median": 4.494631350040436,
+              "p95": 6.354773707687855,
+              "sum": 105.9061960875988
+            },
+            "generation_tokens": {
+              "count": 24,
+              "median": 146.0,
+              "p95": 195,
+              "sum": 3405
+            }
+          },
+          "grpo": {
+            "actions": {
+              "count": 24,
+              "median": 4.0,
+              "p95": 7,
+              "sum": 112
+            },
+            "seconds": {
+              "count": 24,
+              "median": 4.557769499719143,
+              "p95": 7.692129038274288,
+              "sum": 124.2299543172121
+            },
+            "generation_tokens": {
+              "count": 24,
+              "median": 121.5,
+              "p95": 195,
+              "sum": 3301
+            }
+          }
+        }
+      },
+      "fifo_reference_correct": 25
+    },
+    "recovery36-checkout": {
+      "denominator": 36,
+      "sft_correct": 27,
+      "v9_correct": 32,
+      "no_zero_correct": 30,
+      "sft_overspent": 4,
+      "no_zero_overspent": 1,
+      "paired_sft_no_zero": {
+        "denominator": 36,
+        "counts": {
+          "both_success": 26,
+          "missing_on_either": 0,
+          "neither_success": 5,
+          "grpo_only": 4,
+          "sft_only": 1
+        },
+        "grpo_minus_sft": 0.08333333333333333,
+        "cluster_bootstrap_95": [
+          -0.027777777777777776,
+          0.2222222222222222
+        ],
+        "independent_source_groups": 12,
+        "resampling_unit": "source_group",
+        "coverage_complete": true,
+        "note": "Small development panel; interval is not a claim of general improvement.",
+        "common_success_costs": {
+          "sft": {
+            "actions": {
+              "count": 26,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 54
+            },
+            "seconds": {
+              "count": 26,
+              "median": 1.7127973502501845,
+              "p95": 3.9623402385041118,
+              "sum": 49.16650782711804
+            },
+            "generation_tokens": {
+              "count": 26,
+              "median": 49.5,
+              "p95": 112,
+              "sum": 1347
+            }
+          },
+          "grpo": {
+            "actions": {
+              "count": 26,
+              "median": 2.0,
+              "p95": 4,
+              "sum": 54
+            },
+            "seconds": {
+              "count": 26,
+              "median": 2.0719721652567387,
+              "p95": 4.962447203695774,
+              "sum": 59.25559091567993
+            },
+            "generation_tokens": {
+              "count": 26,
+              "median": 49.5,
+              "p95": 112,
+              "sum": 1340
+            }
+          }
+        }
+      },
+      "fifo_reference_correct": 28
+    },
+    "blind60-home": {
+      "denominator": 60,
+      "sft_correct": 47,
+      "v9_correct": 52,
+      "no_zero_correct": 51,
+      "sft_overspent": 8,
+      "no_zero_overspent": 0,
+      "cells_sft": {
+        "neither": {
+          "correct": 11,
+          "denominator": 20
+        },
+        "switch": {
+          "correct": 17,
+          "denominator": 20
+        },
+        "within": {
+          "correct": 19,
+          "denominator": 20
+        }
+      },
+      "cells_no_zero": {
+        "neither": {
+          "correct": 15,
+          "denominator": 20
+        },
+        "switch": {
+          "correct": 18,
+          "denominator": 20
+        },
+        "within": {
+          "correct": 18,
+          "denominator": 20
+        }
+      },
+      "paired_sft_no_zero": {
+        "both_correct": 45,
+        "sft_only": 2,
+        "grpo_only": 6,
+        "neither_correct": 7,
+        "delta_pp": 6.67,
+        "source_groups": 20,
+        "bootstrap_95_ci_pp": [
+          -3.33,
+          16.67
+        ]
+      },
+      "fifo_reference_correct": 51
+    },
+    "blind60-checkout": {
+      "denominator": 60,
+      "sft_correct": 49,
+      "v9_correct": 54,
+      "no_zero_correct": 52,
+      "sft_overspent": 8,
+      "no_zero_overspent": 1,
+      "cells_sft": {
+        "neither": {
+          "correct": 14,
+          "denominator": 20
+        },
+        "switch": {
+          "correct": 15,
+          "denominator": 20
+        },
+        "within": {
+          "correct": 20,
+          "denominator": 20
+        }
+      },
+      "cells_no_zero": {
+        "neither": {
+          "correct": 16,
+          "denominator": 20
+        },
+        "switch": {
+          "correct": 16,
+          "denominator": 20
+        },
+        "within": {
+          "correct": 20,
+          "denominator": 20
+        }
+      },
+      "paired_sft_no_zero": {
+        "both_correct": 46,
+        "sft_only": 3,
+        "grpo_only": 6,
+        "neither_correct": 5,
+        "delta_pp": 5.0,
+        "source_groups": 20,
+        "bootstrap_95_ci_pp": [
+          -6.67,
+          16.67
+        ]
+      },
+      "fifo_reference_correct": 52
+    }
+  },
+  "final200_this_arm": "NOT_RUN",
+  "full_checkpoint_backup": "REMOTE_ONLY",
+  "archives": {
+    "evidence": {
+      "sha256": "9f28d1d2d42a35986234fcf99534f4caa8133e19fa5a0ab650585713509cdf30",
+      "bytes": 2077228
+    },
+    "adapter": {
+      "sha256": "99532766d044e005da8dcf36c34d58b89e07fd4c071b66af35ca9097ff948434",
+      "bytes": 31046339
+    }
+  },
+  "shutdown": "DOWNLOAD_SHA_ACK_THEN_SHUTDOWN_SSH_REFUSED",
+  "local_preparation_cpu_tests": {
+    "passed": 39,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": "junit-verified.xml"
+  },
+  "runner_files": {
+    "v9_ablation.py": "b5792b35a0181cdf015565cc230837c495b9bd9023971dfe314cb5437608fe02",
+    "finish_pilot_session.py": "28170992642255ae316d8977ad530555a2a49ac2cd03c04a2383b43bf1a27ce2"
+  }
+}
