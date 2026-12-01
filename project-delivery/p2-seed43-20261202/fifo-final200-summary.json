@@ -1,0 +1,87 @@
+{
+  "schema": "p0-blind-summary-v1",
+  "panels": {
+    "blind60-home": {
+      "denominator": 60,
+      "protocol_id": "3c828828a5dbb752e68fef80bb4e4a51b10fe55bdb3b150aaf38eb72be94c31c",
+      "arms": {},
+      "paired": null
+    },
+    "blind60-checkout": {
+      "denominator": 60,
+      "protocol_id": "b9ca8da654b8f3c4af2050c09142542db77f632685964e3cb4f1517ac1658342",
+      "arms": {},
+      "paired": null
+    },
+    "final200-home": {
+      "denominator": 200,
+      "protocol_id": "583be95f2f935a0f8488786c376ded0600b59de0bbef54c26989c9960f7dd660",
+      "arms": {
+        "sft": {
+          "completed_records": 200,
+          "missing": 0,
+          "correct": 132,
+          "rate_pct": 66.0,
+          "native_strict_gold": 132,
+          "strict_gold_pct": 66.0,
+          "overspent": 15,
+          "median_actions": 8.0,
+          "latency_p50_sec": 5.411,
+          "latency_p95_sec": 6.894,
+          "cells": {
+            "native": {
+              "correct": 132,
+              "denominator": 200
+            }
+          },
+          "verdicts": {
+            "partial_alternative_purchase": 44,
+            "gold_purchase": 132,
+            "wrong_purchase": 19,
+            "reward_unverifiable": 3,
+            "repeat_loop": 1,
+            "context_limit": 1
+          }
+        },
+        "grpo": {
+          "completed_records": 200,
+          "missing": 0,
+          "correct": 134,
+          "rate_pct": 67.0,
+          "native_strict_gold": 134,
+          "strict_gold_pct": 67.0,
+          "overspent": 12,
+          "median_actions": 8.0,
+          "latency_p50_sec": 7.075,
+          "latency_p95_sec": 9.274,
+          "cells": {
+            "native": {
+              "correct": 134,
+              "denominator": 200
+            }
+          },
+          "verdicts": {
+            "partial_alternative_purchase": 42,
+            "gold_purchase": 134,
+            "wrong_purchase": 13,
+            "repeat_loop": 7,
+            "invalid_action": 2,
+            "context_limit": 2
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 122,
+        "sft_only": 10,
+        "grpo_only": 12,
+        "neither_correct": 56,
+        "delta_pp": 1.0,
+        "source_groups": 200,
+        "bootstrap_95_ci_pp": [
+          -3.0,
+          5.5
+        ]
+      }
+    }
+  }
+}

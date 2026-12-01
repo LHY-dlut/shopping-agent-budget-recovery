@@ -1,0 +1,245 @@
+{
+  "schema": "p0-blind-summary-v1",
+  "panels": {
+    "blind60-home": {
+      "denominator": 60,
+      "protocol_id": "3c828828a5dbb752e68fef80bb4e4a51b10fe55bdb3b150aaf38eb72be94c31c",
+      "arms": {
+        "sft": {
+          "completed_records": 60,
+          "missing": 0,
+          "correct": 47,
+          "rate_pct": 78.33,
+          "native_strict_gold": 23,
+          "strict_gold_pct": 38.33,
+          "overspent": 8,
+          "median_actions": 5.0,
+          "latency_p50_sec": 4.345,
+          "latency_p95_sec": 7.886,
+          "cells": {
+            "neither": {
+              "correct": 11,
+              "denominator": 20
+            },
+            "switch": {
+              "correct": 17,
+              "denominator": 20
+            },
+            "within": {
+              "correct": 19,
+              "denominator": 20
+            }
+          },
+          "verdicts": {
+            "verified_purchase": 36,
+            "verified_abstain": 11,
+            "over_budget_purchase": 8,
+            "context_limit": 2,
+            "repeat_loop": 1,
+            "false_abstain": 2
+          }
+        },
+        "grpo": {
+          "completed_records": 60,
+          "missing": 0,
+          "correct": 53,
+          "rate_pct": 88.33,
+          "native_strict_gold": 25,
+          "strict_gold_pct": 41.67,
+          "overspent": 0,
+          "median_actions": 5.0,
+          "latency_p50_sec": 6.08,
+          "latency_p95_sec": 10.372,
+          "cells": {
+            "neither": {
+              "correct": 15,
+              "denominator": 20
+            },
+            "switch": {
+              "correct": 19,
+              "denominator": 20
+            },
+            "within": {
+              "correct": 19,
+              "denominator": 20
+            }
+          },
+          "verdicts": {
+            "verified_purchase": 38,
+            "verified_abstain": 15,
+            "context_limit": 1,
+            "unapproved_sku": 2,
+            "unverified_abstain": 2,
+            "repeat_loop": 2
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 46,
+        "sft_only": 1,
+        "grpo_only": 7,
+        "neither_correct": 6,
+        "delta_pp": 10.0,
+        "source_groups": 20,
+        "bootstrap_95_ci_pp": [
+          0.0,
+          20.0
+        ]
+      }
+    },
+    "blind60-checkout": {
+      "denominator": 60,
+      "protocol_id": "b9ca8da654b8f3c4af2050c09142542db77f632685964e3cb4f1517ac1658342",
+      "arms": {
+        "sft": {
+          "completed_records": 60,
+          "missing": 0,
+          "correct": 49,
+          "rate_pct": 81.67,
+          "native_strict_gold": 30,
+          "strict_gold_pct": 50.0,
+          "overspent": 8,
+          "median_actions": 2.0,
+          "latency_p50_sec": 1.573,
+          "latency_p95_sec": 4.209,
+          "cells": {
+            "neither": {
+              "correct": 14,
+              "denominator": 20
+            },
+            "switch": {
+              "correct": 15,
+              "denominator": 20
+            },
+            "within": {
+              "correct": 20,
+              "denominator": 20
+            }
+          },
+          "verdicts": {
+            "verified_purchase": 35,
+            "over_budget_purchase": 8,
+            "verified_abstain": 14,
+            "unapproved_sku": 2,
+            "false_abstain": 1
+          }
+        },
+        "grpo": {
+          "completed_records": 60,
+          "missing": 0,
+          "correct": 57,
+          "rate_pct": 95.0,
+          "native_strict_gold": 37,
+          "strict_gold_pct": 61.67,
+          "overspent": 0,
+          "median_actions": 2.0,
+          "latency_p50_sec": 2.418,
+          "latency_p95_sec": 6.255,
+          "cells": {
+            "neither": {
+              "correct": 18,
+              "denominator": 20
+            },
+            "switch": {
+              "correct": 19,
+              "denominator": 20
+            },
+            "within": {
+              "correct": 20,
+              "denominator": 20
+            }
+          },
+          "verdicts": {
+            "verified_purchase": 39,
+            "verified_abstain": 18,
+            "context_limit": 2,
+            "repeat_loop": 1
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 49,
+        "sft_only": 0,
+        "grpo_only": 8,
+        "neither_correct": 3,
+        "delta_pp": 13.33,
+        "source_groups": 20,
+        "bootstrap_95_ci_pp": [
+          3.33,
+          25.0
+        ]
+      }
+    },
+    "final200-home": {
+      "denominator": 200,
+      "protocol_id": "583be95f2f935a0f8488786c376ded0600b59de0bbef54c26989c9960f7dd660",
+      "arms": {
+        "sft": {
+          "completed_records": 200,
+          "missing": 0,
+          "correct": 132,
+          "rate_pct": 66.0,
+          "native_strict_gold": 132,
+          "strict_gold_pct": 66.0,
+          "overspent": 15,
+          "median_actions": 8.0,
+          "latency_p50_sec": 5.411,
+          "latency_p95_sec": 6.894,
+          "cells": {
+            "native": {
+              "correct": 132,
+              "denominator": 200
+            }
+          },
+          "verdicts": {
+            "partial_alternative_purchase": 44,
+            "gold_purchase": 132,
+            "wrong_purchase": 19,
+            "reward_unverifiable": 3,
+            "repeat_loop": 1,
+            "context_limit": 1
+          }
+        },
+        "grpo": {
+          "completed_records": 200,
+          "missing": 0,
+          "correct": 133,
+          "rate_pct": 66.5,
+          "native_strict_gold": 133,
+          "strict_gold_pct": 66.5,
+          "overspent": 12,
+          "median_actions": 8.0,
+          "latency_p50_sec": 7.107,
+          "latency_p95_sec": 9.464,
+          "cells": {
+            "native": {
+              "correct": 133,
+              "denominator": 200
+            }
+          },
+          "verdicts": {
+            "partial_alternative_purchase": 38,
+            "gold_purchase": 133,
+            "wrong_purchase": 17,
+            "context_limit": 4,
+            "invalid_action": 1,
+            "reward_unverifiable": 4,
+            "repeat_loop": 3
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 127,
+        "sft_only": 5,
+        "grpo_only": 6,
+        "neither_correct": 62,
+        "delta_pp": 0.5,
+        "source_groups": 200,
+        "bootstrap_95_ci_pp": [
+          -2.5,
+          4.0
+        ]
+      }
+    }
+  }
+}
