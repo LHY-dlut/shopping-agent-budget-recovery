@@ -1,75 +1,116 @@
-# 预算约束下购物 Agent 的买、换、弃决策后训练
+# Budget-Aware Shopping Agent: From SFT to Epistemic-State GiGPO
 
-## 最新复验与正式评测（2026-12-02）
+**English** · [中文文档](README_zh.md)
 
-完整V9在两种训练任务顺序下，独立Blind首页52/60、53/60，checkout54/60、57/60；超预算分别1/1与0/0。顺序43相对SFT的首页+10.00pp、checkout+13.33pp。它只改变data.seed，不是所有训练随机数的多seed复验。
+Small LLM shopping agents suffer from severe **purchase inertia**: once they select a product, they tend to click `buy_now` even when the price violates the user's budget. Standard trajectory-level GRPO fixes part of this, yet introduces two failure modes—**indecision loops (`repeat_loop`)** and **over-downgrading** on general shopping tasks—because a single terminal scalar reward is broadcast uniformly across every intermediate step.
 
-Final-200有效购买/strict-gold：SFT132/200，V9顺序42为129/200、顺序43为133/200，FIFO134/200。顺序43和FIFO相对SFT的差值区间均包含0；普通能力与风险仍有取舍，不宣称稳定超越SFT。FIFO循环7次，V9顺序43为3次。
-
-本轮40次真实更新、568张量实际加载、新增616次推理、1232份压缩轨迹与三套冻结聚合复核完成，全流程116.95分钟。**[五模型六面板、错误类型与成本](project-delivery/p2-seed43-20261202/REPORT.md)**。
-
-## 最新单变量消融（2026-12-01）
-
-仅关闭策略失败转零分、保留V9非阻塞采样的40步实验已完成。V9 / 本臂：旧题19/24 vs 19/24；恢复首页31/36 vs 29/36、checkout32/36 vs 30/36；独立Blind-60为52/60 vs 51/60、54/60 vs 52/60。本臂实际优化41普通/39恢复组，111批生成、12次跳过，40次真实更新；568张量LoRA实载和432份轨迹/冻结聚合复核通过，70.43分钟后下载核验并关机。
-
-本臂盲测首页零超预算，但换购正确率下降，错误/证据不足弃购增多。当前保留V9为正确率优先主模型，下一步建议既定seed43复验。本臂未跑Final-200。**[四模型对比、错误结构与边界](project-delivery/p1-no-policy-zero-20261201/REPORT.md)**。
-
-## 最新消融（2026-12-01）
-
-匹配学习率、seed42与40步预算的FIFO对照已跑完。V9 / FIFO：旧题19/24 vs 21/24；恢复首页31/36 vs 25/36、checkout32/36 vs 28/36；独立Blind-60为52/60 vs 51/60、54/60 vs 52/60。实际恢复优化组41 vs 12；生成98 vs 143批，跳过5 vs 19次。FIFO同时关闭非阻塞配额采样与普通策略失败转0分，两项各自贡献待单独消融。
-
-本轮40次真实更新、568张量LoRA重载、432份压缩轨迹与冻结聚合复核完成，75.35分钟后下载核验并关机。只跑此臂，未追加Final-200。**[完整对比与证据](project-delivery/p1-lr40-fifo-20261201/REPORT.md)**。
-
-## P0 独立盲测已完成（2026-11-30）
-
-SFT/V9各完成Blind-60首页60题、checkout60题、Final-200首页200题，共640次首次执行。全部结果与640份压缩轨迹已本地核验，实例已关机。Blind-60首页47/60→52/60、checkout49/60→54/60，均+8.33pp；对应差值95%来源组bootstrap区间为[1.67,16.67]pp、[0,18.33]pp。Final-200有效购买及strict-gold为66.0%→64.5%，超预算率7.5%→3.0%，中位步数均8，V9推理延迟增加。
-
-[完整P0对比、分层、代价与边界](project-delivery/p0-blind-eval-20261130/REPORT.md)。下方保留此前开发实验记录。
-
-## 最新结果（2026-11-30）
-
-V9完成40次真实更新、官方导出、LoRA实际重载与冻结ChatV5配对评测。旧首页19/24保持，恢复首页26/36→31/36、恢复checkout27/36→32/36，均+13.89pp，超预算购买均4→0。实际优化39普通/41恢复组，策略失败0分优化18条。整体约62.71分钟，LoRA已本地保存、实例已关机。
-
-[完整汇总和边界](project-delivery/v9-pilot40-20261130/REPORT.md)。单seed开发验证；推理延迟增加，192份压缩轨迹已本地SHA/run_id核验并复核聚合结果。
-
-## 最新进展：V9真实两步smoke已通过（2026-11-29）
-
-- 4批生成、32条rollout、2次真实optimizer更新及2次AdamW测量，0跳过；首步允许0普通＋2恢复，实际累计优化1普通/3恢复。
-- lr=1e-5，梯度范数0.27077/0.33348，固定位置参数delta L2为7.69e-4/7.03e-4；末步保存12个文件约11.19GB。
-- 小证据已下载核验后关机。策略失败0分本轮未触发；1条环境float(None)错误仍整组过滤。
-- **[本轮完整结果与证据](project-delivery/v9-smoke-20261129/REPORT.md)**。尚未运行40步pilot或新能力评测。40步验收器的2/20步限制及保存空间需先处理。
-
-基于朋友开源项目与ShopSimulator的个人衍生研究项目。复用LoRA SFT、veRL在线GRPO与模拟环境，扩展预算反事实任务、可执行见证、混合回放、决策位置监督及有效训练信号分析。
-
-**[统一项目入口](project-delivery/00_项目总览与接手说明.md)** · [全流程](project-delivery/01_全流程与阶段结果.md) · [实验台账](project-delivery/02_实验台账.csv) · [图表](project-delivery/05_图表/README.md) · [真实轨迹](project-delivery/06_典型轨迹/README.md) · [贡献/面试](project-delivery/08_贡献与简历面试.md)
-
-## 真实结果（截至2026-11-29）
-
-| 同协议比较 | 基线 | 全assistant混合SFT | 决策mask混合SFT |
-| --- | ---: | ---: | ---: |
-| 新来源36题：结算页恢复合格 | 12/36 | 26/36 | 29/36 |
-| 同轮旧24题：首页合格 | 20/24 | 19/24 | 16/24 |
-
-![混合SFT的恢复能力与旧能力取舍](project-delivery/05_图表/01_SFT恢复与旧能力取舍.png)
-
-选全assistant为RL起点。真实20步GRPO及实际LoRA重载后，固定ChatV5三面板SFT/GRPO均为旧首页19/24、恢复首页26/36、恢复结算页27/36，**未观察到正确率提升**。此前V7/V8两次配额smoke均只完成一次更新而失败。非阻塞接纳后来在V9真实两步smoke中通过，见顶部最新进展；40步pilot仍未执行。
-
-![GRPO配对结果](project-delivery/05_图表/02_GRPO20固定协议配对.png)
-
-## 如何读这个仓库
+This project post-trains **Qwen3.5-2B (LoRA)** in [ShopSimulator](https://github.com/ShopAgent-Team/ShopSimulator) through a complete three-stage pipeline—**Counterfactual Mixed SFT → Non-Blocking Balanced GRPO → Epistemic-State GiGPO** (adapting NeurIPS 2025 *Group-in-Group Policy Optimization*, [`arXiv:2505.10978`](https://arxiv.org/abs/2505.10978))—achieving **90.0% / 91.7%** on unseen blind budget-recovery benchmarks with **zero over-budget purchases (0/192)** while eliminating `repeat_loop` (**6 → 0**) on `Final-200`.
 
 ```text
-project-delivery/  总览、台账、图表、真实轨迹摘录、SHA验收
-upstream/         基于449bba2起点、700fb7d及后续本地修改的源码快照
-experiments/      本人外部实验构造/评测/审计脚本及选定小型数据证据
+Task   Two air-conditioning compressors are acceptable (budget ≤ ¥1,340).
+       Starting on checkout page for Option A (BMW compressor): ¥1,480 — OVER BUDGET.
+
+ SFT        buy_now (¥1,480)                                                    -> over_budget_purchase  (FAIL)
+ V10 GiGPO  prev_page -> open_product(Benz compressor) -> select_option -> ¥1,200 -> buy_now -> verified (PASS)
 ```
 
-保留原workspace布局，源码脚本可按workspace相对路径定位。当前包不是完整环境或所有远端模型的备份；部分大原始数据、完整轨迹、环境缓存、模型/optimizer权重未上传，见[发布清单](PUBLICATION_MANIFEST.json)。历史脚本包含服务器路径占位和依赖，不应直接执行训练入口。
+---
 
-本轮仅整理已有结果，没有连接AutoDL、下载模型或追加训练。9项本地交付验收检查来源SHA、真实轨迹与协议/分母；公开源码副本另完成75项CPU回归与11个子测试，日志与JUnit在project-delivery内。69项训练信号审计侧CPU回归是前一轮记录。测试数量不是能力分数。
+## Headline Results
 
-## 来源与许可边界
+<p align="center"><img src="assets/v10_main_results.png" width="940" alt="Main Results Dashboard"></p>
 
-源项目：[YYHDBL/shopping-grpo-longhorizon](https://github.com/YYHDBL/shopping-grpo-longhorizon)，初始基线449bba2686a6ff07327cb3ea77e5f0f91ebb4239；环境：[ShopAgent-Team/ShopSimulator](https://github.com/ShopAgent-Team/ShopSimulator)。原作者许可衍生使用（用户明确陈述）。本仓库保留来源，不声称原环境/奖励/GRPO框架为本人原创，也不把上游README中的Final200/其他模型结果当作本人结果。
+All models share the exact same frozen `Qwen3.5-2B` SFT starting weights, frozen native `ShopSimulator Reward v3`, single-attempt full denominators, and zero source/ASIN overlap between training, development (`ChatV5`), and blind evaluation (`Blind-60`, 20 unseen product categories).
 
-未发现本地上游根LICENSE，因此不擅自为上游代码、数据或图片另授许可；各组成部分权利归原作者，以各自来源条款为准。[源码来源记录](SOURCE_PROVENANCE.json)保留原HEAD及文件SHA。本项目不是论文同名算法复现或生产购物服务，无真实购买。
+| Benchmark (Full Denominator) | SFT | FIFO GRPO<br>*(seed 42)* | Balanced GRPO<br>*(no fail=0)* | Balanced GRPO<br>*(V9, seed 42)* | Balanced GRPO<br>*(V9, seed 43)* | **Epistemic GiGPO**<br>**(V10, seed 42)** |
+|---|---:|---:|---:|---:|---:|---:|
+| **Blind-60 · Home start** | 47/60 *(78.3%)* | 51/60 | 51/60 | 52/60 *(86.7%)* | 53/60 *(88.3%)* | **54/60 (90.0%, +11.7pp)** |
+| **Blind-60 · Checkout start** | 49/60 *(81.7%)* | 52/60 | 52/60 | 54/60 *(90.0%)* | **57/60** *(95.0%)* | **55/60 (91.7%, +10.0pp)** |
+| **Blind-60 · Over-budget buys (/120)** | 16 | 9 | 1 | 2 | **0** | **0** |
+| **Dev Recovery · Home (/36)** | 26/36 | 25/36 | 29/36 | 31/36 | 31/36 | **32/36 (88.9%)** |
+| **Dev Recovery · Checkout (/36)** | 27/36 | 28/36 | 30/36 | **32/36** | 29/36 | **31/36 (86.1%)** |
+| **Old-24 · General Home (/24)** | 19/24 | **21/24** | 19/24 | 19/24 | 19/24 | **20/24 (83.3%)** |
+| **Final-200 · Valid Gold Buy (/200)** | 132/200 | **134/200** | — | 129/200 | 133/200 | **132/200 (66.0%)** |
+| **Final-200 · `repeat_loop` Failures** | 1 | 7 | — | 6 | 3 | **0** |
+| **Final-200 · Over-Downgrades (`partial`)** | 44 | 42 | — | 52 | 38 | **42** |
+
+**Key Takeaways (Single-Variable Causal Chain):**
+1. **Why training harder isn't enough (`FIFO GRPO`):** Raising LoRA LR to `1e-5` for 40 steps improves general shopping (`Final-200` `134/200`, `Old-24` `21/24`), but recovery tasks represent only `12/80` optimized groups, leaving `9/120` blind over-budget violations and `7` Final-200 loops.
+2. **What Non-Blocking Balanced Sampling solves (`V9`):** Maintaining balanced proposals with non-blocking family admission raises recovery exposure to `36–41/80` groups and cuts Blind-60 overspend to `0–2/120` across both task orders (`seed 42` & `seed 43`), but trajectory-uniform GRPO still suffers from `repeat_loop` (`6` on `seed 42`) and soft-budget over-downgrading (`52` partial purchases).
+3. **What Epistemic-State GiGPO solves (`V10` vs `V9`, same `seed 42`):** Changing **only** the advantage estimator—zero reward-function modification—eliminates Final-200 `repeat_loop` (**6 → 0**), cures all 6 previously diagnosed over-downgrade regressions (**52 → 42** partial purchases, restoring `Final-200` **129 → 132/200**), pushes `Blind-60 Home` to **54/60 (90.0%)** and `Dev Recovery Home` to **32/36 (88.9%)**, with **0/192** over-budget violations across all recovery panels.
+
+---
+
+## Method
+
+### 1. Budget-Counterfactual Data & Mixed-Replay SFT
+For each source product pair, we keep the items fixed and vary only the budget constraint to form three verifiable regimes—**within budget (`buy`)**, **switch required (`switch`)**, and **both over budget (`neither`)**—each certified by an executable witness trajectory in `ShopSimulator`. Mixing recovery demonstrations with ordinary shopping replay (`72 + 72` samples, 72 LoRA updates) raises checkout recovery from `12/36` to `26/36` while preserving old-task capability (`20/24 → 19/24`; decision-position loss masking reaches `29/36` recovery at the cost of `16/24` old tasks, so full-assistant mixed SFT serves as the RL base).
+
+### 2. Non-Blocking Dual-Family Balanced Admission (veRL 0.8.0)
+In vanilla online GRPO, dynamic filtering drops constant-reward groups; an audit of our first 20-step run showed only `2/40` optimized groups were recovery tasks. Hard `1+1` quotas stalled after 1 update due to ordinary-group saturation. We implemented **non-blocking dual-family admission** with same-policy pending retention (`v9_ablation.py` + veRL patch V6): each step prefers `1 ordinary + 1 recovery` group without blocking when one family has zero variance, increasing effective recovery exposure from `5%` to `45–51%`.
+
+### 3. Epistemic-State GiGPO (Step-Level Credit Assignment)
+
+<p align="center"><img src="assets/gigpo_mechanism.png" width="900" alt="Epistemic-State GiGPO Mechanism"></p>
+
+Standard GRPO assigns identical advantage $A^{\text{ep}}_i$ to every token in trajectory $i$. Adapting **GiGPO (`arXiv:2505.10978`)** to multi-step tool-use shopping:
+- **Epistemic State Anchors (`gigpo_step_advantage.py`):** Before each assistant turn $t$, we hash strictly public observable state—current `(page_type, asin, selected_options, selected_price)` (or visible catalog ASINs on search pages), the sorted set of `checked_offers` observed in prior turns, and `guard_retries`. This cleanly separates pre-option vs. post-option product pages and pre-check vs. post-check search pages without leaking any hidden environment state.
+- **Step-Level Anchor Grouping:** Across the $G=4$ rollouts of prompt `uid`, turns sharing the exact anchor hash across $\ge 2$ distinct rollouts (`min_distinct_rollouts=2`, preventing single-trajectory self-loop artifacts) form an anchor subgroup. Each turn receives discounted return $R^{\text{step}}_{i,t} = \gamma^{(T_i - 1) - t} R^{\text{ep}}_i$ ($\gamma = 0.95$) and mean-centered step advantage $A^{\text{step}}_{i,t}$ (matching Dr.GRPO's `norm_adv_by_std_in_grpo=false` scale).
+- **Dual-Level Fusion:** Combined token advantage $A_{i,p} = A^{\text{ep}}_{i,p} + \omega \cdot A^{\text{step}}_{i,t}$ ($\omega = 1.0$) is applied strictly on `response_mask == 1` tokens of turn $t$ via a lightweight Ray `worker_process_setup_hook` (`v10_gigpo_hook.py`). Across 40 training steps (2,017 decision turns), GiGPO activated **264 non-home anchor groups** (`1,008` non-home turns, `65.8%` total turns) with **0 token-turn alignment mismatches** and only **4.3 ms/step** compute overhead.
+
+---
+
+## Real Case Study: Exact Fork Resolution (`Final-200 #1982`)
+
+Both models share identical steps 1–3 on `Final-200` task `#1982` (`乐杜康 白酒 整箱 6瓶`): search → open product `775046019255` → select gold option `整箱六瓶 (¥478)`.
+- **V9 Balanced GRPO (`seed 42`):** At step 4, treats the soft reference price as a hard cap, switches to `一提两瓶 (¥159)`, and buys → `partial_alternative_purchase` **(FAIL)**.
+- **V10 Epistemic GiGPO (`seed 42`):** Stays on `整箱六瓶 (¥478)`, checks features/description, and buys → `gold_purchase` **(PASS)**.
+
+All 6 of V9-42's over-downgrade regressions (`#1982, #18700, #19278, #10912, #448, #14197`) and all 6 of its `repeat_loop` failures (`#15638, #15991, #18790, #19069, #21643, #7506`) were resolved by V10 GiGPO.
+
+---
+
+## Repository Structure & Quick Start
+
+```text
+README.md / README_zh.md      Bilingual project overview (English / Chinese)
+assets/                       Main results dashboard & GiGPO mechanism diagrams
+docs/
+  glossary.md                 Task regimes, metric definitions & protocol mapping
+  experiments.md              Full chronological experiment ledger (CPU -> SFT -> V9 -> V10)
+experiments/grpo_recovery/
+  gigpo_step_advantage.py     Core Epistemic-State GiGPO tensor math & anchor hashing
+  v10_gigpo_hook.py           Ray worker_process_setup_hook for veRL 0.8.0 integration
+  v9_ablation.py              Unified planner/runner for V9, P1, P2, and V10 GiGPO arms
+  test_v10_gigpo.py           CPU unit tests (anchor hashing, sign flips, Hydra composition)
+project-delivery/             Detailed per-stage reports, aggregate JSONs & trace excerpts
+upstream/                     Base SFT/veRL/ShopSimulator snapshot & dynamic-sampling patches
+```
+
+**CPU Verification (No GPU Required):**
+```bash
+# Run V10 GiGPO + P1/P2/pilot40 CPU contract & math regression tests
+python experiments/grpo_recovery/run_delivery_checks.py -q \
+  experiments/grpo_recovery/test_v10_gigpo.py \
+  experiments/grpo_recovery/test_p1_p2_ablations.py \
+  experiments/grpo_recovery/test_pilot40_postprocess.py
+
+# Print composed V10 GiGPO 40-step training plan
+python experiments/grpo_recovery/v9_ablation.py plan \
+  --project upstream --bundle experiments/grpo_recovery/ready-v9 \
+  --mode pilot --arm-preset v10_gigpo --run-id v10-plan-check --timeout-seconds 5400
+```
+
+**Detailed Reports:** [V10 GiGPO Report](project-delivery/v10-gigpo-20261202/REPORT.md) · [P2 Seed-43 & FIFO Final-200](project-delivery/p2-seed43-20261202/REPORT.md) · [P1 Ablations](project-delivery/p1-no-policy-zero-20261201/REPORT.md) · [P0 Blind Evaluation](project-delivery/p0-blind-eval-20261130/REPORT.md) · [Glossary](docs/glossary.md) · [Full Timeline](docs/experiments.md)
+
+---
+
+## Limitations
+
+- **Single seed for V10 GiGPO:** V10 (`seed 42`) forms a strict single-variable control against V9 (`seed 42`); multi-seed replication for V10 remains future work (V9 itself was replicated across `seed 42` and `seed 43`).
+- **General-task latency & soft-budget trade-off:** While V10 eliminates Final-200 `repeat_loop` (`6 → 0`) and cuts over-downgrades (`52 → 42`), its Final-200 soft-budget `wrong_purchase` (`20`) matches SFT (`19`) rather than V9-42 (`10`), and RL models exhibit higher per-task inference latency than SFT (`7.75s` vs `4.35s` median on Blind-60 Home).
+- **Simulated environment:** All evaluations run on deterministic `ShopSimulator Reward v3` (no LLM judge or real transactions), and Blind-60's home/checkout panels share 20 unseen source groups.
+
+## Acknowledgements
+
+Built upon [veRL](https://github.com/volcengine/verl), [vLLM](https://github.com/vllm-project/vllm), and [ShopSimulator](https://github.com/ShopAgent-Team/ShopSimulator); initial SFT and environment wiring adapted from [YYHDBL/shopping-grpo-longhorizon](https://github.com/YYHDBL/shopping-grpo-longhorizon) (used with author's permission; see [SOURCE_PROVENANCE.json](SOURCE_PROVENANCE.json)). Step-level anchor advantage formulation inspired by **GiGPO** (*Group-in-Group Policy Optimization for LLM Agent Training*, NeurIPS 2025, `arXiv:2505.10978`).

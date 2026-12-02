@@ -51,6 +51,22 @@ ARM_PRESETS = {
         ),
         'expect_quota_metrics': True,
     },
+    'v10_gigpo': {
+        'description': (
+            'V10 GiGPO (arXiv:2505.10978): identical V9 nonblocking 40-step seed=42 recipe '
+            'with epistemic-state step-level anchor advantage (gamma=0.95, step_weight=1.0, '
+            'mean-centered matching Dr.GRPO norm_adv_by_std_in_grpo=false)'
+        ),
+        'overrides': (
+            '++ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_GIGPO_ENABLE="true"',
+            '++ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_GIGPO_GAMMA="0.95"',
+            '++ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_GIGPO_STEP_WEIGHT="1.0"',
+            '++ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_GIGPO_NORM_BY_STD="false"',
+            '++ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_GIGPO_EXCLUDE_STEP0="false"',
+        ),
+        'expect_quota_metrics': True,
+        'gigpo_enabled': True,
+    },
 }
 
 
@@ -144,6 +160,53 @@ def verify_nonblocking_updates(
     }
 
 
+def verify_gigpo_diagnostics(log_path, required_updates):
+    path = Path(log_path)
+    if not path.is_file():
+        raise ValueError(f'missing GiGPO diagnostics log: {path}')
+    rows = [json.loads(s) for s in path.read_text(encoding='utf-8').splitlines() if s.strip()]
+    steps = [r for r in rows if r.get('event') == 'gigpo_advantage_step']
+    if len(steps) != required_updates:
+        raise ValueError(f'expected {required_updates} GiGPO advantage steps, got {len(steps)}')
+    if [r.get('step') for r in steps] != list(range(1, required_updates + 1)):
+        raise ValueError('GiGPO advantage step counters are not consecutive 1..N')
+    total_nonhome_anchors = 0
+    total_step0_anchors = 0
+    total_active_turns = 0
+    total_nonhome_active_turns = 0
+    total_turns = 0
+    total_sign_flips = 0
+    step_abs_means = []
+    for row in steps:
+        m = row.get('metrics') or {}
+        if m.get('gigpo/alignment_mismatches', -1) != 0.0:
+            raise ValueError(f'GiGPO alignment mismatch at step {row.get("step")}: {m}')
+        if m.get('gigpo/rows_missing_anchors', -1) != 0.0:
+            raise ValueError(f'GiGPO missing turn_anchors at step {row.get("step")}: {m}')
+        total_nonhome_anchors += int(m.get('gigpo/nonhome_anchor_groups', 0))
+        total_step0_anchors += int(m.get('gigpo/step0_anchor_groups', 0))
+        total_active_turns += int(m.get('gigpo/active_turns', 0))
+        total_nonhome_active_turns += int(m.get('gigpo/nonhome_active_turns', 0))
+        total_turns += int(m.get('gigpo/total_turns', 0))
+        total_sign_flips += int(m.get('gigpo/sign_flips', 0))
+        step_abs_means.append(float(m.get('gigpo/step_adv_abs_mean', 0.0)))
+    if total_active_turns <= 0:
+        raise ValueError('GiGPO activated zero turns across the entire run')
+    return {
+        'status': 'GIGPO_STEP_ADVANTAGE_VERIFIED',
+        'steps_verified': len(steps),
+        'total_step0_anchor_groups': total_step0_anchors,
+        'total_nonhome_anchor_groups': total_nonhome_anchors,
+        'total_active_turns': total_active_turns,
+        'total_nonhome_active_turns': total_nonhome_active_turns,
+        'total_turns': total_turns,
+        'total_sign_flips': total_sign_flips,
+        'mean_step_adv_abs': sum(step_abs_means) / len(step_abs_means),
+        'alignment_mismatches': 0,
+        'rows_missing_anchors': 0,
+    }
+
+
 def validate_smoke_proof(proof, bundle, plan):
     quota = proof.get('quota') or {}
     groups = quota.get('optimized_groups') or {}
@@ -199,6 +262,14 @@ def execute(args, plan):
         raise ValueError('prepare this exact bundle in CPU mode before using the GPU')
     session.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(bundle / 'grpo_smoke_probe.py', session / 'grpo_smoke_probe.py')
+    arm_preset = getattr(args, 'arm_preset', 'v9')
+    preset = ARM_PRESETS[arm_preset]
+    gigpo_enabled = bool(preset.get('gigpo_enabled', False))
+    gigpo_log = session / 'gigpo-diagnostics.jsonl'
+    if gigpo_enabled:
+        tools_dir = Path(__file__).resolve().parent
+        for mod_name in ('gigpo_step_advantage.py', 'v10_gigpo_hook.py'):
+            shutil.copyfile(tools_dir / mod_name, session / mod_name)
     env = launch.environment_variables(project, bundle, ready)
     os.environ.update(env)
     os.environ['PYTHONPATH'] = os.pathsep.join((str(session), '/root/autodl-tmp/cv2guard', env['PYTHONPATH']))
@@ -208,15 +279,24 @@ def execute(args, plan):
         OMP_NUM_THREADS='4',
     )
 
-    arm_preset = getattr(args, 'arm_preset', 'v9')
-    preset = ARM_PRESETS[arm_preset]
-
     def measured(project, folder, plan, run_id, timeout, port, mode='pilot'):
-        return add_measurement(
+        argv = add_measurement(
             cli(project, folder, plan, run_id, timeout, args.mode, port, arm_preset=arm_preset),
             session,
             os.environ['PYTHONPATH'],
         )
+        if gigpo_enabled:
+            argv = [
+                'ray_kwargs.ray_init.runtime_env.worker_process_setup_hook=v10_gigpo_hook.install'
+                if item == 'ray_kwargs.ray_init.runtime_env.worker_process_setup_hook=grpo_smoke_probe.install'
+                else item
+                for item in argv
+            ]
+            argv.append(
+                '++ray_kwargs.ray_init.runtime_env.env_vars.SHOPPING_GIGPO_LOG_PATH='
+                + json.dumps(str(gigpo_log))
+            )
+        return argv
 
     launch.training_arguments = measured
     required = 2 if args.mode == 'smoke' else int(plan['pilot']['required_optimizer_updates'])
@@ -241,6 +321,8 @@ def execute(args, plan):
         record['quota'] = verify_nonblocking_updates(
             output, required, expect_quota_metrics=preset['expect_quota_metrics']
         )
+        if gigpo_enabled:
+            record['gigpo'] = verify_gigpo_diagnostics(gigpo_log, required)
         record['status'] = 'REAL_V9_SMOKE_VERIFIED' if args.mode == 'smoke' else f'REAL_V9_PILOT{required}_UPDATES_VERIFIED'
         record['export'] = record['evaluation'] = record['full_state_resume'] = 'NOT_RUN'
         save(session / 'v9-run.json', record)
