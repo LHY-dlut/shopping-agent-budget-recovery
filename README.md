@@ -56,7 +56,7 @@ Dynamic filtering drops constant-reward groups. An audit of the first 20 updates
 
 <p align="center"><img src="assets/gigpo_mechanism.png" width="900" alt="GiGPO at optimizer step 22, task 10255: a search-page open_product action changes from negative to positive combined advantage."></p>
 
-At update **22**, task `10255`, the `open_product` action on the search results page had episode advantage `−0.045833` and step advantage `+0.055069`, giving `+0.009236` after fusion. This was the sole strict sign reversal.
+At update **22**, task `10255`, the `open_product` action on the search results page had episode advantage `−0.045833` and step advantage `+0.055069`, giving `+0.009236` after fusion. This was the sole strict sign reversal across 1,328 active turns. [Editable diagram (SVG)](assets/gigpo_mechanism.svg) · [Update 22 diagnostics](project-delivery/v10-gigpo-20261202/gigpo-diagnostics.jsonl#L22)
 
 Each rollout supplies an episode advantage to all of its response tokens. GiGPO adds a step-specific term when rollouts for the same prompt revisit a common anchor.
 
@@ -120,7 +120,7 @@ python experiments/grpo_recovery/v9_ablation.py plan \
 ## Limitations
 
 - V10 was trained with task order 42. V9 also ran with task order 43. This changes the order and proposal stream, with evaluation decoding held fixed.
-- On Final-200, V10 recorded 20 wrong purchases, compared with 10 for V9-42 and 19 for SFT. Median inference latency was higher for V10 than SFT (Blind-60 home `7.75 s` vs `4.35 s`; Final-200 `9.18 s` vs `5.41 s`) despite near-identical Final-200 median tokens (`178` vs `174`, +2.3%) and turns (`8` vs `8`), because strict evaluation loads unmerged 568-tensor PEFT LoRA hooks on top of the merged SFT base (`merge_and_unload()` removes this dispatch overhead for serving).
+- On Final-200, V10 recorded 20 wrong purchases, V9-42 recorded 10, and SFT recorded 19. Median task latency was 5.41 s for SFT and 9.18 s for V10. Both made a median of 8 model requests per task. Median generated tokens were 174 for SFT and 178 for V10 among runs with token counts (199/200 and 197/200). The V10 service loaded a separate LoRA adapter. Its contribution to latency would require timing the same weights before and after merging.
 - Evaluations use deterministic simulator outcomes. Blind-60 home and checkout share 20 source groups, so results are reported separately for each start state. Real transactions and LLM judging were outside the evaluation.
 
 ## Acknowledgements
