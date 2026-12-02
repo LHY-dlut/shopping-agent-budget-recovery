@@ -50,7 +50,7 @@
 ### 2. 非阻塞双族均衡接纳（veRL 0.8.0）
 动态过滤会丢弃同组奖励无差异的样本。最初 20 步训练中，参与优化的 `40` 组只有 `2` 组恢复任务。硬 `1+1` 配额在普通组饱和时停在一次更新。非阻塞采样器在同一策略版本内优先补齐缺少的一族，必要时允许同族补满。V9 中恢复任务的有效曝光达到 `45–51%`。
 
-**训练奖励的实际结算。** 先计算原生 Reward v3，恢复题合同可在整组过滤前改写最终训练分和无效标记。V10 第 12 次更新中，有 1 条轨迹未通过原生价格核验，随后被合同按未授权 SKU（`unapproved_sku`）判为 `−0.9` 并进入优化。另有 16 条进入优化的轨迹带原生策略失败标记，其中 10 条最终训练分为 `0`，6 条经恢复合同结算为 `−0.7`。[奖励适配层](upstream/src/shopping_grpo/training/grpo/adapter/runtime.py#L370-L396)
+**训练奖励的实际结算。** 只要一条轨迹的购买价格无法通过原生 Reward v3 核验，同一提示的 4 条轨迹就整组丢弃。恢复合同不能覆盖这一判定。已发布的 V10 使用修复前的代码：第 12 次更新中，任务 `23445` 的一条轨迹原生价格不可核验，却被合同按未授权 SKU（`unapproved_sku`）计为 `−0.9` 并进入优化。该轮另有 16 条入训轨迹带原生策略失败标记，其中 10 条最终计 `0`，6 条经恢复合同计 `−0.7`。[奖励适配层](upstream/src/shopping_grpo/training/grpo/adapter/runtime.py#L370) · [任务 23445 的 CPU 回归测试](upstream/tests/test_approved_tasks.py)
 
 ### 3. Epistemic-State GiGPO 步级状态锚点信用分配
 
@@ -101,15 +101,17 @@ upstream/                     基础 SFT / veRL / ShopSimulator 源码与动态�
 
 **本地 CPU 验证（无需 GPU）：**
 ```bash
-# 运行 V10 GiGPO 与 P1/P2/pilot40 核心契约及数学回归测试
+# 运行任务 23445 奖励合同、V10 GiGPO 与 P1/P2/pilot40 的 CPU 回归测试
 python experiments/grpo_recovery/run_delivery_checks.py -q \
+  upstream/tests/test_approved_tasks.py \
   experiments/grpo_recovery/test_v10_gigpo.py \
   experiments/grpo_recovery/test_p1_p2_ablations.py \
   experiments/grpo_recovery/test_pilot40_postprocess.py
 
-# 打印完整 V10 GiGPO 40 步训练配置计划
+# 首次从 V9 归档构建带价格过滤修复的训练包，再打印 40 步计划
+python experiments/grpo_recovery/build_v9_bundle.py
 python experiments/grpo_recovery/v9_ablation.py plan \
-  --project upstream --bundle experiments/grpo_recovery/ready-v9 \
+  --project upstream --bundle experiments/grpo_recovery/grpo-recovery-v9-native-price-filter \
   --mode pilot --arm-preset v10_gigpo --run-id v10-plan-check --timeout-seconds 5400
 ```
 

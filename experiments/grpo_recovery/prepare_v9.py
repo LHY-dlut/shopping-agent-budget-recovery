@@ -13,7 +13,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--project', type=Path, required=True)
     p.add_argument('--bundle', type=Path, required=True)
-    p.add_argument('--parent', type=Path, default=Path('/root/autodl-tmp/grpo-recovery-quota-wait-v8'))
+    p.add_argument('--parent', type=Path)
     p.add_argument('--execute', action='store_true')
     a = p.parse_args()
     if not a.execute:
@@ -22,9 +22,10 @@ def main():
     project, bundle = a.project.resolve(), a.bundle.resolve()
     plan = read(bundle / 'plan.json')
     verify_payload(bundle, plan)
-    if sha(a.parent / 'plan.json') != plan['parent_plan_sha256']:
+    parent = a.parent or bundle.parent / plan.get('parent_bundle_name', 'grpo-recovery-quota-wait-v8')
+    if sha(parent / 'plan.json') != plan['parent_plan_sha256']:
         raise ValueError('wrong deployed parent')
-    old = read(a.parent / 'cpu-ready.json')
+    old = read(parent / 'cpu-ready.json')
     if old['plan_sha256'] != plan['parent_plan_sha256'] or old['project'] != str(project):
         raise ValueError('stale parent CPU proof')
     if sha(bundle / 'data/manifest.json') != old['data_sha256']:

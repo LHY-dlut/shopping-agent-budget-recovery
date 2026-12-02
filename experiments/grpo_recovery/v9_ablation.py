@@ -239,6 +239,8 @@ def device_sampler(session, stopped):
 
 
 def execute(args, plan):
+    if plan['sampling_ablation'].get('price_unverifiable_policy') != 'native_v3_invalid_drops_uid_before_contract':
+        raise ValueError('training requires the native-price filter revision; build it with build_v9_bundle.py')
     if not sys.platform.startswith('linux'):
         raise ValueError('execution requires reviewed Linux/CUDA environment; local planning is available')
     project, bundle, session = args.project.resolve(), args.bundle.resolve(), args.session.resolve()

@@ -1,4 +1,5 @@
 """V9 immutable bundle overlay on V8: nonblocking admission, native policy failure 0.0, lr=1e-5, 40 steps, concurrency=4."""
+import argparse
 import gzip
 import hashlib
 import json
@@ -14,6 +15,7 @@ from v9_patch_source import build_sources, digest
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1] / 'upstream'
 NAME = 'grpo-recovery-v9'
+FILTER_REVISION = 'grpo-recovery-v9-native-price-filter'
 CHANGED = {
     'src/shopping_grpo/training/grpo/group_quota.py',
     'src/shopping_grpo/training/grpo/adapter/runtime.py',
@@ -192,39 +194,87 @@ def build(output=None):
                 raise ValueError('frozen native ShopSimulator reward source changed: ' + rel)
         save(root / 'ablation-lock.json', lock)
 
-        plan['files'] = {p.relative_to(root).as_posix(): sha(p) for p in sorted(root.rglob('*')) if p.is_file()}
-        save(root / 'plan.json', plan)
-        verify_payload(root, plan)
+        return finish_bundle(root, output, plan, v6_sha)
 
-        files = {p.relative_to(root).as_posix(): p for p in root.rglob('*') if p.is_file()}
-        archive = root / (NAME + '.tar.gz')
-        with archive.open('wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', filename='', mtime=0) as gz:
-            with tarfile.open(fileobj=gz, mode='w') as tar:
-                for name, p in sorted(files.items()):
-                    entry = tarfile.TarInfo(NAME + '/' + name)
-                    entry.mode = 0o644
-                    entry.size = p.stat().st_size
-                    with p.open('rb') as f:
-                        tar.addfile(entry, f)
+
+def build_filter_revision(output):
+    # 发布仓内的 V9 归档包含完整负载，可直接生成新版本，不依赖历史工作目录。
+    parent = HERE / 'ready-v9'
+    archive = parent / (NAME + '.tar.gz')
+    output = Path(output)
+    if output.exists():
+        raise FileExistsError(f'preserve previous bundle: {output}')
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         with tarfile.open(archive) as tar:
-            assert set(tar.getnames()) == {NAME + '/' + n for n in files}
-            for name, p in files.items():
-                assert hashlib.file_digest(tar.extractfile(NAME + '/' + name), 'sha256').hexdigest() == sha(p)
-        result = {
-            'status': 'LOCAL_VERIFIED_NOT_DEPLOYED',
-            'bundle': str(output),
-            'members': len(files),
-            'bytes': archive.stat().st_size,
-            'archive_sha256': sha(archive),
-            'plan_sha256': sha(root / 'plan.json'),
-            'sdk_patched_sha256': v6_sha,
-            'evaluation_protocol_sha256': old['evaluation_protocol_sha256'],
-            'gpu_training': 'NOT_RUN',
-        }
-        save(root / 'bundle-check.json', result)
-        root.rename(output)
+            tar.extractall(temp, filter='data')
+        root = (Path(temp) / NAME).rename(Path(temp) / FILTER_REVISION)
+        plan_path = root / 'plan.json'
+        parent_hash = sha(parent / 'plan.json')
+        if sha(plan_path) != parent_hash:
+            raise ValueError('V9 archive and parent plan differ')
+        plan = read(plan_path)
+        verify_payload(root, plan)
+        for spec in plan['updates'].values():
+            spec['before'] = spec['after']
+
+        runtime = 'src/shopping_grpo/training/grpo/adapter/runtime.py'
+        sampler = 'src/shopping_grpo/training/grpo/dynamic_sampling.py'
+        # V9 的采样模块来自上游基线，不在历史补丁清单内；锁定升级的前置版本。
+        before = {runtime: plan['updates'][runtime]['after'],
+                  sampler: 'f7383a3ee064da909035e22a34bbfdf18a25fadb3566dbf04f610dd4172fd3d4'}
+        for name, previous in before.items():
+            target = root / 'patches' / name
+            shutil.copyfile(REPO / name, target)
+            plan['updates'][name] = {'before': previous, 'after': sha(target)}
+
+        plan.update(deployment_revision=FILTER_REVISION, parent_bundle_name=NAME,
+                    parent_plan_sha256=parent_hash, parent_archive_sha256=sha(archive),
+                    reason='Drop an entire UID when native Reward v3 is unverifiable, before contract overrides.')
+        plan['sampling_ablation']['price_unverifiable_policy'] = 'native_v3_invalid_drops_uid_before_contract'
+        lock = read(root / 'ablation-lock.json')
+        lock['sampling'] = plan['sampling_ablation']
+        save(root / 'ablation-lock.json', lock)
+        for filename in ('prepare_v9.py', 'v9_ablation.py', 'gigpo_step_advantage.py', 'v10_gigpo_hook.py'):
+            shutil.copyfile(HERE / filename, root / filename)
+        return finish_bundle(root, output, plan, lock['sdk_patched_sha256'])
+
+
+def finish_bundle(root, output, plan, v6_sha):
+    plan['files'] = {p.relative_to(root).as_posix(): sha(p) for p in sorted(root.rglob('*')) if p.is_file() and p != root / 'plan.json'}
+    save(root / 'plan.json', plan)
+    verify_payload(root, plan)
+
+    files = {p.relative_to(root).as_posix(): p for p in root.rglob('*') if p.is_file()}
+    archive = root / (root.name + '.tar.gz')
+    with archive.open('wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', filename='', mtime=0) as gz:
+        with tarfile.open(fileobj=gz, mode='w') as tar:
+            for name, p in sorted(files.items()):
+                entry = tarfile.TarInfo(root.name + '/' + name)
+                entry.mode = 0o644
+                entry.size = p.stat().st_size
+                with p.open('rb') as f:
+                    tar.addfile(entry, f)
+    with tarfile.open(archive) as tar:
+        assert set(tar.getnames()) == {root.name + '/' + n for n in files}
+        for name, p in files.items():
+            assert hashlib.file_digest(tar.extractfile(root.name + '/' + name), 'sha256').hexdigest() == sha(p)
+    result = {
+        'status': 'LOCAL_VERIFIED_NOT_DEPLOYED',
+        'bundle': str(output),
+        'members': len(files),
+        'bytes': archive.stat().st_size,
+        'archive_sha256': sha(archive),
+        'plan_sha256': sha(root / 'plan.json'),
+        'sdk_patched_sha256': v6_sha,
+        'evaluation_protocol_sha256': plan['evaluation_protocol_sha256'],
+        'gpu_training': 'NOT_RUN',
+    }
+    save(root / 'bundle-check.json', result)
+    root.rename(output)
     return result
 
 
 if __name__ == '__main__':
-    print(json.dumps(build(), indent=2))
+    parser = argparse.ArgumentParser(description='Build the native-price filter revision from the frozen V9 archive.')
+    parser.add_argument('--output', type=Path, default=HERE / FILTER_REVISION)
+    print(json.dumps(build_filter_revision(parser.parse_args().output), indent=2))

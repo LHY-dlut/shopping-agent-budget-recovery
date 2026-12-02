@@ -50,7 +50,7 @@ For each source product pair, we keep the items fixed and vary only the budget c
 ### 2. Non-Blocking Dual-Family Balanced Admission (veRL 0.8.0)
 Dynamic filtering drops constant-reward groups. An audit of the first 20 updates found only `2/40` optimized groups were recovery tasks. A hard `1+1` quota stalled after one update when ordinary groups were saturated. The new sampler gives priority to the underrepresented family within the current policy version and fills both slots from one family when necessary. Effective recovery exposure reached `45–51%` in V9.
 
-**Training rewards.** Native Reward v3 is evaluated first. On recovery tasks, the task contract can assign the final reward and clear the native invalid flag before group filtering. In the V10 training log, one rollout at optimizer step 12 failed native price verification and entered optimization with `−0.9` for `unapproved_sku`. Of the 16 optimized rollouts flagged as native policy failures, 10 received a final training reward of `0` and six received `−0.7` under the recovery contract. [Reward adapter](upstream/src/shopping_grpo/training/grpo/adapter/runtime.py#L370-L396)
+**Training rewards.** If native Reward v3 cannot verify the purchase price, the sampler drops all four rollouts for that prompt. The recovery contract cannot override this decision. The published V10 run predates the fix. At update 12, task `23445` entered optimization with `−0.9` for `unapproved_sku` despite an unverifiable native price. Separately, of the 16 optimized rollouts flagged as native policy failures in that run, 10 received `0` and six received `−0.7` under the recovery contract. [Reward adapter](upstream/src/shopping_grpo/training/grpo/adapter/runtime.py#L370) · [CPU regression for task 23445](upstream/tests/test_approved_tasks.py)
 
 ### 3. Epistemic-State GiGPO (Step-Level Credit Assignment)
 
@@ -103,13 +103,15 @@ upstream/                     Base SFT/veRL/ShopSimulator snapshot & dynamic-sam
 ```bash
 # Run V10 GiGPO + P1/P2/pilot40 CPU contract & math regression tests
 python experiments/grpo_recovery/run_delivery_checks.py -q \
+  upstream/tests/test_approved_tasks.py \
   experiments/grpo_recovery/test_v10_gigpo.py \
   experiments/grpo_recovery/test_p1_p2_ablations.py \
   experiments/grpo_recovery/test_pilot40_postprocess.py
 
-# Print composed V10 GiGPO 40-step training plan
+# Build the corrected bundle once from the archived V9 payload, then print the 40-step plan
+python experiments/grpo_recovery/build_v9_bundle.py
 python experiments/grpo_recovery/v9_ablation.py plan \
-  --project upstream --bundle experiments/grpo_recovery/ready-v9 \
+  --project upstream --bundle experiments/grpo_recovery/grpo-recovery-v9-native-price-filter \
   --mode pilot --arm-preset v10_gigpo --run-id v10-plan-check --timeout-seconds 5400
 ```
 

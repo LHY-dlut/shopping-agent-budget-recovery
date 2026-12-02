@@ -78,6 +78,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stamp", default=utc_stamp())
     parser.add_argument("--minutes", type=int, default=180)
+    parser.add_argument("--bundle", type=Path, default=Path("/root/autodl-tmp/grpo-recovery-v9-native-price-filter"))
     parser.add_argument(
         "--smoke-proof",
         type=Path,
@@ -96,7 +97,7 @@ def main() -> None:
     lock_handle.flush()
 
     project = Path("/root/autodl-tmp/shopping-agent")
-    bundle = Path("/root/autodl-tmp/grpo-recovery-v9")
+    bundle = args.bundle.resolve()
     tools = Path("/root/autodl-tmp/v9-pilot40-tools")
     blind_data = Path("/root/autodl-tmp/p0-blind-eval")
     sft_source = project / "outputs/audit/p0-blind-eval-20261130T143143Z"
@@ -114,6 +115,9 @@ def main() -> None:
     from gpu_session_guard import process_identity, shutdown
     from launch import read, save, sha
     from quota_session_guard import register
+
+    if read(bundle / "plan.json")["sampling_ablation"].get("price_unverifiable_policy") != "native_v3_invalid_drops_uid_before_contract":
+        raise ValueError("this pipeline requires the bundle built by build_v9_bundle.py with the native-price filter")
 
     base_env = dict(
         os.environ,
@@ -201,7 +205,7 @@ def main() -> None:
         hook_env = dict(
             base_env,
             PYTHONPATH=os.pathsep.join(
-                (str(tools), str(bundle), str(project / "src"), "/root/autodl-tmp/cv2guard")
+                (str(bundle), str(tools), str(project / "src"), "/root/autodl-tmp/cv2guard")
             ),
             SHOPPING_GIGPO_ENABLE="true",
             SHOPPING_SMOKE_PROBE_DIR=str(control / "hook-selftest-probe"),
@@ -243,7 +247,7 @@ def main() -> None:
                 [
                     sys.executable,
                     "-u",
-                    str(tools / "v9_ablation.py"),
+                    str(bundle / "v9_ablation.py"),
                     "run",
                     "--project",
                     str(project),
@@ -292,7 +296,7 @@ def main() -> None:
             [
                 sys.executable,
                 "-u",
-                str(tools / "v9_ablation.py"),
+                str(bundle / "v9_ablation.py"),
                 "run",
                 "--project",
                 str(project),

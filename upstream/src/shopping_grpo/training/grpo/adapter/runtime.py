@@ -381,7 +381,8 @@ def reward_breakdown(state, *, policy_failure_as_zero: bool = False):
         raise ValueError("approved reward task does not match trajectory")
     result["native_terminal_utility"] = result["terminal_utility"]
     result["task_reward_version"] = contract["version"]
-    if state.get("infrastructure_invalid"):
+    # 原生终局不可核验时，恢复合同的 SKU 判定不能恢复该组的采样资格。
+    if state.get("infrastructure_invalid") or result["native_reward_status"] == "reward_unverifiable":
         return result
     detail = state.get("task_reward_detail")
     if detail is not None:

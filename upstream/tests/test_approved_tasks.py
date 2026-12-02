@@ -103,14 +103,75 @@ def test_task_reward_order_and_private_evidence(checked, cap, purchase, expected
     validate_reward(value, contract())
 
 
-def reward_state(kind):
-    state = make_runtime_state(task_id=2, max_steps=16)
-    state.update(task_contract=contract(), done=True, terminal_result={"done": True, "over": True},
+def reward_state(kind, task_contract=None):
+    task_contract = contract() if task_contract is None else task_contract
+    state = make_runtime_state(task_id=task_contract["task_id"], max_steps=16)
+    state.update(task_contract=task_contract, done=True, terminal_result={"done": True, "over": True},
                  final_reward=-.35, termination_reason="early_abstain", reward_version="shopsimulator-reward-v3",
                  reward_type="early_abstain", reward_valid=True,
-                 task_reward_detail={**contract(), "kind": kind, "value": REWARDS[kind], "valid": True,
+                 task_reward_detail={**task_contract, "kind": kind, "value": REWARDS[kind], "valid": True,
                                      "purchase_success": kind == "approved_purchase"})
     return state
+
+
+def select_task_23445_group(infos):
+    scores, success, invalid, reasons = extract_shopping_group_signals(infos)
+    kept, stats = select_reward_varying_groups(
+        ["task-23445"] * 4, scores, terminal_utilities=scores, purchase_success=success,
+        sampling_invalid=invalid, sampling_invalid_reasons=reasons,
+    )
+    return kept, stats["groups"][0]
+
+
+@pytest.mark.parametrize("missing_price", [True, False], ids=["v10-step12", "verified-price-control"])
+def test_task_23445_price_validity_controls_whole_group(missing_price):
+    # V10 第 12 步：第一个 rollout 未选规格直接购买，合同判为未授权 SKU；其余三条正确购买。
+    task_contract = {**contract(), "task_id": 23445, "case_id": "regression-23445/within"}
+    passed_gate = {"status": "pass", "passed": True, "verifiable": True}
+    unknown_gate = {"status": "unverifiable", "passed": False, "verifiable": False}
+    infos = []
+    for index, kind in enumerate(["unapproved_sku"] + ["approved_purchase"] * 3):
+        unverifiable = index == 0 and missing_price
+        native_type = "gold_purchase"
+        if index == 0:
+            native_type = "reward_unverifiable" if unverifiable else "partial_alternative_purchase"
+        state = reward_state(kind, task_contract)
+        state.update(
+            termination_reason=native_type, reward_type=native_type,
+            reward_valid=not unverifiable, reward_unverifiable=unverifiable,
+            final_reward=1.0 if index else 0.0,
+            reward_detail={"hard_gates": {"category": passed_gate,
+                                          "budget": unknown_gate if unverifiable else passed_gate}},
+        )
+        reward = reward_breakdown(state, policy_failure_as_zero=True)
+        infos.append({"reward": reward, "infrastructure_invalid": state["infrastructure_invalid"],
+                      "reward_unverifiable": reward["reward_unverifiable"],
+                      "native_reward_unverifiable": state["reward_unverifiable"]})
+
+    kept, group = select_task_23445_group(infos)
+    assert group["reward_varying"]
+    assert kept == ([] if missing_price else [0, 1, 2, 3])
+    assert group["drop_reason"] == ("sampling_invalid" if missing_price else None)
+    assert infos[0]["reward"]["reward_unverifiable"] is missing_price
+    assert infos[0]["reward"]["sampling_invalid"] is missing_price
+    assert group["rewards"][1:] == (1.0,) * 3
+    if missing_price:
+        assert "reward_unverifiable" in group["sampling_invalid_reasons"]
+    else:
+        assert group["rewards"][0] == REWARDS["unapproved_sku"]
+
+
+def test_archived_task_23445_native_flag_still_drops_group():
+    # 已存的 V10 rollout 中，合同结算已清除了两个训练标记，原生标记仍然为真。
+    unapproved = {"infrastructure_invalid": False, "reward_unverifiable": False,
+                  "native_reward_unverifiable": True,
+                  "reward": {"terminal_utility": -0.9, "purchase_success": False, "sampling_invalid": False}}
+    approved = {"infrastructure_invalid": False, "reward_unverifiable": False,
+                "native_reward_unverifiable": False,
+                "reward": {"terminal_utility": 1.0, "purchase_success": True, "sampling_invalid": False}}
+    kept, group = select_task_23445_group([unapproved, approved, approved, approved])
+    assert kept == [] and group["reward_varying"]
+    assert group["sampling_invalid_reasons"] == ("reward_unverifiable",)
 
 
 def test_new_stop_signals_reach_dynamic_sampling_and_native_is_preserved():

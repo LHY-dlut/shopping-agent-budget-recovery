@@ -228,7 +228,7 @@ def extract_shopping_group_signals(
         reasons = []
         if bool(info["infrastructure_invalid"]):
             reasons.append("infrastructure_invalid")
-        if bool(info.get("reward_unverifiable")):
+        if info.get("native_reward_unverifiable") or info.get("reward_unverifiable"):
             reasons.append("reward_unverifiable")
         if bool(info.get("overlong")):
             reasons.append("overlong")
