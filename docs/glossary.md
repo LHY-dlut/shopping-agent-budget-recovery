@@ -22,7 +22,7 @@
 | Internal ID | Public Name | Description |
 |---|---|---|
 | **ChatV5** | Frozen Development Protocol | Frozen 3-panel dev protocol (`old24-home`, `recovery36-home`, `recovery36-checkout`), SHA `1e43f3f7...`, 12K context window, greedy decoding, `enable_thinking=false`. |
-| **Blind-60** | Unseen-Category Blind Benchmark | 60 recovery tasks across 20 leaf categories with 0 source/ASIN overlap against all train, dev, and Final-200 tasks (manifest SHA `73fad403...`). |
+| **Blind-60** | Source/ASIN-Isolated Blind Benchmark | 60 recovery tasks across 20 leaf categories with 0 source-task and 0 ASIN overlap against all train, dev, and Final-200 tasks (note: the 20 leaf categories themselves appear in the 997 ordinary training pool; manifest SHA `73fad403...`). |
 | **V7 / V8** | Hard-Quota GRPO Prototypes | Early `1+1` hard-quota sampling attempts that stalled at 1 update due to ordinary-group zero-variance saturation. |
 | **V9 (`seed 42 / 43`)** | Non-Blocking Balanced GRPO | Non-blocking dual-family admission + native non-terminal policy failures scored as `0.0` (unverifiable prices still dropped) + LoRA `lr=1e-5`, 40 updates, KL `0.01`. |
 | **P1 (`FIFO` / `no_policy_zero`)** | Causal Ablations | Nested ablations disabling non-blocking admission and/or policy-failure-as-0.0 under matched `lr=1e-5`, 40 updates, `seed=42`. |
