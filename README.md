@@ -55,7 +55,7 @@ Both arms started from the standard SFT checkpoint and used the same 44 training
 | Four budget-recovery panels · over-budget purchases ↓ | 0/192 | 0/192 |
 | Final-200 full episodes · valid purchases ↑ | 122/200 | 126/200 |
 
-The boundary probes cover 22 held-out sources. On Blind-60, B completed two additional cross-product switches from checkout and solved one fewer task from home. Adding a cross-budget difference term to B then reduced correct action pairs from 108/132 to 63/132 on fixed prefixes. Training on that branch stopped at this gate. [Paired B and CE results](project-delivery/offline-preference-20261203/paired-summary.json) · [Action gate](project-delivery/offline-preference-20261203/stage1-gate.json)
+The boundary probes cover 22 held-out sources. On Blind-60, B completed two additional cross-product switches from checkout and solved one fewer task from home. Arm C added a cross-budget difference term to B. On the same fixed prefixes, correct action pairs fell from 108/132 (B) to 63/132 (C), so C stopped at the stage 1 gate. [Paired B and CE results](project-delivery/offline-preference-20261203/paired-summary.json) · [Action gate](project-delivery/offline-preference-20261203/stage1-gate.json)
 
 ## Method
 

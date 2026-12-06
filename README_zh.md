@@ -55,7 +55,7 @@
 | 四个预算恢复面板 · 超预算购买 ↓ | 0/192 | 0/192 |
 | Final-200 完整轨迹 · 有效购买 ↑ | 122/200 | 126/200 |
 
-临界探针覆盖 22 个留出来源。在盲测结算页，B 多完成两道跨商品换购，首页少答对一道。在 B 上叠加跨预算差分后，固定前缀的双侧动作命中从 108/132 降至 63/132，因此停止该分支。[B 与纯 CE 配对结果](project-delivery/offline-preference-20261203/paired-summary.json) · [差分实验门控](project-delivery/offline-preference-20261203/stage1-gate.json)
+临界探针覆盖 22 个留出来源。在盲测结算页，B 多完成两道跨商品换购，首页少答对一道。C 臂在 B 的基础上加入跨预算差分。在相同固定前缀上，双侧动作均正确的配对数从 B 的 108/132 降至 C 的 63/132，因此 C 臂止于阶段 1。[B 与纯 CE 配对结果](project-delivery/offline-preference-20261203/paired-summary.json) · [差分实验门控](project-delivery/offline-preference-20261203/stage1-gate.json)
 
 ## 方法设计
 
