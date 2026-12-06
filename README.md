@@ -42,6 +42,21 @@ The RL runs start from the same frozen `Qwen3.5-2B` SFT weights. Each evaluation
 
 ---
 
+## Offline preference training against a matched CE baseline
+
+Both arms started from the standard SFT checkpoint and used the same 44 training sources, presentation order and shared supervision for 44 AdamW updates. The independent preference loss had weight 0 for cross-entropy alone (CE) and 0.5 for B. The online V10 model above started from mixed SFT.
+
+| Frozen evaluation | CE only | B (CE + preference) |
+|---|---:|---:|
+| dev22 fixed prefixes · over-budget buy actions near the price boundary ↓ | 27/264 | 0/264 |
+| dev22 fixed prefixes · correct actions on both sides of a same-ending budget pair ↑ | 89/132 | 108/132 |
+| Blind-60 full episodes · correct from home ↑ | 51/60 | 50/60 |
+| Blind-60 full episodes · correct from checkout ↑ | 58/60 | 60/60 |
+| Four budget-recovery panels · over-budget purchases ↓ | 0/192 | 0/192 |
+| Final-200 full episodes · valid purchases ↑ | 122/200 | 126/200 |
+
+The boundary probes cover 22 held-out sources. On Blind-60, B completed two additional cross-product switches from checkout and solved one fewer task from home. Adding a cross-budget difference term to B then reduced correct action pairs from 108/132 to 63/132 on fixed prefixes. Training on that branch stopped at this gate. [Paired B and CE results](project-delivery/offline-preference-20261203/paired-summary.json) · [Action gate](project-delivery/offline-preference-20261203/stage1-gate.json)
+
 ## Method
 
 ### 1. Budget-Counterfactual Data & Mixed-Replay SFT

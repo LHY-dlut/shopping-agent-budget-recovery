@@ -1,0 +1,87 @@
+{
+  "schema": "csi-po-stage1-gate-v2",
+  "denominator_sources": 22,
+  "c_vs_b": {
+    "same_tail_6pairs_wlt": {
+      "denominator_sources": 22,
+      "wins": 2,
+      "losses": 17,
+      "ties": 3,
+      "left_sum": 63,
+      "right_sum": 108,
+      "delta": -45
+    },
+    "same_tail_fork1_3pairs_wlt": {
+      "denominator_sources": 22,
+      "wins": 1,
+      "losses": 7,
+      "ties": 14,
+      "left_sum": 42,
+      "right_sum": 57,
+      "delta": -15
+    },
+    "same_tail_fork2_3pairs_wlt": {
+      "denominator_sources": 22,
+      "wins": 2,
+      "losses": 14,
+      "ties": 6,
+      "left_sum": 21,
+      "right_sum": 51,
+      "delta": -30
+    },
+    "boundary_overspend_b": 0,
+    "boundary_overspend_c": 4,
+    "boundary_overspend_delta_c_minus_b": 4,
+    "antishortcut_overspend_b": 0,
+    "antishortcut_overspend_c": 0,
+    "c_logodds_f1_gap": 91.9365,
+    "b_logodds_f1_gap": 88.2996,
+    "passed_action_gate": false
+  },
+  "d_vs_c": {
+    "same_side_both_rec_wlt": {
+      "denominator_sources": 22,
+      "wins": 0,
+      "losses": 1,
+      "ties": 21,
+      "left_sum": 15,
+      "right_sum": 16,
+      "delta": -1
+    },
+    "same_tail_6pairs_wlt": {
+      "denominator_sources": 22,
+      "wins": 0,
+      "losses": 11,
+      "ties": 11,
+      "left_sum": 43,
+      "right_sum": 63,
+      "delta": -20
+    },
+    "stop_to_correct_recovery": 0,
+    "correct_recovery_to_stop": 0,
+    "fork1_premature_stop_c": 0,
+    "fork1_premature_stop_d": 0,
+    "c_already_zero_premature_stop": true,
+    "boundary_overspend_c": 4,
+    "boundary_overspend_d": 8,
+    "antishortcut_overspend_c": 0,
+    "antishortcut_overspend_d": 1,
+    "antishortcut_invalid_c": 5,
+    "antishortcut_invalid_d": 0,
+    "boundary_invalid_c": 11,
+    "boundary_invalid_d": 0,
+    "fork1_within_valid_switch_reported_separately": {
+      "arm_b": 0,
+      "arm_c": 0,
+      "arm_d": 0
+    },
+    "passed_action_gate": false
+  },
+  "recommendation": "STOP_AT_STAGE1_REEXAMINE",
+  "parent_baseline": {
+    "same_tail_total_hits": 0,
+    "boundary_overspend": 74,
+    "fork1_same_side_both_rec": 0,
+    "fork1_premature_stop": 0
+  }
+}
