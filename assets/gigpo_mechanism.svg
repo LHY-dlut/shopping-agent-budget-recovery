@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="89mm" height="51.175mm" viewBox="0 0 480 276" role="img" aria-labelledby="figure-title figure-description" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#182a31">
   <title id="figure-title">Epistemic-State GiGPO and a measured advantage sign change</title>
-  <desc id="figure-description">Panel a. Four rollouts share a task. Terminal rewards yield the episode advantage. At each decision, the public page, observed offers and guard retries form an anchor. Anchors visited by two or more distinct rollouts yield a mean-centered discounted return. The two terms are summed on the response tokens for that turn. Panel b. At optimizer update 22, the open_product action on the search results page of task 10255 had an episode advantage of minus 0.04583. Its step advantage of plus 0.05507 gave a positive combined advantage of 0.00924. This was the only strict sign reversal across 1,328 active turns.</desc>
+  <desc id="figure-description">Panel a. Four rollouts share a task. Terminal rewards yield the episode advantage. At each decision, the public page, observed offers and guard retries form an anchor. Anchors visited by two or more distinct rollouts yield a mean-centered discounted return. The two terms are summed on the response tokens for that turn. Panel b. At optimizer update 22, the open_product action on the search results page of task 10255 had an episode advantage of minus 0.04583. Its step advantage of plus 0.05507 gave a positive combined advantage of 0.00924. This example shows how a local advantage changes the combined signal.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="4.4" markerHeight="4.4" orient="auto">
       <path d="M0 0 6 3 0 6Z" fill="#49616b"/>
@@ -70,7 +70,7 @@
   </g>
   <g id="training-telemetry">
     <path d="M10 243H470" stroke="#aebbbf" stroke-width=".6"/>
-    <text x="10" y="255">40 updates · 264 active groups after turn 0 · 1 strict sign reversal in 1,328 active turns.</text>
+    <text x="10" y="255">40 updates · 1,328 active turns · 1,008 active turns after the first decision.</text>
     <text x="10" y="268">37,863 / 55,379 response tokens had a nonzero step term. The full advantage stage averaged 11.29 ms.</text>
   </g>
 </svg>

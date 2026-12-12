@@ -1,6 +1,6 @@
 # V10：Epistemic-State GiGPO 步级状态锚点信用分配（单变量对照）
 
-2026-12-02。本轮在冻结 V9（`seed=42`）配置上仅引入单变量算法升级——复现并适配 **GiGPO**（*Group-in-Group Policy Optimization*, NeurIPS 2025 / `arXiv:2505.10978`）双层优势估计，提出基于公共可见观察与已核价历史的 **Epistemic-State Anchor** 步级分组（`gamma=0.95`, `step_weight=1.0`, 均值中心化 `norm_by_std=false`, `min_distinct_rollouts=2` 防单轨迹自循环伪锚点），**不修改原生 ShopSimulator `reward.py`、训练池、超参或任何冻结评测协议**。
+2026-12-02。本轮在冻结 V9（`seed=42`）配置上仅引入单变量算法升级——复现并适配 **GiGPO**（*Group-in-Group Policy Optimization*, NeurIPS 2025 / `arXiv:2505.10978`）双层优势估计，提出基于公开页面、历史选规与可见报价状态的 **Epistemic-State Anchor** 步级分组（`gamma=0.95`, `step_weight=1.0`, 均值中心化 `norm_by_std=false`, `min_distinct_rollouts=2` 防单轨迹自循环伪锚点），**不修改原生 ShopSimulator `reward.py`、训练池、超参或任何冻结评测协议**。
 
 全流程完成 `40/40` 真实 optimizer 更新、`40/40` AdamW 测量、`40/40` GiGPO 步级对齐核验（`alignment_mismatches=0`、`rows_missing_anchors=0`）、官方导出、568 张量 LoRA 严格实载与六面板完整评测（ChatV5 96 题 + Blind-60 120 题 + Final-200 200 题）。全部 `1,725` 份文件与 `832` 份压缩轨迹已下载本地并逐份完成 SHA256 与冻结聚合重算；便携 LoRA（重量 SHA `e8f342ba2237c0bef1808d06b0242157f773ddb0ede06a8f3fa824231dbfdbe3`）已本地保全；AutoDL 实例已关机并复查超时断连。
 
@@ -18,28 +18,46 @@
 - 相对 SFT，V10 GiGPO 在 `blind60-home` 提升 **+11.67pp**（20 来源组 bootstrap 95% CI `[0.00, 23.33]pp`），在 `blind60-checkout` 提升 **+10.00pp**（95% CI `[0.00, 21.67]pp`），在 `final200-home` 持平 **+0.00pp**（95% CI `[−3.50, +3.50]pp`）。
 - Blind-60 分层（`within / switch / neither`，各 20 题）：首页 **19 / 19 / 16**（`neither` 创历史新高），checkout **20 / 19 / 16**。
 
-## 二、机制验证：步级信用分配对死循环、过度降配与超预算的精准改善
+按同一来源的三档预算与两个起点合并统计，详见[跨预算一致性和错误迁移](../blind60-analysis/REPORT.md)。
+
+## 二、循环、偏好匹配与预算风险
 
 | 关键错误与风险指标 | SFT | FIFO (seed42) | V9 (seed42) | V9 (seed43) | **V10 GiGPO (seed42)** |
 |---|---:|---:|---:|---:|---:|
 | 开发恢复超预算（home / checkout，各 36 题） | 4 / 4 | 3 / 3 | 0 / 0 | 0 / 0 | **0 / 0** |
 | Blind-60 超预算（home / checkout，各 60 题） | 8 / 8 | 4 / 5 | 1 / 1 | 0 / 0 | **0 / 0** |
 | Final-200 `repeat_loop`（死循环） | 1 | 7 | 6 | 3 | **0** |
-| Final-200 `partial_alternative_purchase`（降配） | 44 | 42 | 52 | 38 | **42** |
+| Final-200 `partial_alternative_purchase`（部分偏好匹配） | 44 | 42 | 52 | 38 | **42** |
 | Final-200 `wrong_purchase` / 软预算超预算 | 19 / 15 | 13 / 12 | 10 / 6 | 17 / 12 | 20 / 16 |
 | Final-200 `context_limit` / `reward_unverifiable` | 1 / 3 | — | 0 / 3 | — | 3 / 3 |
 
 在严格同 `seed=42`、同超参、零手工奖励改动条件下，仅通过 GiGPO 步级锚点优势与折扣回报（`gamma=0.95`）：
 1. **Final-200 死循环彻底清零**（`6 → 0`，全系列唯一零循环模型）；
-2. **Final-200 过度降配大幅压回**（`52 → 42`，比 SFT 更低，有效购买由 `129 → 132/200` 抹平退化）；
+2. **Final-200 部分偏好匹配减少**（`52 → 42`，比 SFT 更低，有效购买由 `129 → 132/200` 抹平退化）；
 3. **四项恢复面板全部零超预算**（`0/192` 次违规），且 Blind-60 首页刷新全系列最高（`54/60 = 90.00%`）、`old24-home` 提升至 `20/24`。
+
+### Final-200 原循环题去向
+
+以下 6 道任务在 V9（任务顺序 42）中以 `repeat_loop` 结束。表中为同题在 V10 中的终态。
+
+| V10 终态 | 任务 ID | 数量 |
+|---|---|---:|
+| `gold_purchase` | `#15638`、`#18790` | 2 |
+| `partial_alternative_purchase` | `#15991` | 1 |
+| `wrong_purchase` | `#19069`、`#21643`、`#7506` | 3 |
 
 ## 三、训练动力学、GiGPO 信号统计与资源代价
 
 - **真实更新**：`40/40` optimizer 更新 + `40/40` AdamW 采样测量（梯度范数 `0.0708 – 0.7445`，每步固定位置参数 delta L2 均正且链式连续）。
-- **采样构成**：`104` 批生成、`7` 次跳过，实际优化 `44 普通 + 36 恢复组`（`within 9 / switch 12 / neither 15`）；记录为策略失败触发项的 `16` 条 rollout 中，`10` 条原生任务最终训练分为 `0.0`，`6` 条恢复任务按合同结算为 `-0.7`（另第 12 步恢复任务 `23445` 原生 `reward_valid=false` 由恢复合同按 `unapproved_sku` 结算为 `-0.9` 并进入训练，与 V9-42/43 合同覆盖逻辑一致）。
+- **采样构成**：`104` 批生成、`7` 次跳过，实际优化 `44 普通 + 36 恢复组`（`within 9 / switch 12 / neither 15`）；记录为策略失败触发项的 `16` 条 rollout 中，`10` 条原生任务最终训练分为 `0.0`，`6` 条恢复任务按合同结算为 `-0.7`。本次 V10 训练先于价格过滤修复。第 12 步恢复任务 `23445` 原生 `reward_valid=false` 由恢复合同按 `unapproved_sku` 结算为 `-0.9` 并进入训练。现行实现优先检查原生价格有效性，任一价格不可核验时丢弃整组。[过滤实现](../../upstream/src/shopping_grpo/training/grpo/dynamic_sampling.py#L231) · [回归测试](../../upstream/tests/test_approved_tasks.py#L127)
 - **GiGPO 真实步级信号**：全 40 步共 `2,017` 个决策回合、`55,379` 个响应 token，**`0` 次 token-turn 对齐错位、`0` 行锚点缺失**；激活 `80` 个 step-0 锚点组 + **`264` 个非首页锚点组**，为 **`37,863 / 55,379`（`68.4%`）** 的响应 token 注入非零步级增量（平均 `|A_step| = 0.3609`，第 22 步触发 1 次严格符号翻转 `-0.0458 + 0.0551 = +0.0092`），正式训练日志的 `timing_s/adv` 覆盖整个优势计算阶段，40 次更新平均 `11.29 ms/次更新`（中位数 `11.47 ms`）。Hook 本身的耗时未单独记录。
 - **成本与硬件**：训练阶段（含启动）`59.24` 分钟，端到端训练+导出+六面板全套评测 `114.36` 分钟；5 秒显存采样峰值 `54,063 MiB`；收尾磁盘余 `21.49 GiB`；AutoDL 实例已关机并复查超时断连。
+
+### 显存与更新耗时
+
+正式 V10 训练期间，699 个整卡采样点的显存中位数为 29,263 MiB，最高为 54,063 / 97,887 MiB（55.2%）。同一轮 actor 上报的 PyTorch 已分配与预留显存峰值分别约为 28.74 GiB 和 35.13 GiB。整卡采样包括同卡其它进程，采样间隔内的瞬时峰值可能更高。
+
+40 条正式更新记录中，`timing_s/step` 平均 75.33 秒，`timing_s/update_actor` 平均 52.69 秒，约占这些更新计时总和的 70%。该比例只覆盖有单步计时的更新，完整训练还包括启动和额外采样。设备与耗时统计来自同一轮的 `device.jsonl` 和 `verl-train.log`。
 
 ## 四、本地核验与证据索引
 
